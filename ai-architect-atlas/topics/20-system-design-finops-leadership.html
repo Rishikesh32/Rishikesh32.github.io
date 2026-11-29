@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI System Design, FinOps & Technical Leadership · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="system-design-finops-leadership">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>AI System Design, FinOps & Technical Leadership</h1>
+    <p class="lede">Designing Cursor/Perplexity at scale, FinOps API vs self-hosted breakeven, resilience, AI-native SDLC, postmortems, and KPI leadership.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">The capstone of the AI Architect Atlas: synthesizing infrastructure, economics, and product architecture. Master the system design of planetary-scale AI products, compute FinOps breakeven curves, and translate probabilistic machine learning outputs into executive business ROI.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 200" role="img" aria-label="End-to-End Enterprise AI System Architecture: Unified LLM Gateway handles token-bucket rate limiting, caching, and fallback routing across commercial APIs and self-hosted vLLM GPU clusters, monitored by FinOps telemetry and OpenTelemetry tracing.">
+  <rect class="d-box" x="20" y="65" width="130" height="75" rx="8"/>
+  <text class="d-title" x="85" y="95" text-anchor="middle">Client Apps</text>
+  <text class="d-label" x="85" y="117" text-anchor="middle">Web / IDE / Mobile</text>
+
+  <line class="d-line-accent" x1="150" y1="102" x2="218" y2="102"/>
+
+  <rect class="d-accent" x="220" y="45" width="180" height="110" rx="8"/>
+  <text class="d-title" x="310" y="75" text-anchor="middle">Unified AI Gateway</text>
+  <text class="d-label" x="310" y="95" text-anchor="middle">Token Bucket Rate Limiting</text>
+  <text class="d-label" x="310" y="115" text-anchor="middle">Semantic Cache &amp; Circuit Breaker</text>
+  <text class="d-mono" x="310" y="135" text-anchor="middle">FinOps Cost Attribution</text>
+
+  <path class="d-line-signal" d="M400 80 L470 50 L518 50"/>
+  <rect class="d-box" x="520" y="25" width="220" height="50" rx="6"/>
+  <text class="d-title" x="630" y="48" text-anchor="middle">Commercial Frontier API</text>
+  <text class="d-mono" x="630" y="65" text-anchor="middle">Claude 3.7 / GPT-4.5 / Gemini</text>
+
+  <path class="d-line-good" d="M400 120 L470 150 L518 150"/>
+  <rect class="d-good" x="520" y="125" width="220" height="50" rx="6"/>
+  <text class="d-title" x="630" y="148" text-anchor="middle">Self-Hosted vLLM Cluster</text>
+  <text class="d-mono" x="630" y="165" text-anchor="middle">8x H100 GPU Pods · DeepSeek/Llama</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for AI System Design, FinOps & Technical Leadership.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="end-to-end-system-design-cursor-perplexity">
+        <header class="topic-head">
+          <p class="eyebrow">20.1 · Architectural Focus</p>
+          <h2>End-to-end AI system design: Cursor, Perplexity & Voice Copilot at scale</h2>
+        </header>
+        <p class="lead">Architectural deep dive: designing a production coding copilot (speculative decoding, AST context indexing) and search engine (fast query expansion, hybrid RAG, citation grounding).</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="end-to-end-system-design-cursor-perplexity-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="end-to-end-system-design-cursor-perplexity-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="end-to-end-system-design-cursor-perplexity" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="finops-breakeven-mathematics">
+        <header class="topic-head">
+          <p class="eyebrow">20.2 · Architectural Focus</p>
+          <h2>AI FinOps: API vs. Serverless GPU vs. Self-Hosted breakeven mathematics</h2>
+        </header>
+        <p class="lead">Deriving the exact traffic breakeven formula: when steady-state token volume justifies reserving dedicated 8x H100 GPU clusters ($2.50/hr/GPU) over per-token commercial APIs.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ \text{Cost}_{API} = T_{in} \cdot P_{in} + T_{out} \cdot P_{out} \quad \text{vs.} \quad \text{Cost}_{Host} = N_{GPU} \cdot R_{GPU} \cdot \text{Hours} \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="finops-breakeven-mathematics-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="finops-breakeven-mathematics-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="finops-breakeven-mathematics" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="compute-forecasting-rate-limiting">
+        <header class="topic-head">
+          <p class="eyebrow">20.3 · Architectural Focus</p>
+          <h2>Token & compute forecasting, multi-tenant chargebacks & rate-limiting (TPM/RPM)</h2>
+        </header>
+        <p class="lead">Implementing Token Bucket rate limiters across Tokens-Per-Minute (TPM) and Requests-Per-Minute (RPM), attributing cloud compute costs across enterprise cost centers.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="compute-forecasting-rate-limiting-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="compute-forecasting-rate-limiting-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="compute-forecasting-rate-limiting" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="production-resilience-circuit-breakers">
+        <header class="topic-head">
+          <p class="eyebrow">20.4 · Architectural Focus</p>
+          <h2>Production resilience: exponential backoff, circuit breakers & multi-provider failover</h2>
+        </header>
+        <p class="lead">Designing resilient failover architectures: wrapping model providers in circuit breakers that smoothly degrade to fallback models during provider outages.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="production-resilience-circuit-breakers-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="production-resilience-circuit-breakers-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="production-resilience-circuit-breakers" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="ai-native-sdlc-shadow-deployments">
+        <header class="topic-head">
+          <p class="eyebrow">20.5 · Architectural Focus</p>
+          <h2>AI-Native SDLC: prompt/eval versioning in git, shadow deployments & canary rollouts</h2>
+        </header>
+        <p class="lead">Deploying new model versions and system prompts using shadow traffic to measure output drift and latency regressions before routing live user traffic.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="ai-native-sdlc-shadow-deployments-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="ai-native-sdlc-shadow-deployments-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="ai-native-sdlc-shadow-deployments" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="postmortem-engineering-root-cause">
+        <header class="topic-head">
+          <p class="eyebrow">20.6 · Architectural Focus</p>
+          <h2>Postmortem engineering: root-causing hallucination spikes & non-deterministic outages</h2>
+        </header>
+        <p class="lead">Conducting blameless engineering postmortems when probabilistic systems produce non-deterministic outages, tracing root causes across prompt drift and caching bugs.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="postmortem-engineering-root-cause-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="postmortem-engineering-root-cause-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="postmortem-engineering-root-cause" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="technical-leadership-board-kpis">
+        <header class="topic-head">
+          <p class="eyebrow">20.7 · Architectural Focus</p>
+          <h2>Technical leadership: translating probabilistic AI metrics into board-level business KPIs</h2>
+        </header>
+        <p class="lead">Communicating with executive leadership: translating evaluation metrics (Recall@5, BLEU, Pass@1) into revenue growth, support ticket deflection, and operational margin.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="technical-leadership-board-kpis-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="technical-leadership-board-kpis-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="technical-leadership-board-kpis" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

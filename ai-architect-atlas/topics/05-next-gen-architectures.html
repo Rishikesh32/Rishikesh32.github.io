@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Next-Gen Architectures, MoE & Efficient Sequence Models · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="next-gen-architectures">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>Next-Gen Architectures, MoE & Efficient Sequence Models</h1>
+    <p class="lede">Mixture of Experts (MoE) load balancing, State Space Models (Mamba, Jamba), masked diffusion LMs and Test-Time Training (TTT).</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">To break the quadratic compute bottleneck of standard dense transformers, the frontier is shifting towards sparse Mixture of Experts (MoE), linear-time State Space Models (Mamba), and recurrent Test-Time Training (TTT) architectures.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 200" role="img" aria-label="Sparse Mixture of Experts: Input token passes through gating router. Top-2 router activates Expert 1 and Expert 4, while Experts 2, 3, and 5-8 remain dormant, achieving high model capacity with sparse active compute.">
+  <rect class="d-box" x="20" y="65" width="130" height="70" rx="8"/>
+  <text class="d-title" x="85" y="95" text-anchor="middle">Input Token</text>
+  <text class="d-mono" x="85" y="117" text-anchor="middle">x ∈ R^d</text>
+
+  <line class="d-line-accent" x1="150" y1="100" x2="218" y2="100"/>
+
+  <rect class="d-accent" x="220" y="55" width="150" height="90" rx="8"/>
+  <text class="d-title" x="295" y="90" text-anchor="middle">Gating Router</text>
+  <text class="d-mono" x="295" y="112" text-anchor="middle">Softmax(Top-k(W_g x))</text>
+  <text class="d-label" x="295" y="130" text-anchor="middle">Select Top-2 of 8</text>
+
+  <path class="d-line-signal" d="M370 80 L440 40 L498 40"/>
+  <rect class="d-good" x="500" y="15" width="140" height="50" rx="6"/>
+  <text class="d-title" x="570" y="45" text-anchor="middle">Expert 1 (Active)</text>
+
+  <path class="d-line" d="M370 100 L440 95 L498 95" stroke-dasharray="4"/>
+  <rect class="d-box" x="500" y="75" width="140" height="50" rx="6" opacity="0.4"/>
+  <text class="d-text" x="570" y="105" text-anchor="middle">Experts 2, 3 (Idle)</text>
+
+  <path class="d-line-signal" d="M370 120 L440 160 L498 160"/>
+  <rect class="d-good" x="500" y="135" width="140" height="50" rx="6"/>
+  <text class="d-title" x="570" y="165" text-anchor="middle">Expert 4 (Active)</text>
+
+  <line class="d-line-accent" x1="640" y1="40" x2="680" y2="90"/>
+  <line class="d-line-accent" x1="640" y1="160" x2="680" y2="110"/>
+  <circle class="d-good" cx="700" cy="100" r="18"/>
+  <text class="d-title" x="700" y="106" text-anchor="middle">Σ</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for Next-Gen Architectures, MoE & Efficient Sequence Models.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="moe-topk-routing">
+        <header class="topic-head">
+          <p class="eyebrow">05.1 · Architectural Focus</p>
+          <h2>Mixture of Experts (MoE): top-k routing, expert capacity & token dropping</h2>
+        </header>
+        <p class="lead">MoE replaces dense feed-forward networks with E independent experts, routing each token to top-k experts. Capacity factor limits maximum tokens per expert to avoid GPU load skew.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ y = \sum_{i \in \text{Top-k}} G(x)_i E_i(x), \quad G(x) = \text{softmax}(\text{KeepTopK}(H(x), k)) \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="moe-topk-routing-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="moe-topk-routing-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="moe-topk-routing" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="moe-load-balancing-losses">
+        <header class="topic-head">
+          <p class="eyebrow">05.2 · Architectural Focus</p>
+          <h2>MoE load balancing: auxiliary loss formulations & router z-loss</h2>
+        </header>
+        <p class="lead">Auxiliary balance losses penalize routing collapse where a few popular experts receive all tokens while others remain underutilized.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="moe-load-balancing-losses-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="moe-load-balancing-losses-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="moe-load-balancing-losses" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="ssm-mamba-foundations">
+        <header class="topic-head">
+          <p class="eyebrow">05.3 · Architectural Focus</p>
+          <h2>State Space Models (SSMs): S4, Mamba & selective scan mechanisms</h2>
+        </header>
+        <p class="lead">Mamba replaces attention with continuous-time linear state spaces made input-dependent, achieving linear O(N) training speed and constant O(1) inference state memory.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ h_t = \bar{A}_t h_{t-1} + \bar{B}_t x_t, \quad y_t = C_t h_t \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="ssm-mamba-foundations-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="ssm-mamba-foundations-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="ssm-mamba-foundations" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="hybrid-attention-ssm">
+        <header class="topic-head">
+          <p class="eyebrow">05.4 · Architectural Focus</p>
+          <h2>Hybrid Attention-SSM architectures (Jamba & Griffin)</h2>
+        </header>
+        <p class="lead">Combining interleaved Mamba layers for sequence compression with periodic attention layers to retain exact associative memory retrieval.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="hybrid-attention-ssm-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="hybrid-attention-ssm-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="hybrid-attention-ssm" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="discrete-diffusion-lms">
+        <header class="topic-head">
+          <p class="eyebrow">05.5 · Architectural Focus</p>
+          <h2>Discrete & masked diffusion language models</h2>
+        </header>
+        <p class="lead">Generating text non-autoregressively by progressively unmasking tokens, allowing bidirectional context generation and parallel decoding.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="discrete-diffusion-lms-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="discrete-diffusion-lms-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="discrete-diffusion-lms" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="test-time-training-ttt">
+        <header class="topic-head">
+          <p class="eyebrow">05.6 · Architectural Focus</p>
+          <h2>Test-Time Training (TTT) & linear attention recurrent updates</h2>
+        </header>
+        <p class="lead">TTT transforms the hidden state into a mini machine learning model, taking gradient descent steps on self-supervised objectives at test time.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="test-time-training-ttt-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="test-time-training-ttt-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="test-time-training-ttt" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="compression-pruning-factorization">
+        <header class="topic-head">
+          <p class="eyebrow">05.7 · Architectural Focus</p>
+          <h2>Model compression: structured/unstructured pruning & layer dropping</h2>
+        </header>
+        <p class="lead">Pruning heads, layers, and weight channels with minimal perplexity degradation to deploy models on edge hardware.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="compression-pruning-factorization-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="compression-pruning-factorization-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="compression-pruning-factorization" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

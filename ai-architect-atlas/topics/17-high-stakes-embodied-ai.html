@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>High-Stakes Verticals & Embodied Physical AI · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="high-stakes-embodied-ai">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>High-Stakes Verticals & Embodied Physical AI</h1>
+    <p class="lede">Healthcare FHIR/clinical safety, financial auditability, legal quote verification, robotics VLA models, and ROS2 control loops.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">In mission-critical industries (Healthcare, Finance, Legal, Robotics), an AI hallucination can lead to patient harm, regulatory fines, or physical robot collisions. Systems in these domains require deterministic safety interlocks, strict quote verification, and Sim-to-Real safety transfer.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 190" role="img" aria-label="High-Stakes Architecture with Deterministic Safety Interlock: Probabilistic AI suggestions pass through deterministic safety gates (FHIR validator, Financial compliance checks, or Robotics emergency stops) before executing real-world action.">
+  <rect class="d-box" x="20" y="55" width="160" height="85" rx="8"/>
+  <text class="d-title" x="100" y="85" text-anchor="middle">Probabilistic AI Model</text>
+  <text class="d-mono" x="100" y="105" text-anchor="middle">Clinical VLM / VLA Robot</text>
+
+  <line class="d-line-accent" x1="180" y1="97" x2="248" y2="97"/>
+
+  <rect class="d-signal" x="250" y="55" width="220" height="85" rx="8"/>
+  <text class="d-title" x="360" y="85" text-anchor="middle">Deterministic Safety Gate</text>
+  <text class="d-label" x="360" y="105" text-anchor="middle">FHIR Schema / ROS2 E-Stop</text>
+  <text class="d-mono" x="360" y="122" text-anchor="middle">Zero-Tolerance Interlock</text>
+
+  <line class="d-line-good" x1="470" y1="97" x2="528" y2="97"/>
+  <text class="d-label" x="500" y="85" text-anchor="middle">Verified</text>
+
+  <rect class="d-good" x="530" y="55" width="210" height="85" rx="8"/>
+  <text class="d-title" x="635" y="85" text-anchor="middle">Physical Execution</text>
+  <text class="d-mono" x="635" y="105" text-anchor="middle">Clinical EHR / Robotic Actuator</text>
+  <text class="d-label" x="635" y="122" text-anchor="middle">Full Audit Logging</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for High-Stakes Verticals & Embodied Physical AI.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="healthcare-ai-fhir-clinical-safety">
+        <header class="topic-head">
+          <p class="eyebrow">17.1 · Architectural Focus</p>
+          <h2>Healthcare AI: FHIR integration, ICD-10/SNOMED ontology & clinical safety</h2>
+        </header>
+        <p class="lead">Integrating with electronic health records via Fast Healthcare Interoperability Resources (FHIR) and enforcing medical ontology normalization.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="healthcare-ai-fhir-clinical-safety-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="healthcare-ai-fhir-clinical-safety-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="healthcare-ai-fhir-clinical-safety" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="finance-ai-deterministic-audit-trails">
+        <header class="topic-head">
+          <p class="eyebrow">17.2 · Architectural Focus</p>
+          <h2>Financial AI: time-series foundation models, deterministic audit & risk checks</h2>
+        </header>
+        <p class="lead">Architecting immutable audit trails for financial AI, ensuring every automated trade recommendation links to exact source evidence.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="finance-ai-deterministic-audit-trails-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="finance-ai-deterministic-audit-trails-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="finance-ai-deterministic-audit-trails" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="legal-ai-contract-quote-verification">
+        <header class="topic-head">
+          <p class="eyebrow">17.3 · Architectural Focus</p>
+          <h2>Legal AI: multi-document synthesis, contract cross-referencing & verbatim verification</h2>
+        </header>
+        <p class="lead">Enforcing verbatim quote verification where every statement in a legal memo must map to an exact substring in source contracts.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="legal-ai-contract-quote-verification-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="legal-ai-contract-quote-verification-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="legal-ai-contract-quote-verification" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="embodied-ai-vla-models">
+        <header class="topic-head">
+          <p class="eyebrow">17.4 · Architectural Focus</p>
+          <h2>Embodied AI & Vision-Language-Action (VLA) models</h2>
+        </header>
+        <p class="lead">OpenVLA and RT-2: training models that take camera images and natural language instructions to predict 7-DOF robot arm action trajectories.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="embodied-ai-vla-models-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="embodied-ai-vla-models-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="embodied-ai-vla-models" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="sim-to-real-transfer-randomization">
+        <header class="topic-head">
+          <p class="eyebrow">17.5 · Architectural Focus</p>
+          <h2>Sim-to-Real transfer: domain randomization & robot simulation gyms</h2>
+        </header>
+        <p class="lead">Bridging the reality gap: training policies in GPU simulation environments (Isaac Sim) with domain randomization over friction, lighting, and mass.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="sim-to-real-transfer-randomization-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="sim-to-real-transfer-randomization-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="sim-to-real-transfer-randomization" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="ros2-sensor-fusion-safety-interlocks">
+        <header class="topic-head">
+          <p class="eyebrow">17.6 · Architectural Focus</p>
+          <h2>ROS2 integration, sensor fusion (Camera, LiDAR, IMU) & hardware safety interlocks</h2>
+        </header>
+        <p class="lead">Integrating AI agents with Robot Operating System (ROS2) nodes, enforcing deterministic hardware emergency stops outside neural networks.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="ros2-sensor-fusion-safety-interlocks-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="ros2-sensor-fusion-safety-interlocks-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="ros2-sensor-fusion-safety-interlocks" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

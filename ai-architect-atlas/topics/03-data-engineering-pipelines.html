@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Data Engineering & Real-Time Ingestion · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="data-engineering-pipelines">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>AI Data Engineering & Real-Time Ingestion</h1>
+    <p class="lede">Change Data Capture (CDC), MinHash/LSH deduplication, columnar formats (Arrow/Lance), and unstructured streaming ETL at petabyte scale.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">Data engineering is the foundation of production AI. Real-time RAG and continuous training pipelines require robust Change Data Capture (CDC) from enterprise databases, high-speed LSH deduplication, and zero-copy columnar storage formats like Apache Arrow and Lance.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 200" role="img" aria-label="Streaming Ingestion Pipeline: OLTP Database triggers Debezium CDC into Kafka, processed by streaming workers with MinHash deduplication, saved into Lance columnar storage, and indexed into Vector DB.">
+  <rect class="d-box" x="20" y="65" width="130" height="70" rx="8"/>
+  <text class="d-title" x="85" y="95" text-anchor="middle">OLTP DB</text>
+  <text class="d-label" x="85" y="117" text-anchor="middle">PostgreSQL / MySQL</text>
+
+  <line class="d-line-accent" x1="150" y1="100" x2="208" y2="100"/>
+  <text class="d-label" x="180" y="90" text-anchor="middle">CDC</text>
+
+  <rect class="d-accent" x="210" y="65" width="140" height="70" rx="8"/>
+  <text class="d-title" x="280" y="95" text-anchor="middle">Kafka / Debezium</text>
+  <text class="d-label" x="280" y="117" text-anchor="middle">Event Streaming</text>
+
+  <line class="d-line-accent" x1="350" y1="100" x2="408" y2="100"/>
+
+  <rect class="d-box" x="410" y="65" width="150" height="70" rx="8"/>
+  <text class="d-title" x="485" y="95" text-anchor="middle">MinHash / LSH</text>
+  <text class="d-label" x="485" y="117" text-anchor="middle">Deduplication & Filter</text>
+
+  <line class="d-line-signal" x1="560" y1="100" x2="618" y2="100"/>
+
+  <rect class="d-good" x="620" y="65" width="120" height="70" rx="8"/>
+  <text class="d-title" x="680" y="95" text-anchor="middle">Lance / Index</text>
+  <text class="d-label" x="680" y="117" text-anchor="middle">Zero-Copy Vector</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for AI Data Engineering & Real-Time Ingestion.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="cdc-incremental-indexing">
+        <header class="topic-head">
+          <p class="eyebrow">03.1 · Architectural Focus</p>
+          <h2>Incremental indexing & Change Data Capture (CDC) for real-time RAG</h2>
+        </header>
+        <p class="lead">Using Debezium and Kafka to capture document inserts, updates, and deletes directly from database write-ahead logs (WAL), updating vector indices incrementally.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="cdc-incremental-indexing-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="cdc-incremental-indexing-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="cdc-incremental-indexing" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="minhash-lsh-dedup">
+        <header class="topic-head">
+          <p class="eyebrow">03.2 · Architectural Focus</p>
+          <h2>MinHash & Locality Sensitive Hashing (LSH) deduplication at scale</h2>
+        </header>
+        <p class="lead">Detecting near-duplicate text documents across millions of records using k-shingles, MinHash signatures, and banded LSH hash buckets.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ J(A, B) = \frac{|A \cap B|}{|A \cup B|} \approx P(\min(h(A)) = \min(h(B))) \]</div>
+        <pre class="code"><code>from datasketch import MinHash, MinHashLSH
+
+# Set up LSH index for document deduplication
+lsh = MinHashLSH(threshold=0.85, num_perm=128)
+m1 = MinHash(num_perm=128)
+for word in "transformer architecture attention mechanism".split():
+    m1.update(word.encode('utf8'))
+lsh.insert("doc1", m1)</code></pre>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="minhash-lsh-dedup-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="minhash-lsh-dedup-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="minhash-lsh-dedup" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="columnar-storage-formats">
+        <header class="topic-head">
+          <p class="eyebrow">03.3 · Architectural Focus</p>
+          <h2>Columnar formats: Apache Arrow, Parquet & Lance for vector search</h2>
+        </header>
+        <p class="lead">Lance format provides zero-copy disk-to-GPU memory reads, nested vector structures, and sub-millisecond point lookups for fast retrieval.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="columnar-storage-formats-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="columnar-storage-formats-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="columnar-storage-formats" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="webdataset-streaming">
+        <header class="topic-head">
+          <p class="eyebrow">03.4 · Architectural Focus</p>
+          <h2>WebDataset & streaming petabyte-scale multi-modal datasets</h2>
+        </header>
+        <p class="lead">Sharded POSIX tar archives allowing streaming pretraining datasets over S3/GCS without local disk caching or filesystem inode bottlenecks.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="webdataset-streaming-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="webdataset-streaming-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="webdataset-streaming" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="unstructured-etl-pipelines">
+        <header class="topic-head">
+          <p class="eyebrow">03.5 · Architectural Focus</p>
+          <h2>Unstructured ETL: layout-aware PDF, OCR, audio & video extraction</h2>
+        </header>
+        <p class="lead">Extracting tables, bounding boxes, reading order, and OCR transcriptions from complex documents before text chunking.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="unstructured-etl-pipelines-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="unstructured-etl-pipelines-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="unstructured-etl-pipelines" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="dataset-lineage-versioning">
+        <header class="topic-head">
+          <p class="eyebrow">03.6 · Architectural Focus</p>
+          <h2>Dataset lineage, versioning & catalog management (DVC, LakeFS)</h2>
+        </header>
+        <p class="lead">Git-like version control for binary data blobs, ensuring every trained checkpoint maps back to an immutable, reproducible dataset hash.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="dataset-lineage-versioning-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="dataset-lineage-versioning-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="dataset-lineage-versioning" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="synthetic-data-filtering">
+        <header class="topic-head">
+          <p class="eyebrow">03.7 · Architectural Focus</p>
+          <h2>Synthetic trajectory generation & quality filtering pipelines</h2>
+        </header>
+        <p class="lead">Generating diverse synthetic datasets with LLMs followed by rule-based, reward-model, and perplexity-based filtering to eliminate contamination.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="synthetic-data-filtering-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="synthetic-data-filtering-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="synthetic-data-filtering" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformer Internals, Attention & Scaling Physics · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="transformer-internals">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>Transformer Internals, Attention & Scaling Physics</h1>
+    <p class="lede">MHA, MQA, GQA, MLA (DeepSeek), FlashAttention SRAM IO-awareness, RoPE/YaRN context scaling, and KV cache memory math.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">The transformer architecture is governed by hardware memory bandwidth limits. Understanding Multi-Head Latent Attention (MLA), FlashAttention tiling, and rotary position embeddings (RoPE) allows an AI Architect to maximize token throughput and context window length without out-of-memory crashes.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 210" role="img" aria-label="FlashAttention IO-Aware Tiling: High-bandwidth Memory (HBM, 80GB, 2TB/s) blocks are loaded into fast on-chip SRAM (192KB per SM, 19TB/s). Softmax scaling and matrix multiplications execute entirely in SRAM without writing intermediate N x N attention matrices back to HBM.">
+  <rect class="d-box" x="20" y="30" width="300" height="150" rx="10"/>
+  <text class="d-title" x="170" y="60" text-anchor="middle">GPU HBM (High-Bandwidth Memory)</text>
+  <text class="d-mono" x="170" y="85" text-anchor="middle">Capacity: 80GB–141GB · Speed: ~2.0 TB/s</text>
+  <rect class="d-accent" x="40" y="105" width="70" height="50" rx="6"/>
+  <text class="d-title" x="75" y="135" text-anchor="middle">Q</text>
+  <rect class="d-accent" x="135" y="105" width="70" height="50" rx="6"/>
+  <text class="d-title" x="170" y="135" text-anchor="middle">K</text>
+  <rect class="d-accent" x="230" y="105" width="70" height="50" rx="6"/>
+  <text class="d-title" x="265" y="135" text-anchor="middle">V</text>
+
+  <line class="d-line-signal" x1="320" y1="105" x2="438" y2="105"/>
+  <text class="d-label" x="380" y="95" text-anchor="middle">Tile Load</text>
+
+  <rect class="d-good" x="440" y="30" width="300" height="150" rx="10"/>
+  <text class="d-title" x="590" y="60" text-anchor="middle">On-Chip SRAM (Streaming Multiprocessor)</text>
+  <text class="d-mono" x="590" y="85" text-anchor="middle">Capacity: ~192 KB/SM · Speed: ~19 TB/s (10x faster)</text>
+  <rect class="d-box" x="460" y="105" width="260" height="50" rx="6"/>
+  <text class="d-title" x="590" y="130" text-anchor="middle">Online Softmax & Matmul</text>
+  <text class="d-label" x="590" y="146" text-anchor="middle">Zero intermediate N x N writes to HBM</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for Transformer Internals, Attention & Scaling Physics.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="scaled-dot-product-mha">
+        <header class="topic-head">
+          <p class="eyebrow">04.1 · Architectural Focus</p>
+          <h2>Scaled dot-product attention & Multi-Head Attention (MHA)</h2>
+        </header>
+        <p class="lead">Standard MHA projects queries, keys, and values into h independent attention heads. As sequence length N increases, attention computation scales with O(N^2).</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ \text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V \]</div>
+        <pre class="code"><code>import torch
+import math
+
+def scaled_dot_product_attention(Q, K, V, mask=None):
+    d_k = Q.size(-1)
+    scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k)
+    if mask is not None:
+        scores = scores.masked_fill(mask == 0, -1e9)
+    attn_weights = torch.softmax(scores, dim=-1)
+    return torch.matmul(attn_weights, V), attn_weights</code></pre>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="scaled-dot-product-mha-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="scaled-dot-product-mha-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="scaled-dot-product-mha" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="mqa-gqa-mechanics">
+        <header class="topic-head">
+          <p class="eyebrow">04.2 · Architectural Focus</p>
+          <h2>Multi-Query (MQA) & Grouped-Query Attention (GQA) architectures</h2>
+        </header>
+        <p class="lead">MQA shares a single Key/Value head across all Query heads. GQA partitions Query heads into g groups, balancing memory bandwidth savings with representational power.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="mqa-gqa-mechanics-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="mqa-gqa-mechanics-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="mqa-gqa-mechanics" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="mla-latent-attention">
+        <header class="topic-head">
+          <p class="eyebrow">04.3 · Architectural Focus</p>
+          <h2>Multi-Head Latent Attention (MLA) deep-dive (DeepSeek architecture)</h2>
+        </header>
+        <p class="lead">MLA low-rank compresses the Keys and Values into a single latent vector during inference, slashing KV cache memory footprint by up to 93% compared to standard MHA.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ c_t^{KV} = W^{DKV} h_t, \quad k_t^C = W^{UK} c_t^{KV}, \quad v_t^C = W^{UV} c_t^{KV} \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="mla-latent-attention-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="mla-latent-attention-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="mla-latent-attention" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="flash-attention-io">
+        <header class="topic-head">
+          <p class="eyebrow">04.4 · Architectural Focus</p>
+          <h2>FlashAttention: SRAM vs. HBM IO-awareness & online softmax tiling</h2>
+        </header>
+        <p class="lead">FlashAttention computes exact softmax over sequence tiles loaded into GPU SRAM, avoiding quadratic read/write roundtrips to HBM and achieving 2–4x speedups.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="flash-attention-io-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="flash-attention-io-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="flash-attention-io" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="rope-yarn-context-scaling">
+        <header class="topic-head">
+          <p class="eyebrow">04.5 · Architectural Focus</p>
+          <h2>Rotary Position Embeddings (RoPE), YaRN & NTK-aware context scaling</h2>
+        </header>
+        <p class="lead">RoPE encodes relative position by rotating query and key vectors in complex 2D planes. YaRN and NTK-aware scaling interpolate frequency bands to extend context up to 128k+ tokens.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ R_{\Theta, m}^d = \text{diag}(R_{\theta_1, m}, R_{\theta_2, m}, \dots, R_{\theta_{d/2}, m}) \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="rope-yarn-context-scaling-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="rope-yarn-context-scaling-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="rope-yarn-context-scaling" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="attention-sinks-streaming">
+        <header class="topic-head">
+          <p class="eyebrow">04.6 · Architectural Focus</p>
+          <h2>Attention sinks, streaming context & length generalization</h2>
+        </header>
+        <p class="lead">Initial tokens absorb enormous attention softmax mass regardless of semantic content. Preserving the initial 4 sink tokens prevents perplexity collapse during infinite context streaming.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="attention-sinks-streaming-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="attention-sinks-streaming-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="attention-sinks-streaming" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="kv-cache-memory-math">
+        <header class="topic-head">
+          <p class="eyebrow">04.7 · Architectural Focus</p>
+          <h2>KV cache memory math: compute vs. memory bandwidth bottlenecks</h2>
+        </header>
+        <p class="lead">Memory required for KV cache = 2 * 2 * n_layers * n_heads * d_head * seq_len * batch_size bytes. In autoregressive decoding, memory bandwidth, not FLOPS, governs latency.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="kv-cache-memory-math-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="kv-cache-memory-math-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="kv-cache-memory-math" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

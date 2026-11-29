@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Real-Time Audio, Speech & Multimodal Streaming · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="realtime-speech-multimodal">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>Real-Time Audio, Speech & Multimodal Streaming</h1>
+    <p class="lede">WebRTC/WebSocket voice pipelines, VAD and conversational barge-in, native Speech-to-Speech, neural codecs and VLM video sampling.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">Voice AI demands sub-300ms total roundtrip latency to achieve natural human conversation. This necessitates low-latency WebRTC media streams, Voice Activity Detection (VAD) for natural barge-in interruptions, and native Speech-to-Speech foundation models.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Real-Time Voice Architecture: User speaks over WebRTC media stream. Silero VAD detects speech boundary with sub-30ms latency. Transmitted to Native Speech-to-Speech model generating discrete audio tokens streamed back to speaker.">
+  <rect class="d-box" x="20" y="55" width="150" height="85" rx="8"/>
+  <text class="d-title" x="95" y="85" text-anchor="middle">Client Audio Stream</text>
+  <text class="d-mono" x="95" y="105" text-anchor="middle">WebRTC / Opus 48kHz</text>
+
+  <line class="d-line-accent" x1="170" y1="97" x2="228" y2="97"/>
+
+  <rect class="d-accent" x="230" y="55" width="160" height="85" rx="8"/>
+  <text class="d-title" x="310" y="85" text-anchor="middle">Voice Activity (VAD)</text>
+  <text class="d-mono" x="310" y="105" text-anchor="middle">Silero VAD &lt; 20ms</text>
+  <text class="d-label" x="310" y="122" text-anchor="middle">Barge-in Interrupt Logic</text>
+
+  <line class="d-line-signal" x1="390" y1="97" x2="448" y2="97"/>
+
+  <rect class="d-good" x="450" y="55" width="180" height="85" rx="8"/>
+  <text class="d-title" x="540" y="85" text-anchor="middle">Native Speech-to-Speech</text>
+  <text class="d-mono" x="540" y="105" text-anchor="middle">Discrete Neural Codecs</text>
+  <text class="d-label" x="540" y="122" text-anchor="middle">Zero Cascaded ASR/TTS Latency</text>
+
+  <line class="d-line-accent" x1="630" y1="97" x2="688" y2="97"/>
+
+  <rect class="d-box" x="690" y="55" width="50" height="85" rx="8"/>
+  <text class="d-title" x="715" y="102" text-anchor="middle">🔊</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for Real-Time Audio, Speech & Multimodal Streaming.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="webrtc-websocket-voice-pipelines">
+        <header class="topic-head">
+          <p class="eyebrow">14.1 · Architectural Focus</p>
+          <h2>Real-time voice architecture: WebSockets, WebRTC & audio media streams</h2>
+        </header>
+        <p class="lead">Comparing WebSockets vs. WebRTC: why WebRTC UDP transport is required to eliminate audio packet retransmission buffer bloat.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="webrtc-websocket-voice-pipelines-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="webrtc-websocket-voice-pipelines-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="webrtc-websocket-voice-pipelines" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="vad-barge-in-handling">
+        <header class="topic-head">
+          <p class="eyebrow">14.2 · Architectural Focus</p>
+          <h2>Voice Activity Detection (VAD) & conversational barge-in handling</h2>
+        </header>
+        <p class="lead">Configuring Silero VAD energy thresholds and frame buffers to cancel in-flight audio playback the instant the user begins speaking.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="vad-barge-in-handling-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="vad-barge-in-handling-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="vad-barge-in-handling" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="cascaded-vs-native-s2s">
+        <header class="topic-head">
+          <p class="eyebrow">14.3 · Architectural Focus</p>
+          <h2>Cascaded voice pipelines (ASR → LLM → TTS) vs. native Speech-to-Speech</h2>
+        </header>
+        <p class="lead">Analyzing latency budgets: cascaded pipelines (ASR + LLM + TTS = 600–1200ms) vs. end-to-end native audio models (200–350ms).</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="cascaded-vs-native-s2s-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="cascaded-vs-native-s2s-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="cascaded-vs-native-s2s" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="neural-audio-codecs-encodec-mimi">
+        <header class="topic-head">
+          <p class="eyebrow">14.4 · Architectural Focus</p>
+          <h2>Neural audio codecs: EnCodec, Mimi & discrete token audio modeling</h2>
+        </header>
+        <p class="lead">Discretizing continuous audio waveforms into RVQ (Residual Vector Quantization) tokens for direct language model generation.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="neural-audio-codecs-encodec-mimi-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="neural-audio-codecs-encodec-mimi-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="neural-audio-codecs-encodec-mimi" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="vlm-patch-projection-grounding">
+        <header class="topic-head">
+          <p class="eyebrow">14.5 · Architectural Focus</p>
+          <h2>Vision-Language Models (VLMs): image tokens, patch projection & UI grounding</h2>
+        </header>
+        <p class="lead">Splitting images into 14x14 patches, projecting patches into LLM embedding space via linear projections, and grounding visual bounding boxes.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="vlm-patch-projection-grounding-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="vlm-patch-projection-grounding-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="vlm-patch-projection-grounding" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="video-sampling-temporal-aggregation">
+        <header class="topic-head">
+          <p class="eyebrow">14.6 · Architectural Focus</p>
+          <h2>Video stream frame sampling, temporal aggregation & scene understanding</h2>
+        </header>
+        <p class="lead">Downsampling video streams to keyframes (1–2 fps) and applying temporal token pooling to reason over long video clips.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="video-sampling-temporal-aggregation-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="video-sampling-temporal-aggregation-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="video-sampling-temporal-aggregation" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

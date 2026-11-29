@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Production RAG, Multimodal Search & Knowledge Graphs · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="production-rag-search">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>Production RAG, Multimodal Search & Knowledge Graphs</h1>
+    <p class="lede">Layout-aware parsing, Matryoshka embeddings, ColBERT late interaction, hybrid RRF, HNSW/DiskANN, and GraphRAG ontologies.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">Naive vector search fails in production. Enterprise RAG requires layout-aware VLM document parsing, hybrid sparse-dense retrieval fused with Reciprocal Rank Fusion (RRF), cross-encoder rerankers, and GraphRAG knowledge graph entity resolution.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 210" role="img" aria-label="Advanced Hybrid RAG Architecture: Query splits into BM25 (sparse lexical) and Dense Embeddings. Top candidates merged via Reciprocal Rank Fusion (RRF), filtered by Cross-Encoder Reranker, enriched with GraphRAG knowledge entities, and fed to LLM.">
+  <rect class="d-box" x="20" y="70" width="120" height="65" rx="6"/>
+  <text class="d-title" x="80" y="100" text-anchor="middle">User Query</text>
+
+  <path class="d-line-accent" d="M140 85 L200 45 L218 45"/>
+  <rect class="d-accent" x="220" y="20" width="140" height="50" rx="6"/>
+  <text class="d-title" x="290" y="45" text-anchor="middle">BM25 / SPLADE</text>
+  <text class="d-label" x="290" y="60" text-anchor="middle">Exact Lexical Match</text>
+
+  <path class="d-line-accent" d="M140 115 L200 155 L218 155"/>
+  <rect class="d-accent" x="220" y="130" width="140" height="50" rx="6"/>
+  <text class="d-title" x="290" y="155" text-anchor="middle">Dense Embedding</text>
+  <text class="d-label" x="290" y="170" text-anchor="middle">HNSW / DiskANN</text>
+
+  <line class="d-line-signal" x1="360" y1="45" x2="410" y2="90"/>
+  <line class="d-line-signal" x1="360" y1="155" x2="410" y2="110"/>
+
+  <rect class="d-good" x="410" y="70" width="140" height="65" rx="6"/>
+  <text class="d-title" x="480" y="97" text-anchor="middle">Hybrid RRF</text>
+  <text class="d-label" x="480" y="117" text-anchor="middle">Reciprocal Fusion</text>
+
+  <line class="d-line-accent" x1="550" y1="102" x2="598" y2="102"/>
+
+  <rect class="d-box" x="600" y="70" width="140" height="65" rx="6"/>
+  <text class="d-title" x="670" y="97" text-anchor="middle">Cross-Encoder</text>
+  <text class="d-label" x="670" y="117" text-anchor="middle">Rerank & Ground</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for Production RAG, Multimodal Search & Knowledge Graphs.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="layout-aware-vlm-parsing">
+        <header class="topic-head">
+          <p class="eyebrow">11.1 · Architectural Focus</p>
+          <h2>Document parsing: layout-aware hierarchy & VLM document grounding</h2>
+        </header>
+        <p class="lead">Extracting tables, diagrams, and hierarchy using vision-language parsers (ColPali) rather than stripping text into flat ungrounded strings.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="layout-aware-vlm-parsing-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="layout-aware-vlm-parsing-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="layout-aware-vlm-parsing" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="chunking-parent-child-context">
+        <header class="topic-head">
+          <p class="eyebrow">11.2 · Architectural Focus</p>
+          <h2>Chunking strategies: semantic, parent-child hierarchical & contextual</h2>
+        </header>
+        <p class="lead">Parent-child chunking indexes small granular child chunks for precise vector matches while passing the entire parent section to the LLM for full contextual comprehension.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="chunking-parent-child-context-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="chunking-parent-child-context-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="chunking-parent-child-context" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="embeddings-matryoshka-colbert">
+        <header class="topic-head">
+          <p class="eyebrow">11.3 · Architectural Focus</p>
+          <h2>Embedding representations: Matryoshka embeddings & ColBERT late interaction</h2>
+        </header>
+        <p class="lead">Matryoshka Representation Learning (MRL) allows vector truncation from 1536 down to 256 dimensions with negligible accuracy loss; ColBERT token-level late interaction matches fine details.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ \text{Score}(Q, D) = \sum_{i \in Q} \max_{j \in D} \left( E_q(q_i) \cdot E_d(d_j) \right) \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="embeddings-matryoshka-colbert-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="embeddings-matryoshka-colbert-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="embeddings-matryoshka-colbert" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="sparse-retrieval-bm25-splade">
+        <header class="topic-head">
+          <p class="eyebrow">11.4 · Architectural Focus</p>
+          <h2>Sparse retrieval: BM25, SPLADE & learned lexical indexes</h2>
+        </header>
+        <p class="lead">Combining dense vectors with learned sparse expansions (SPLADE) to guarantee exact retrieval of part numbers, codes, and rare technical keywords.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="sparse-retrieval-bm25-splade-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="sparse-retrieval-bm25-splade-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="sparse-retrieval-bm25-splade" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="hybrid-search-rrf-algorithms">
+        <header class="topic-head">
+          <p class="eyebrow">11.5 · Architectural Focus</p>
+          <h2>Hybrid search & Reciprocal Rank Fusion (RRF) algorithms</h2>
+        </header>
+        <p class="lead">Fusing ranked lists without arbitrary score normalization using Reciprocal Rank Fusion.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ \text{RRF\_Score}(d) = \sum_{m \in M} \frac{1}{k + r_m(d)}, \quad k \approx 60 \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="hybrid-search-rrf-algorithms-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="hybrid-search-rrf-algorithms-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="hybrid-search-rrf-algorithms" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="cross-encoder-reranking-mmr">
+        <header class="topic-head">
+          <p class="eyebrow">11.6 · Architectural Focus</p>
+          <h2>Cross-encoder rerankers & Maximal Marginal Relevance (MMR)</h2>
+        </header>
+        <p class="lead">Applying deep cross-encoder attention over the top-50 retrieved candidates, followed by Maximal Marginal Relevance (MMR) to eliminate redundant chunks.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="cross-encoder-reranking-mmr-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="cross-encoder-reranking-mmr-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="cross-encoder-reranking-mmr" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="vector-indexes-hnsw-diskann">
+        <header class="topic-head">
+          <p class="eyebrow">11.7 · Architectural Focus</p>
+          <h2>Vector index internals: HNSW graph parameters, IVF-PQ & DiskANN</h2>
+        </header>
+        <p class="lead">Hierarchical Navigable Small World (HNSW) graph indexing trade-offs: efConstruction, M, and SSD-optimized DiskANN for billion-scale vector collections.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="vector-indexes-hnsw-diskann-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="vector-indexes-hnsw-diskann-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="vector-indexes-hnsw-diskann" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="rbac-security-pre-post-filtering">
+        <header class="topic-head">
+          <p class="eyebrow">11.8 · Architectural Focus</p>
+          <h2>Pre-filtering vs. post-filtering & enterprise RBAC/ACL security enforcement</h2>
+        </header>
+        <p class="lead">Enforcing Role-Based Access Control (RBAC) metadata filters during vector indexing (pre-filtering) to guarantee users never retrieve unprivileged documents.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="rbac-security-pre-post-filtering-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="rbac-security-pre-post-filtering-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="rbac-security-pre-post-filtering" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="graphrag-entity-cypher-synthesis">
+        <header class="topic-head">
+          <p class="eyebrow">11.9 · Architectural Focus</p>
+          <h2>GraphRAG: ontology extraction, entity resolution & Cypher query synthesis</h2>
+        </header>
+        <p class="lead">Extracting knowledge graphs of entities and relationships, enabling global community summarization and Cypher graph traversals across complex corporate documentation.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="graphrag-entity-cypher-synthesis-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="graphrag-entity-cypher-synthesis-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="graphrag-entity-cypher-synthesis" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

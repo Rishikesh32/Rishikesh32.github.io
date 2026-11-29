@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Post-Training, Alignment, RLVR & Reasoning Models · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="post-training-reasoning">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>Post-Training, Alignment, RLVR & Reasoning Models</h1>
+    <p class="lede">SFT recipes, LoRA/DoRA, RLHF, DPO, RLVR, GRPO, reward hacking mitigation, test-time compute scaling and distillation.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">Post-training turns base pretrained foundation models into obedient, highly aligned assistants and deep reasoning agents. State-of-the-art post-training combines Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Reinforcement Learning with Verifiable Rewards (RLVR/GRPO).</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Post-Training Pipeline: Base Model undergoes SFT on high-quality instruction pairs, followed by Preference Alignment (DPO / RLVR with GRPO rule-based verifiers), producing a frontier reasoning model with test-time compute scaling.">
+  <rect class="d-box" x="20" y="60" width="130" height="70" rx="8"/>
+  <text class="d-title" x="85" y="90" text-anchor="middle">Base Model</text>
+  <text class="d-label" x="85" y="112" text-anchor="middle">Pretrained Weights</text>
+
+  <line class="d-line-accent" x1="150" y1="95" x2="208" y2="95"/>
+  <text class="d-label" x="180" y="85" text-anchor="middle">SFT</text>
+
+  <rect class="d-accent" x="210" y="60" width="150" height="70" rx="8"/>
+  <text class="d-title" x="285" y="90" text-anchor="middle">Instruction SFT</text>
+  <text class="d-label" x="285" y="112" text-anchor="middle">Curated Trajectories</text>
+
+  <line class="d-line-accent" x1="360" y1="95" x2="418" y2="95"/>
+  <text class="d-label" x="390" y="85" text-anchor="middle">Align</text>
+
+  <rect class="d-box" x="420" y="60" width="160" height="70" rx="8"/>
+  <text class="d-title" x="500" y="90" text-anchor="middle">DPO / RLVR (GRPO)</text>
+  <text class="d-label" x="500" y="112" text-anchor="middle">Verifiable Reward Model</text>
+
+  <line class="d-line-signal" x1="580" y1="95" x2="638" y2="95"/>
+
+  <rect class="d-good" x="640" y="60" width="100" height="70" rx="8"/>
+  <text class="d-title" x="690" y="90" text-anchor="middle">Reasoning</text>
+  <text class="d-label" x="690" y="112" text-anchor="middle">Test-Time Think</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for Post-Training, Alignment, RLVR & Reasoning Models.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="sft-data-recipes">
+        <header class="topic-head">
+          <p class="eyebrow">06.1 · Architectural Focus</p>
+          <h2>Supervised Fine-Tuning (SFT) data recipes & format curation</h2>
+        </header>
+        <p class="lead">Curating high-density instructional datasets with diverse system prompts, multi-turn dialogues, tool-use traces, and clean conversational masking.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="sft-data-recipes-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="sft-data-recipes-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="sft-data-recipes" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="peft-lora-qlora-dora">
+        <header class="topic-head">
+          <p class="eyebrow">06.2 · Architectural Focus</p>
+          <h2>PEFT: LoRA, QLoRA & Weight-Decomposed Low-Rank Adaptation (DoRA)</h2>
+        </header>
+        <p class="lead">DoRA decomposes weights into magnitude and directional components, updating directions with low-rank adapters and matching full fine-tuning performance.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ W = m \frac{W_0 + \frac{\alpha}{r} B A}{\|W_0 + \frac{\alpha}{r} B A\|_F} \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="peft-lora-qlora-dora-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="peft-lora-qlora-dora-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="peft-lora-qlora-dora" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="rlhf-reward-modeling">
+        <header class="topic-head">
+          <p class="eyebrow">06.3 · Architectural Focus</p>
+          <h2>Reinforcement Learning from Human Feedback (RLHF) & Bradley-Terry reward models</h2>
+        </header>
+        <p class="lead">Training scalar reward models on human pairwise preferences to score helpfulness and harmlessness.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="rlhf-reward-modeling-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="rlhf-reward-modeling-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="rlhf-reward-modeling" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="dpo-implicit-rewards">
+        <header class="topic-head">
+          <p class="eyebrow">06.4 · Architectural Focus</p>
+          <h2>Direct Preference Optimization (DPO) & reference policy dynamics</h2>
+        </header>
+        <p class="lead">DPO mathematically reformulates RLHF to optimize policy weights directly on preference pairs without training a separate reward model or running unstable PPO loops.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ \mathcal{L}_{DPO}(\pi_\theta; \pi_{ref}) = -\mathbb{E}_{(x, y_w, y_l)} \left[ \log \sigma \left( \beta \log \frac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)} - \beta \log \frac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)} \right) \right] \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="dpo-implicit-rewards-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="dpo-implicit-rewards-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="dpo-implicit-rewards" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="rlvr-grpo-reasoning">
+        <header class="topic-head">
+          <p class="eyebrow">06.5 · Architectural Focus</p>
+          <h2>Reinforcement Learning with Verifiable Rewards (RLVR) & GRPO</h2>
+        </header>
+        <p class="lead">Group Relative Policy Optimization (GRPO) samples groups of candidate outputs for a prompt, evaluating them against deterministic ground truth (unit tests, math solvers) without a critic network.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="rlvr-grpo-reasoning-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="rlvr-grpo-reasoning-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="rlvr-grpo-reasoning" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="reward-hacking-sycophancy">
+        <header class="topic-head">
+          <p class="eyebrow">06.6 · Architectural Focus</p>
+          <h2>Reward hacking, sycophancy & mode collapse prevention</h2>
+        </header>
+        <p class="lead">Mitigating reward hacking where models generate overly verbose or sycophantic outputs to game heuristic reward functions.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="reward-hacking-sycophancy-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="reward-hacking-sycophancy-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="reward-hacking-sycophancy" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="test-time-compute-search">
+        <header class="topic-head">
+          <p class="eyebrow">06.7 · Architectural Focus</p>
+          <h2>Test-time compute: search over thinking tokens, MCTS & verifier models</h2>
+        </header>
+        <p class="lead">Scaling inference compute: allocating token budgets to explicit reasoning traces, beam search, and Monte Carlo Tree Search verified by Process Reward Models (PRMs).</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="test-time-compute-search-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="test-time-compute-search-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="test-time-compute-search" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="distillation-synthetic-trajectories">
+        <header class="topic-head">
+          <p class="eyebrow">06.8 · Architectural Focus</p>
+          <h2>Model distillation & synthetic trajectory generation</h2>
+        </header>
+        <p class="lead">Distilling reasoning capabilities from frontier models into compact 3B–8B SLMs using filtered chain-of-thought synthetic traces.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="distillation-synthetic-trajectories-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="distillation-synthetic-trajectories-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="distillation-synthetic-trajectories" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

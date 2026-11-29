@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generative Media, World Models & Spatial AI · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="generative-media-spatial">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>Generative Media, World Models & Spatial AI</h1>
+    <p class="lede">Diffusion math, flow-matching, ControlNet conditioning, video temporal consistency, digital avatars, and 3D Gaussian Splatting.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">Beyond text and audio lies spatial generative intelligence. Diffusion models, continuous flow matching, 3D Gaussian Splatting, and neural world models enable physics-grounded synthetic environments and digital humans.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 190" role="img" aria-label="Generative Diffusion & Flow Matching: Gaussian noise latent progressively denoised conditioned on cross-attention text embeddings and ControlNet spatial geometry maps to reconstruct photorealistic imagery.">
+  <rect class="d-box" x="20" y="55" width="140" height="85" rx="8"/>
+  <text class="d-title" x="90" y="85" text-anchor="middle">Gaussian Noise</text>
+  <text class="d-mono" x="90" y="105" text-anchor="middle">z_T ~ N(0, I)</text>
+
+  <line class="d-line-accent" x1="160" y1="97" x2="228" y2="97"/>
+
+  <rect class="d-accent" x="230" y="55" width="220" height="85" rx="8"/>
+  <text class="d-title" x="340" y="85" text-anchor="middle">Flow Matching / U-Net</text>
+  <text class="d-label" x="340" y="105" text-anchor="middle">Velocity Field Integration</text>
+  <text class="d-mono" x="340" y="122" text-anchor="middle">Conditioned on Text &amp; ControlNet</text>
+
+  <line class="d-line-signal" x1="450" y1="97" x2="518" y2="97"/>
+
+  <rect class="d-good" x="520" y="55" width="220" height="85" rx="8"/>
+  <text class="d-title" x="630" y="85" text-anchor="middle">Spatial Image / 3D Splat</text>
+  <text class="d-mono" x="630" y="105" text-anchor="middle">VAE Decode / NeRF Volume</text>
+  <text class="d-label" x="630" y="122" text-anchor="middle">Photorealistic Output</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for Generative Media, World Models & Spatial AI.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="diffusion-flow-matching-math">
+        <header class="topic-head">
+          <p class="eyebrow">15.1 · Architectural Focus</p>
+          <h2>Diffusion & flow-matching mathematical foundations</h2>
+        </header>
+        <p class="lead">Understanding forward noise schedules, reverse stochastic differential equations (SDEs), and deterministic flow matching ODEs.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        <div class="formula">\[ \frac{d x_t}{dt} = v_t(x_t), \quad x_1 = x_0 + \int_0^1 v_t(x_t) dt \]</div>
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="diffusion-flow-matching-math-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="diffusion-flow-matching-math-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="diffusion-flow-matching-math" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="controlnet-ip-adapter-conditioning">
+        <header class="topic-head">
+          <p class="eyebrow">15.2 · Architectural Focus</p>
+          <h2>Conditioning mechanisms: ControlNet, IP-Adapter & cross-attention</h2>
+        </header>
+        <p class="lead">Injecting spatial control: locking diffusion backbone weights and training zero-convolution branch adapters conditioned on depth, canny edges, or pose.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="controlnet-ip-adapter-conditioning-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="controlnet-ip-adapter-conditioning-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="controlnet-ip-adapter-conditioning" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="video-generation-temporal-consistency">
+        <header class="topic-head">
+          <p class="eyebrow">15.3 · Architectural Focus</p>
+          <h2>Video generation & temporal consistency across frames</h2>
+        </header>
+        <p class="lead">Temporal attention mechanisms, 3D convolutions, and optical flow warping to eliminate flicker and maintain object permanence in video models.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="video-generation-temporal-consistency-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="video-generation-temporal-consistency-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="video-generation-temporal-consistency" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="realtime-avatars-lipsync">
+        <header class="topic-head">
+          <p class="eyebrow">15.4 · Architectural Focus</p>
+          <h2>Real-time digital avatars, lip-sync pipelines & facial landmarks</h2>
+        </header>
+        <p class="lead">Warping 2D/3D facial mesh landmarks synchronized with audio phonemes in real time for virtual customer support avatars.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="realtime-avatars-lipsync-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="realtime-avatars-lipsync-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="realtime-avatars-lipsync" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="gaussian-splatting-nerfs">
+        <header class="topic-head">
+          <p class="eyebrow">15.5 · Architectural Focus</p>
+          <h2>3D Gaussian Splatting & Neural Radiance Fields (NeRFs)</h2>
+        </header>
+        <p class="lead">Representing 3D scenes as millions of anisotropic 3D Gaussians with covariance matrices, rendering at over 100 fps on standard GPUs.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="gaussian-splatting-nerfs-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="gaussian-splatting-nerfs-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="gaussian-splatting-nerfs" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="world-models-physical-simulation">
+        <header class="topic-head">
+          <p class="eyebrow">15.6 · Architectural Focus</p>
+          <h2>World models & simulation environments for physical and synthetic reasoning</h2>
+        </header>
+        <p class="lead">Training generative world models that predict future visual and physical states conditioned on agent actions.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="world-models-physical-simulation-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="world-models-physical-simulation-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="world-models-physical-simulation" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>High-Throughput Serving & Engine Optimization · AI Architect Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="../assets/data.js"></script>
+<script src="../assets/app.js"></script>
+</head>
+<body data-area="serving-optimization">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="var(--accent)"/>
+        <path d="M5 20 L13 6 L21 20 Z" stroke="var(--accent-ink)" stroke-width="1.8" fill="none"/>
+        <circle cx="13" cy="6" r="2.2" fill="var(--accent-ink)"/>
+        <circle cx="9" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <circle cx="17" cy="13" r="1.8" fill="var(--accent-ink)"/>
+        <line x1="8" y1="14" x2="18" y2="14" stroke="var(--accent-ink)" stroke-width="1.4"/>
+      </svg>
+      AI Architect Atlas
+    </a>
+    <span class="crumb" data-fill="crumb"></span>
+    <span class="spacer"></span>
+    <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-fill="eyebrow"></p>
+    <h1>High-Throughput Serving & Engine Optimization</h1>
+    <p class="lede">Continuous batching, PagedAttention, radix caching, chunked prefill, speculative decoding, and vLLM/SGLang runtimes.</p>
+    <div class="meta" data-fill="meta"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="layout">
+    <nav class="toc" aria-label="Subtopics">
+      <p class="eyebrow">In this area</p>
+      <ol data-fill="toc"></ol>
+    </nav>
+
+    <main class="content">
+      <div class="overview">
+        <p class="lead">Serving LLMs at enterprise scale requires optimizing memory bandwidth and GPU compute utilization. Continuous batching, virtual memory PagedAttention, and prefill-decode disaggregation deliver 10x higher goodput while keeping Time-to-First-Token (TTFT) sub-100ms.</p>
+        <figure>
+          <div class="diagram">
+            <svg viewBox="0 0 760 200" role="img" aria-label="Continuous Batching & PagedAttention: Iteration-level scheduling allows new requests to enter immediately when an existing request generates an EOS token, eliminating padding waste. Virtual block tables map logical KV cache pages into non-contiguous physical GPU DRAM.">
+  <rect class="d-box" x="20" y="30" width="340" height="145" rx="8"/>
+  <text class="d-title" x="190" y="60" text-anchor="middle">Continuous (Iteration-Level) Batching</text>
+  <rect class="d-accent" x="40" y="80" width="120" height="25" rx="4"/>
+  <text class="d-mono" x="100" y="97" text-anchor="middle">Req 1 (Prefill)</text>
+  <rect class="d-good" x="170" y="80" width="170" height="25" rx="4"/>
+  <text class="d-mono" x="255" y="97" text-anchor="middle">Req 2 (Decode Step 12)</text>
+  <rect class="d-good" x="40" y="120" width="220" height="25" rx="4"/>
+  <text class="d-mono" x="150" y="137" text-anchor="middle">Req 3 (Decode Step 41)</text>
+  <rect class="d-signal" x="270" y="120" width="70" height="25" rx="4"/>
+  <text class="d-mono" x="305" y="137" text-anchor="middle">EOS -> Pop</text>
+
+  <rect class="d-box" x="400" y="30" width="340" height="145" rx="8"/>
+  <text class="d-title" x="570" y="60" text-anchor="middle">PagedAttention Block Table</text>
+  <text class="d-label" x="570" y="85" text-anchor="middle">Logical Block ID → Physical GPU DRAM Block</text>
+  <rect class="d-accent" x="430" y="105" width="80" height="45" rx="4"/>
+  <text class="d-mono" x="470" y="132" text-anchor="middle">Page #0 -> #74</text>
+  <rect class="d-accent" x="530" y="105" width="80" height="45" rx="4"/>
+  <text class="d-mono" x="570" y="132" text-anchor="middle">Page #1 -> #12</text>
+  <rect class="d-accent" x="630" y="105" width="80" height="45" rx="4"/>
+  <text class="d-mono" x="670" y="132" text-anchor="middle">Page #2 -> #99</text>
+</svg>
+          </div>
+          <figcaption>Architectural system design and data-flow topology for High-Throughput Serving & Engine Optimization.</figcaption>
+        </figure>
+      </div>
+
+      
+      <section class="topic" id="continuous-iteration-batching">
+        <header class="topic-head">
+          <p class="eyebrow">07.1 · Architectural Focus</p>
+          <h2>Continuous & iteration-level batching mechanics</h2>
+        </header>
+        <p class="lead">Dynamic iteration-level batching inserts new requests at token generation boundaries, eliminating padding bubbles and boosting GPU utilization from 30% to over 85%.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="continuous-iteration-batching-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="continuous-iteration-batching-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="continuous-iteration-batching" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="paged-attention-virtual-memory">
+        <header class="topic-head">
+          <p class="eyebrow">07.2 · Architectural Focus</p>
+          <h2>PagedAttention & virtual memory allocation for KV cache pages</h2>
+        </header>
+        <p class="lead">Managing KV cache memory using OS-style page tables with non-contiguous physical blocks, slashing KV memory fragmentation from 60% down to under 4%.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="paged-attention-virtual-memory-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="paged-attention-virtual-memory-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="paged-attention-virtual-memory" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="prefix-radix-caching">
+        <header class="topic-head">
+          <p class="eyebrow">07.3 · Architectural Focus</p>
+          <h2>Prefix & radix caching for shared prompt prefixes and schemas</h2>
+        </header>
+        <p class="lead">Using radix trees to cache KV activations of recurring system prompts, RAG documents, and tool definitions, reducing TTFT to near-zero for cached tokens.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="prefix-radix-caching-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="prefix-radix-caching-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="prefix-radix-caching" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="chunked-prefill-disaggregation">
+        <header class="topic-head">
+          <p class="eyebrow">07.4 · Architectural Focus</p>
+          <h2>Chunked prefill & prefill-decode disaggregation (split worker nodes)</h2>
+        </header>
+        <p class="lead">Splitting cluster workers into compute-bound prefill nodes and memory-bound decode nodes, preventing giant prompt prefills from starving ongoing generation streams.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="chunked-prefill-disaggregation-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="chunked-prefill-disaggregation-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="chunked-prefill-disaggregation" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="serving-metrics-ttft-tpot">
+        <header class="topic-head">
+          <p class="eyebrow">07.5 · Architectural Focus</p>
+          <h2>Core serving metrics: TTFT, TPOT, ITL, goodput & concurrency</h2>
+        </header>
+        <p class="lead">Measuring Time-To-First-Token (TTFT), Time-Per-Output-Token (TPOT), Inter-Token Latency (ITL), and goodput (tokens/sec under SLA).</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="serving-metrics-ttft-tpot-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="serving-metrics-ttft-tpot-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="serving-metrics-ttft-tpot" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="speculative-decoding-draft">
+        <header class="topic-head">
+          <p class="eyebrow">07.6 · Architectural Focus</p>
+          <h2>Speculative decoding: draft models, Medusa, Eagle & acceptance rates</h2>
+        </header>
+        <p class="lead">A small draft model proposes K candidate tokens in parallel; the large target model verifies all K tokens in a single forward pass, accelerating decoding by 2–3x.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="speculative-decoding-draft-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="speculative-decoding-draft-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="speculative-decoding-draft" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="engine-comparison-vllm-sglang">
+        <header class="topic-head">
+          <p class="eyebrow">07.7 · Architectural Focus</p>
+          <h2>Serving engine comparison: vLLM, SGLang & TensorRT-LLM</h2>
+        </header>
+        <p class="lead">Architectural trade-offs between vLLM (standard production deployment), SGLang (structured multi-turn radix efficiency), and TensorRT-LLM (bare-metal speed on NVIDIA GPUs).</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="engine-comparison-vllm-sglang-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="engine-comparison-vllm-sglang-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="engine-comparison-vllm-sglang" type="button">Mark as mastered</button>
+      </section>
+
+      <section class="topic" id="cascade-routing-semantic-cache">
+        <header class="topic-head">
+          <p class="eyebrow">07.8 · Architectural Focus</p>
+          <h2>Cascade model routing & semantic embedding response caching</h2>
+        </header>
+        <p class="lead">Embedding-based semantic caching (GPTCache) intercepts recurring user queries, returning cached responses with sub-10ms latency.</p>
+        
+        <div class="callout why">
+          <span class="callout-title">Architectural Value</span>
+          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+        </div>
+
+        
+        
+
+        <div class="callout pitfall">
+          <span class="callout-title">Production Failure Mode</span>
+          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+        </div>
+
+        <div class="checklist">
+          <h4>Architectural Self-Check</h4>
+          <label><input type="checkbox" data-key="cascade-routing-semantic-cache-concept"> Understand core theoretical principles and trade-offs</label>
+          <label><input type="checkbox" data-key="cascade-routing-semantic-cache-impl"> Capable of implementing and debugging in production environments</label>
+        </div>
+        <button class="master-btn" data-sub="cascade-routing-semantic-cache" type="button">Mark as mastered</button>
+      </section>
+
+
+      <nav class="pager" data-fill="pager"></nav>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">AI Architect Atlas · Architectural mastery from mathematical physics to enterprise deployments.</div>
+</footer>
+</body>
+</html>
