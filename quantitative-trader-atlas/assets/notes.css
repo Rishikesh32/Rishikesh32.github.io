@@ -13,12 +13,13 @@
 .notes-layout-container {
   display: flex;
   flex: 1;
-  max-width: 1400px; box-sizing: border-box; overflow-x: hidden;
+  max-width: 1400px;
   width: 100%;
   margin: 0 auto;
   padding: 24px 16px 60px;
   gap: 28px;
   box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 /* Sidebar Styles */
@@ -112,10 +113,10 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 7px 10px;
-  font-size: 0.78rem;
+  padding: 8px 10px;
+  font-size: 0.8rem;
   font-weight: 600;
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--accent);
   color: var(--accent-ink, #ffffff);
   border: none;
@@ -188,13 +189,16 @@
 }
 
 /* Main Content Area */
-.notes-main-area { max-width: calc(100% - 370px); box-sizing: border-box; overflow-x: hidden;
+.notes-main-area {
   flex: 1;
   min-width: 0;
+  max-width: calc(100% - 370px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
   padding: 32px 36px 60px;
+  box-sizing: border-box;
+  overflow-x: hidden;
   box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 }
 
@@ -300,21 +304,199 @@
   margin: 0;
 }
 
-/* Formula Section */
+/* Curriculum Deep Dives */
 .notes-section-subtitle {
-  font-size: 1.2rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 36px 0 20px 0;
+  color: var(--ink);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--line);
+}
+
+.notes-topic-module-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.notes-topic-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.notes-topic-num {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  letter-spacing: 0.05em;
+}
+
+.notes-topic-title {
+  font-size: 1.22rem;
   font-weight: 750;
+  margin: 0;
+  color: var(--ink);
   letter-spacing: -0.015em;
-  margin: 0 0 20px 0;
+}
+
+.notes-topic-lead {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+  font-weight: 500;
+}
+
+.notes-why-box {
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.notes-subsections-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.notes-subsection-item {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.notes-subsection-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
   color: var(--ink);
 }
 
+.notes-subsection-body {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.notes-subsection-body p {
+  margin: 0 0 8px 0;
+}
+
+.notes-subsection-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Key Points Box */
+.notes-key-points-box {
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 14px;
+}
+
+.notes-key-points-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin: 0 0 8px 0;
+}
+
+.notes-key-points-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.notes-key-points-list li {
+  margin-bottom: 6px;
+}
+
+/* Code Card */
+.notes-code-card {
+  margin-top: 16px;
+  background: #0d0a07;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.notes-code-header {
+  background: #18130e;
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #a39482;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.notes-code-pre {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  color: #f1e8dc;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* Takeaways Box */
+.notes-takeaways-pillbox {
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.06);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  font-size: 0.84rem;
+}
+
+.notes-takeaways-pillbox strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+.notes-takeaways-pillbox ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notes-takeaways-pillbox li {
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+/* Formula Card */
 .notes-formula-card {
   background: var(--surface-2);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 22px 24px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   transition: box-shadow .2s;
 }
 
@@ -438,6 +620,18 @@
   color: var(--accent);
 }
 
+/* Clean Topbar Links across all Atlases */
+.topbar .topbar-nav .topbar-link,
+.topbar .nav-link {
+  text-decoration: none !important;
+}
+
+.topbar .topbar-nav .topbar-link:hover,
+.topbar .nav-link:hover {
+  text-decoration: none !important;
+  color: var(--accent) !important;
+}
+
 /* Print Layout */
 @media print {
   .topbar, .notes-sidebar-pane, .notes-header-actions, .notes-search-box {
@@ -448,13 +642,14 @@
     margin: 0 !important;
     max-width: 100% !important;
   }
-  .notes-main-area { max-width: calc(100% - 370px); box-sizing: border-box; overflow-x: hidden;
+  .notes-main-area {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
+    max-width: 100% !important;
     background: transparent !important;
   }
-  .notes-formula-card {
+  .notes-topic-module-card, .notes-formula-card {
     border: 1px solid #ccc !important;
     page-break-inside: avoid;
     margin-bottom: 20px !important;
@@ -473,23 +668,11 @@
     max-height: 280px;
     position: static;
   }
-  .notes-main-area { max-width: calc(100% - 370px); box-sizing: border-box; overflow-x: hidden;
+  .notes-main-area {
+    max-width: 100%;
     padding: 20px 16px;
   }
   .notes-chapter-heading {
     font-size: 1.45rem;
   }
-}
-
-
-/* Clean Topbar Links across all Atlases */
-.topbar .topbar-nav .topbar-link,
-.topbar .nav-link {
-  text-decoration: none !important;
-}
-
-.topbar .topbar-nav .topbar-link:hover,
-.topbar .nav-link:hover {
-  text-decoration: none !important;
-  color: var(--accent) !important;
 }

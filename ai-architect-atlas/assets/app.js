@@ -867,7 +867,7 @@
         '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'studio\')">☀️ Clean Studio Light</button>',
         '  </div>',
         '</div>',
-        '<a class="topbar-link" href="' + (isTopic ? "../../ai-engineer-atlas/index.html" : "../ai-engineer-atlas/index.html") + '" title="Open 16-area AI Engineer Atlas" style="color:var(--accent);font-weight:600;">⚡ Engineer Atlas</a>',
+        '<a class="topbar-link" href="' + (isTopic ? "../../ai-engineer-atlas-v2/index.html" : "../ai-engineer-atlas-v2/index.html") + '" title="Open 16-area AI Engineer Atlas" style="color:var(--accent);font-weight:600;">⚡ Engineer Atlas V2</a>',
         '<a class="topbar-link" href="' + (isTopic ? "../review.html" : "review.html") + '">🗂️ Scenarios</a>',
         '<button type="button" class="topbar-search-trigger" id="topbar-search-trigger" onclick="window.ArchitectPalette && window.ArchitectPalette.open()"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M14 14l-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button>'
       ].join("");

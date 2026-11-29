@@ -1,6 +1,12 @@
 /**
- * Universal Atlas Notes Controller & Markdown Exporter
- * Works seamlessly across AI Architect, AI Engineer, Data Analyst, Quantitative Trader, and Psychology Atlas.
+ * Universal Atlas Notes Controller & Professional Markdown Pack Exporter
+ * Renders complete, publishable, textbook-grade study notes covering:
+ * - Executive Mental Models & Intuition
+ * - Deep-Dive Conceptual Modules & Architectural Breakdowns
+ * - Mathematical & Algorithmic Formulations with KaTeX
+ * - 4-Column Variable & Symbol Legend Breakdown Tables
+ * - Production Code Implementations & Edge-Case Callouts
+ * - Key Takeaways & Exam/Interview Review Checklists
  */
 (function() {
   'use strict';
@@ -14,7 +20,6 @@
       return;
     }
 
-    // Default active chapter to first chapter or from URL hash
     var hash = location.hash.replace('#', '').trim();
     var initial = window.ATLAS_NOTES.find(function(c) { return c.id === hash; }) || window.ATLAS_NOTES[0];
     activeChapterId = initial ? initial.id : null;
@@ -22,8 +27,6 @@
     renderSidebar(window.ATLAS_NOTES);
     renderMainContent();
     setupEventListeners();
-
-    // Trigger KaTeX rendering
     renderMath();
   }
 
@@ -41,7 +44,12 @@
                (f.intuition || '').toLowerCase().indexOf(q) >= 0 ||
                (f.characters || []).some(function(c) { return (c.name || '').toLowerCase().indexOf(q) >= 0 || (c.sym || '').toLowerCase().indexOf(q) >= 0; });
       });
-      return matchTitle || matchMental || matchFormula;
+      var matchDeepTopics = (ch.deep_dive_topics || []).some(function(t) {
+        return t.title.toLowerCase().indexOf(q) >= 0 ||
+               (t.lead || '').toLowerCase().indexOf(q) >= 0 ||
+               (t.subsections || []).some(function(s) { return s.title.toLowerCase().indexOf(q) >= 0 || s.content.toLowerCase().indexOf(q) >= 0; });
+      });
+      return matchTitle || matchMental || matchFormula || matchDeepTopics;
     });
 
     var countBadge = document.getElementById('notes-chapter-count');
@@ -50,23 +58,23 @@
     }
 
     if (filtered.length === 0) {
-      nav.innerHTML = '<div class="notes-empty-search">No matching topics or formulas found.</div>';
+      nav.innerHTML = '<div class="notes-empty-search">No matching curriculum topics or notes found.</div>';
       return;
     }
 
     nav.innerHTML = filtered.map(function(ch) {
       var isActive = ch.id === activeChapterId;
+      var topicCount = (ch.deep_dive_topics || []).length;
       var formulaCount = (ch.formulas || []).length;
       return [
         '<button type="button" class="notes-nav-item ' + (isActive ? 'active' : '') + '" data-chapter-id="' + ch.id + '">',
         '  <span class="notes-nav-num">CH ' + String(ch.num).padStart(2, '0') + '</span>',
         '  <span class="notes-nav-title">' + escapeHtml(ch.title) + '</span>',
-        '  <span class="notes-nav-meta">' + formulaCount + ' formula' + (formulaCount === 1 ? '' : 's') + '</span>',
+        '  <span class="notes-nav-meta">' + topicCount + ' modules · ' + formulaCount + ' formula' + (formulaCount === 1 ? '' : 's') + '</span>',
         '</button>'
       ].join('');
     }).join('');
 
-    // Attach click events
     nav.querySelectorAll('.notes-nav-item').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var id = btn.getAttribute('data-chapter-id');
@@ -89,9 +97,7 @@
 
     renderMainContent();
     renderMath();
-
-    // Scroll to top of viewport smoothly
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function renderMainContent() {
@@ -109,12 +115,12 @@
     // Header section
     html.push('<article class="notes-chapter-article">');
     html.push('  <header class="notes-chapter-header">');
-    html.push('    <div class="notes-chapter-badge">Chapter ' + String(ch.num).padStart(2, '0') + ' Revision Notes</div>');
+    html.push('    <div class="notes-chapter-badge">Chapter ' + String(ch.num).padStart(2, '0') + ' Master Study Guide</div>');
     html.push('    <h1 class="notes-chapter-heading">' + escapeHtml(ch.title) + '</h1>');
     html.push('    <div class="notes-header-actions">');
     html.push('      <button type="button" class="notes-action-btn primary" id="btn-download-chapter" data-chapter-id="' + ch.id + '">');
     html.push('        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>');
-    html.push('        Download Chapter (.md)');
+    html.push('        Download Full Chapter Notes (.md)');
     html.push('      </button>');
     html.push('      <button type="button" class="notes-action-btn" onclick="window.print()">');
     html.push('        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>');
@@ -132,13 +138,85 @@
     html.push('    <p class="notes-callout-text">' + escapeHtml(ch.mental_model) + '</p>');
     html.push('  </div>');
 
-    // Formulas Section
-    html.push('  <section class="notes-formulas-section">');
-    html.push('    <h2 class="notes-section-subtitle">Mathematical & Algorithmic Formulations</h2>');
+    // Deep-Dive Curriculum Modules
+    if (ch.deep_dive_topics && ch.deep_dive_topics.length > 0) {
+      html.push('  <section class="notes-curriculum-deep-dive">');
+      html.push('    <h2 class="notes-section-subtitle">Comprehensive Curriculum Deep Dives & Lessons</h2>');
 
-    if (!ch.formulas || ch.formulas.length === 0) {
-      html.push('    <p class="notes-subtext">No explicit mathematical equations for this chapter; refer to the architectural principles above.</p>');
-    } else {
+      ch.deep_dive_topics.forEach(function(t, tIdx) {
+        html.push('    <div class="notes-topic-module-card">');
+        html.push('      <div class="notes-topic-header">');
+        html.push('        <span class="notes-topic-num">MODULE ' + (tIdx + 1) + '</span>');
+        html.push('        <h3 class="notes-topic-title">' + escapeHtml(t.title) + '</h3>');
+        html.push('      </div>');
+
+        if (t.lead) {
+          html.push('      <p class="notes-topic-lead">' + escapeHtml(t.lead) + '</p>');
+        }
+
+        if (t.why_it_matters) {
+          html.push('      <div class="notes-why-box">');
+          html.push('        <strong>Why It Matters in Production:</strong> ' + escapeHtml(t.why_it_matters));
+          html.push('      </div>');
+        }
+
+        // Subsections walkthroughs
+        if (t.subsections && t.subsections.length > 0) {
+          html.push('      <div class="notes-subsections-container">');
+          t.subsections.forEach(function(sub) {
+            html.push('        <div class="notes-subsection-item">');
+            html.push('          <h4 class="notes-subsection-title">' + escapeHtml(sub.title) + '</h4>');
+            html.push('          <div class="notes-subsection-body">' + formatMarkdownToHtml(sub.content) + '</div>');
+            html.push('        </div>');
+          });
+          html.push('      </div>');
+        }
+
+        // Bullet Points
+        if (t.bullet_points && t.bullet_points.length > 0) {
+          html.push('      <div class="notes-key-points-box">');
+          html.push('        <h4 class="notes-key-points-title">Core Principles & Rules of Thumb:</h4>');
+          html.push('        <ul class="notes-key-points-list">');
+          t.bullet_points.forEach(function(pt) {
+            html.push('          <li>' + formatMarkdownToHtml(pt) + '</li>');
+          });
+          html.push('        </ul>');
+          html.push('      </div>');
+        }
+
+        // Code Samples
+        if (t.code_examples && t.code_examples.length > 0) {
+          t.code_examples.forEach(function(c) {
+            html.push('      <div class="notes-code-card">');
+            html.push('        <div class="notes-code-header"><span>' + escapeHtml(c.language.toUpperCase()) + ' IMPLEMENTATION</span></div>');
+            html.push('        <pre class="notes-code-pre"><code>' + escapeHtml(c.code) + '</code></pre>');
+            html.push('      </div>');
+          });
+        }
+
+        // Takeaway checklist
+        if (t.key_takeaways && t.key_takeaways.length > 0) {
+          html.push('      <div class="notes-takeaways-pillbox">');
+          html.push('        <strong>Mastery Objectives:</strong>');
+          html.push('        <ul>');
+          t.key_takeaways.forEach(function(tk) {
+            html.push('          <li>✓ ' + escapeHtml(tk) + '</li>');
+          });
+          html.push('        </ul>');
+          html.push('      </div>');
+        }
+
+        html.push('    </div>'); // /notes-topic-module-card
+      });
+
+      html.push('  </section>');
+    }
+
+    // Mathematical Formulations Section
+    if (ch.formulas && ch.formulas.length > 0) {
+      html.push('  <section class="notes-formulas-section">');
+      html.push('    <h2 class="notes-section-subtitle">Mathematical & Algorithmic Formulations</h2>');
+
       ch.formulas.forEach(function(f, idx) {
         html.push('    <div class="notes-formula-card">');
         html.push('      <div class="notes-formula-title-bar">');
@@ -165,13 +243,14 @@
           html.push('          </thead>');
           html.push('          <tbody>');
           f.characters.forEach(function(c) {
-            html.push('            <tr>');
-            html.push('              <td class="sym-cell"><span class="katex-inline" data-tex="' + escapeAttr(c.sym) + '">\\(' + c.sym + '\\)</span></td>');
-            html.push('              <td class="name-cell"><strong>' + escapeHtml(c.name) + '</strong></td>');
             var typeStr = c.type || "Scalar / Tensor";
             var typeHtml = (typeStr.indexOf("\\") >= 0 || typeStr.indexOf("^") >= 0 || typeStr.indexOf("_") >= 0)
               ? '<span class="katex-inline" data-tex="' + escapeAttr(typeStr) + '">\\(' + typeStr + '\\)</span>'
               : '<code>' + escapeHtml(typeStr) + '</code>';
+
+            html.push('            <tr>');
+            html.push('              <td class="sym-cell"><span class="katex-inline" data-tex="' + escapeAttr(c.sym) + '">\\(' + c.sym + '\\)</span></td>');
+            html.push('              <td class="name-cell"><strong>' + escapeHtml(c.name) + '</strong></td>');
             html.push('              <td class="type-cell">' + typeHtml + '</td>');
             html.push('              <td class="desc-cell">' + escapeHtml(c.desc) + '</td>');
             html.push('            </tr>');
@@ -181,23 +260,21 @@
           html.push('      </div>');
         }
 
-        // Intuition & Deep Understanding Callout
         if (f.intuition) {
           html.push('      <div class="notes-formula-intuition">');
           html.push('        <strong>Formula Intuition:</strong> ' + escapeHtml(f.intuition));
           html.push('      </div>');
         }
 
-        html.push('    </div>'); // /notes-formula-card
+        html.push('    </div>');
       });
+
+      html.push('  </section>');
     }
 
-    html.push('  </section>');
     html.push('</article>');
-
     container.innerHTML = html.join('');
 
-    // Wire single chapter download button
     var dlBtn = document.getElementById('btn-download-chapter');
     if (dlBtn) {
       dlBtn.addEventListener('click', function() {
@@ -245,49 +322,95 @@
     var lines = [];
     lines.push('# ' + siteName + ' — Chapter ' + ch.num + ': ' + ch.title);
     lines.push('');
-    lines.push('> **Mental Model:** ' + ch.mental_model);
+    lines.push('> **Executive Mental Model:** ' + ch.mental_model);
     lines.push('');
     lines.push('---');
     lines.push('');
-    lines.push('## Mathematical Formulations & Symbols');
-    lines.push('');
 
-    (ch.formulas || []).forEach(function(f, idx) {
-      lines.push('### ' + (idx + 1) + '. ' + f.name);
+    // Detailed Curriculum Modules
+    if (ch.deep_dive_topics && ch.deep_dive_topics.length > 0) {
+      lines.push('## 1. Comprehensive Study Notes & Conceptual Modules');
       lines.push('');
-      lines.push('$$');
-      lines.push(f.tex);
-      lines.push('$$');
-      lines.push('');
-      if (f.characters && f.characters.length > 0) {
-        lines.push('| Symbol | Variable Name | Type | Description |');
-        lines.push('| :--- | :--- | :--- | :--- |');
-        f.characters.forEach(function(c) {
-          lines.push('| `' + c.sym + '` | ' + c.name + ' | `' + (c.type || '-') + '` | ' + c.desc.replace(/\|/g, '\\|') + ' |');
-        });
+      ch.deep_dive_topics.forEach(function(t, idx) {
+        lines.push('### 1.' + (idx + 1) + ' ' + t.title);
         lines.push('');
-      }
-      if (f.intuition) {
-        lines.push('**Intuition & Operational Role:**');
-        lines.push(f.intuition);
+        if (t.lead) {
+          lines.push(t.lead);
+          lines.push('');
+        }
+        if (t.why_it_matters) {
+          lines.push('> **Why it matters:** ' + t.why_it_matters);
+          lines.push('');
+        }
+        if (t.subsections && t.subsections.length > 0) {
+          t.subsections.forEach(function(sub) {
+            lines.push('#### ' + sub.title);
+            lines.push('');
+            lines.push(sub.content);
+            lines.push('');
+          });
+        }
+        if (t.bullet_points && t.bullet_points.length > 0) {
+          lines.push('**Key Takeaways & Core Concepts:**');
+          lines.push('');
+          t.bullet_points.forEach(function(pt) {
+            lines.push('- ' + pt);
+          });
+          lines.push('');
+        }
+        if (t.code_examples && t.code_examples.length > 0) {
+          t.code_examples.forEach(function(c) {
+            lines.push('```' + c.language);
+            lines.push(c.code);
+            lines.push('```');
+            lines.push('');
+          });
+        }
+        lines.push('---');
         lines.push('');
-      }
-      lines.push('---');
+      });
+    }
+
+    // Formulas
+    if (ch.formulas && ch.formulas.length > 0) {
+      lines.push('## 2. Mathematical Formulations & Symbol Legends');
       lines.push('');
-    });
+      ch.formulas.forEach(function(f, idx) {
+        lines.push('### EQ ' + (idx + 1) + ': ' + f.name);
+        lines.push('');
+        lines.push('$$');
+        lines.push(f.tex);
+        lines.push('$$');
+        lines.push('');
+        if (f.characters && f.characters.length > 0) {
+          lines.push('| Symbol | Variable Name | Type | Description |');
+          lines.push('| :--- | :--- | :--- | :--- |');
+          f.characters.forEach(function(c) {
+            lines.push('| `' + c.sym + '` | ' + c.name + ' | `' + (c.type || '-') + '` | ' + c.desc.replace(/\|/g, '\\|') + ' |');
+          });
+          lines.push('');
+        }
+        if (f.intuition) {
+          lines.push('**Intuition & Physical Meaning:** ' + f.intuition);
+          lines.push('');
+        }
+        lines.push('---');
+        lines.push('');
+      });
+    }
 
-    lines.push('*Generated from ' + siteName + ' Revision Portal · https://rishikeshombase.github.io/*');
+    lines.push('*Generated from ' + siteName + ' Master Study Pack · https://rishikeshombase.github.io/*');
 
-    var filename = (ch.id || 'chapter-' + ch.num) + '-revision-notes.md';
+    var filename = (ch.id || 'chapter-' + ch.num) + '-master-notes.md';
     triggerDownload(filename, lines.join('\n'));
   }
 
   function downloadFullNotesMarkdown() {
     var siteName = document.title.split('·')[0].trim() || 'Atlas';
     var lines = [];
-    lines.push('# ' + siteName + ' — Complete Master Revision Notes & Formulas');
+    lines.push('# ' + siteName + ' — Complete Master Study Notes, Deep Dives & Formulas Pack');
     lines.push('');
-    lines.push('> Complete chapter-wise reference containing executive mental models, mathematical formulations, character symbol breakdowns, and system intuition.');
+    lines.push('> Complete, publishable, distributable course notes covering all chapters, detailed conceptual breakdowns, architecture trade-offs, code samples, and mathematical derivations.');
     lines.push('');
     lines.push('**Date Exported:** ' + new Date().toISOString().split('T')[0]);
     lines.push('**Total Chapters:** ' + window.ATLAS_NOTES.length);
@@ -296,15 +419,48 @@
     lines.push('');
 
     window.ATLAS_NOTES.forEach(function(ch) {
-      lines.push('## Chapter ' + ch.num + ': ' + ch.title);
+      lines.push('# Chapter ' + ch.num + ': ' + ch.title);
       lines.push('');
       lines.push('> **Executive Mental Model:** ' + ch.mental_model);
       lines.push('');
+
+      if (ch.deep_dive_topics && ch.deep_dive_topics.length > 0) {
+        lines.push('## Comprehensive Conceptual Modules');
+        lines.push('');
+        ch.deep_dive_topics.forEach(function(t, idx) {
+          lines.push('### ' + ch.num + '.' + (idx + 1) + ' ' + t.title);
+          lines.push('');
+          if (t.lead) { lines.push(t.lead); lines.push(''); }
+          if (t.why_it_matters) { lines.push('> **Why it matters:** ' + t.why_it_matters); lines.push(''); }
+          if (t.subsections && t.subsections.length > 0) {
+            t.subsections.forEach(function(sub) {
+              lines.push('#### ' + sub.title);
+              lines.push('');
+              lines.push(sub.content);
+              lines.push('');
+            });
+          }
+          if (t.bullet_points && t.bullet_points.length > 0) {
+            lines.push('**Key Takeaways:**');
+            t.bullet_points.forEach(function(pt) { lines.push('- ' + pt); });
+            lines.push('');
+          }
+          if (t.code_examples && t.code_examples.length > 0) {
+            t.code_examples.forEach(function(c) {
+              lines.push('```' + c.language);
+              lines.push(c.code);
+              lines.push('```');
+              lines.push('');
+            });
+          }
+        });
+      }
+
       if (ch.formulas && ch.formulas.length > 0) {
-        lines.push('### Formulations:');
+        lines.push('## Mathematical Formulations');
         lines.push('');
         ch.formulas.forEach(function(f, idx) {
-          lines.push('#### EQ ' + (idx + 1) + ': ' + f.name);
+          lines.push('### EQ ' + (idx + 1) + ': ' + f.name);
           lines.push('');
           lines.push('$$');
           lines.push(f.tex);
@@ -324,14 +480,15 @@
           }
         });
       }
+
       lines.push('---');
       lines.push('');
     });
 
-    lines.push('*Exported from ' + siteName + ' · Master Notes Pack*');
+    lines.push('*Exported from ' + siteName + ' · Comprehensive Knowledge Pack*');
 
     var cleanSite = siteName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    triggerDownload(cleanSite + '-complete-master-notes.md', lines.join('\n'));
+    triggerDownload(cleanSite + '-complete-professional-notes.md', lines.join('\n'));
   }
 
   function triggerDownload(filename, text) {
@@ -344,6 +501,16 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function formatMarkdownToHtml(md) {
+    if (!md) return '';
+    var h = escapeHtml(md)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\n\n/g, '</p><p>')
+      .replace(/\n/g, '<br>');
+    return '<p>' + h + '</p>';
   }
 
   function escapeHtml(str) {
