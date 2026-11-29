@@ -13,22 +13,52 @@
   }
   var BASE = ((document.currentScript && document.currentScript.src) || "").replace(/app\.js(\?.*)?$/, "");
 
-  /* ---- theme (applied immediately to avoid a flash) ---- */
+  /* ---- theme & study vibes (applied immediately to avoid a flash) ---- */
   var root = document.documentElement;
   var savedTheme = store.get("atlas:theme");
-  // warm light is the default; dark mode is an opt-in that's remembered
-  root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+  var savedVibe = store.get("atlas:vibe");
+
+  // Default to cosmic dark mode for deep, eye-friendly study sessions unless explicitly set
+  var initialTheme = savedTheme ? savedTheme : "dark";
+  root.setAttribute("data-theme", initialTheme);
+  if (savedVibe) {
+    root.setAttribute("data-vibe", savedVibe);
+  }
+
   var ICON_MOON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8z"/></svg>';
   var ICON_SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>';
+
   function syncToggles() {
     var dark = root.getAttribute("data-theme") === "dark";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
       b.innerHTML = dark ? ICON_SUN : ICON_MOON;
-      b.setAttribute("aria-label", dark ? "Switch to warm light mode" : "Switch to dark mode");
-      b.setAttribute("title", dark ? "Warm light mode" : "Dark mode");
+      b.setAttribute("aria-label", dark ? "Switch to clean light mode" : "Switch to cosmic dark mode");
+      b.setAttribute("title", dark ? "Clean light mode" : "Cosmic dark mode");
       b.setAttribute("aria-pressed", dark ? "true" : "false");
     });
   }
+
+  function setVibe(vibeName) {
+    if (!vibeName || vibeName === "default" || vibeName === "obsidian") {
+      root.removeAttribute("data-vibe");
+      root.setAttribute("data-theme", "dark");
+      store.set("atlas:theme", "dark");
+      store.set("atlas:vibe", "obsidian");
+    } else {
+      root.setAttribute("data-vibe", vibeName);
+      store.set("atlas:vibe", vibeName);
+      if (vibeName === "studio") {
+        root.setAttribute("data-theme", "light");
+        store.set("atlas:theme", "light");
+      } else {
+        root.setAttribute("data-theme", "dark");
+        store.set("atlas:theme", "dark");
+      }
+    }
+    syncToggles();
+    document.dispatchEvent(new CustomEvent("atlas:theme", { detail: root.getAttribute("data-theme") }));
+  }
+
   document.addEventListener("DOMContentLoaded", syncToggles);
   function currentTheme() {
     var t = root.getAttribute("data-theme");
@@ -40,6 +70,13 @@
     if (!b) return;
     var next = currentTheme() === "dark" ? "light" : "dark";
     root.setAttribute("data-theme", next);
+    if (next === "light") {
+      root.setAttribute("data-vibe", "studio");
+      store.set("atlas:vibe", "studio");
+    } else {
+      root.setAttribute("data-vibe", "obsidian");
+      store.set("atlas:vibe", "obsidian");
+    }
     store.set("atlas:theme", next);
     syncToggles();
     document.dispatchEvent(new CustomEvent("atlas:theme", { detail: next }));
@@ -53,7 +90,7 @@
   function areaDone(area) { return area.subs.filter(function (s) { return isMastered(area.id, s[0]); }).length; }
   function tierOf(area) { return A.tiers.find(function (t) { return t.id === area.tier; }); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  window.Atlas = { isMastered: isMastered, setMastered: setMastered, areaDone: areaDone, data: A, base: BASE, tierOf: tierOf, pad: pad };
+  window.Atlas = { isMastered: isMastered, setMastered: setMastered, areaDone: areaDone, data: A, base: BASE, tierOf: tierOf, pad: pad, setVibe: setVibe };
 
   var ICON_CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
   var ICON_CIRCLE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/></svg>';
@@ -818,6 +855,15 @@
         '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openFinopsCalc()">⚖️ FinOps Breakeven</button>',
         '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openMatrix()">📊 Architecture Decision Matrix</button>',
         '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openPagedAttnSim()">🧩 PagedAttn Simulator</button>',
+        '  </div>',
+        '</div>',
+        '<div class="topbar-tool-dropdown">',
+        '  <button type="button" class="topbar-link" style="cursor:pointer;background:transparent;" title="Study Aesthetics &amp; Vibe">🎨 Vibe ▾</button>',
+        '  <div class="topbar-dropdown-menu" style="width:200px;">',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'obsidian\')">🌌 Cosmic Obsidian</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'forest\')">🌲 Forest &amp; Sage Zen</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'twilight\')">🌆 Tokyo Twilight</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'studio\')">☀️ Clean Studio Light</button>',
         '  </div>',
         '</div>',
         '<a class="topbar-link" href="' + (isTopic ? "../review.html" : "review.html") + '">🗂️ Scenarios</a>',
