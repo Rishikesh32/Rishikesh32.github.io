@@ -1,4 +1,4 @@
-/* Psychology Atlas — Comprehensive Professional Study Notes, Deep Dives & Formulas */
+/* Psychology Atlas — Complete Distributable Master Notes & Comprehensive Study Guide */
 window.ATLAS_NOTES = [
   {
     "id": "learning",
@@ -61,6 +61,8 @@ window.ATLAS_NOTES = [
         "title": "Classical conditioning (Pavlov)",
         "lead": "**What it is:** Learning through association. A neutral stimulus becomes associated with a natural response after repeated pairing.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Pavlov's Famous Experiment",
@@ -88,6 +90,8 @@ window.ATLAS_NOTES = [
         "title": "Operant conditioning (Skinner)",
         "lead": "**What it is:** Learning through consequences. Behavior is shaped by what follows it\u2014rewards increase behavior, punishments decrease it.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "B.F. Skinner's Work",
@@ -119,6 +123,8 @@ window.ATLAS_NOTES = [
         "title": "Social learning theory (Bandura)",
         "lead": "**What it is:** Learning through observation and imitation. We learn by watching others and the consequences they face.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Albert Bandura's Insight",
@@ -154,6 +160,8 @@ window.ATLAS_NOTES = [
         "title": "How to apply learning theories",
         "lead": "These three theories aren't just academic\u2014they're practical tools for changing behavior in yourself and others.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Use Classical Conditioning To: Create Positive Associations",
@@ -313,6 +321,8 @@ window.ATLAS_NOTES = [
         "title": "How we think (Piaget)",
         "lead": "Jean Piaget argued that children are not small adults who know less. They think in a **different way** that changes through four stages, as they build and rebuild mental models of how the world works.",
         "why_it_matters": "Teachers, parents, product designers and trainers all explain things to people whose mental models differ from their own. Piaget's core idea works for adults too: people understand new information through the models they already have, and you have to meet them there.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Schemas, assimilation and accommodation",
@@ -320,7 +330,7 @@ window.ATLAS_NOTES = [
           },
           {
             "title": "The four stages",
-            "content": "Sensorimotor\nPreoperational\nConcrete operational\nFormal operational\n0 \u2013 2 yrs\n2 \u2013 7 yrs\n7 \u2013 11 yrs\n12+ yrs\nlearns by senses\nand actions\nobject permanence\nsymbols, pretend play\negocentric view\nno conservation yet\nlogic about real things\nconservation\nclassifies and orders\nabstract, hypothetical\n&ldquo;what if&rdquo; reasoning\nsystematic planning\n-  Stages come in a fixed order; the ages are averages, not deadlines.\n\nPiaget's four stages of cognitive development.\n\n**Sensorimotor:** babies learn by touching, looking and mouthing. *Object permanence* arrives: a hidden toy still exists.\n\n- **Preoperational:** language and pretend play bloom, but thinking is *egocentric* (hard to take another's view) and children fail *conservation* tasks: they think a tall thin glass holds more water than a short wide one.\n\n- **Concrete operational:** children reason logically about real, visible things and understand conservation, but struggle with pure abstraction.\n\n- **Formal operational:** teenagers and adults can reason about abstract ideas, test hypotheses and think about what could be.\n\nWhat later research changed\nChildren often show skills earlier than Piaget predicted, and not everyone reaches formal reasoning in every area. Treat the stages as a useful map of how thinking grows, not a strict timetable."
+            "content": "- **Sensorimotor:** babies learn by touching, looking and mouthing. *Object permanence* arrives: a hidden toy still exists.\n\n- **Preoperational:** language and pretend play bloom, but thinking is *egocentric* (hard to take another's view) and children fail *conservation* tasks: they think a tall thin glass holds more water than a short wide one.\n\n- **Concrete operational:** children reason logically about real, visible things and understand conservation, but struggle with pure abstraction.\n\n- **Formal operational:** teenagers and adults can reason about abstract ideas, test hypotheses and think about what could be.\n\nWhat later research changed\nChildren often show skills earlier than Piaget predicted, and not everyone reaches formal reasoning in every area. Treat the stages as a useful map of how thinking grows, not a strict timetable."
           },
           {
             "title": "Using it",
@@ -336,10 +346,12 @@ window.ATLAS_NOTES = [
         "title": "Information processing",
         "lead": "The information-processing view compares the mind to a system with stages: input is **noticed**, **held briefly**, **stored** and later **retrieved**. Each stage has limits, and most everyday mistakes happen at those limits.",
         "why_it_matters": "Your working memory is tiny, your attention is easily pulled away, and memories are rebuilt every time you recall them. Knowing these limits lets you design slides, study plans and instructions that work with the brain rather than against it.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The memory model",
-            "content": "Sensory memory\nholds everything\n< 3 seconds\n\nWorking memory\nthe active workspace\n~4 chunks \u00b7 ~20 s\n\nLong-term memory\ndurable storage\nno known limit\n-  attention\n\nencoding\n\nretrieval\n\nnot attended: lost\n\nnot rehearsed: lost\n\nInformation that is not attended to is lost from sensory memory; information that is not encoded is lost from working memory.\n\n**Sensory memory** takes in far more than you notice. **Attention** is the gate: only what you attend to moves on.\n\n- **Working memory** is the mental desk where you think. Miller's famous \"7 \u00b1 2\" is now usually estimated at about **4 chunks**.\n\n- **Long-term memory** stores facts, skills and experiences. How you encode something (meaning beats repetition) decides whether you can retrieve it."
+            "content": "- **Sensory memory** takes in far more than you notice. **Attention** is the gate: only what you attend to moves on.\n\n- **Working memory** is the mental desk where you think. Miller's famous \"7 \u00b1 2\" is now usually estimated at about **4 chunks**.\n\n- **Long-term memory** stores facts, skills and experiences. How you encode something (meaning beats repetition) decides whether you can retrieve it."
           },
           {
             "title": "Working with the limits",
@@ -355,11 +367,9 @@ window.ATLAS_NOTES = [
         "title": "Problem-solving",
         "lead": "A problem is any gap between where you are and where you want to be with no obvious route across. Cognitive psychologists study the **strategies** people use to cross it and the **mental traps** that keep them stuck.",
         "why_it_matters": "Debugging code, planning a project, fixing a process: most work is problem-solving. People who know common strategies and common traps get unstuck faster than people who just try harder.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
-          {
-            "title": "A simple loop",
-            "content": "1 \u00b7 Define\ngoal and constraints\n\n2 \u00b7 Generate\nmany possible routes\n\n3 \u00b7 Evaluate\npick the best\n\n4 \u00b7 Act & check\ndid it work?\n\nno? redefine: the problem was probably framed wrongly\n\nProblem-solving is a loop. A failed attempt usually means the problem was defined too narrowly."
-          },
           {
             "title": "Algorithms and heuristics",
             "content": "- **Algorithm:** a step-by-step procedure that guarantees the right answer if followed (a recipe, long division, checking every combination).\n\n- **Heuristic:** a rule of thumb that is fast and usually good enough but not guaranteed. Examples: *working backwards* from the goal, *breaking a problem into sub-goals*, *means-ends analysis* (reduce the biggest gap first) and *analogies* to a problem you have solved before."
@@ -382,11 +392,9 @@ window.ATLAS_NOTES = [
         "title": "Decision-making & biases",
         "lead": "We make thousands of decisions a day, so the brain relies on shortcuts. Those shortcuts are usually helpful and sometimes wrong in **predictable** ways. These systematic errors are called **cognitive biases**.",
         "why_it_matters": "Hiring, pricing, investing, medical choices and ordinary arguments are all shaped by bias. You cannot remove your biases, but you can set up situations where they do less damage.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
-          {
-            "title": "Two ways of thinking",
-            "content": "System 1 \u00b7 fast\nSystem 2 \u00b7 slow\nautomatic, intuitive, effortless\nrecognizes faces, reads emotions\nuses shortcuts (heuristics)\nfast but biased\ndeliberate, logical, effortful\ndoes arithmetic, compares options\nchecks the shortcut's answer\ncareful but lazy and tiring\n\nPopularized by Daniel Kahneman. Most daily choices run on System 1; System 2 must be switched on on purpose.\n\nThe dual-process picture of decisions."
-          },
           {
             "title": "Biases worth knowing",
             "content": "Bias  What happens  Example\n**Anchoring**  The first number you see pulls later estimates toward it.  A \"was \u00a3200, now \u00a3120\" tag makes \u00a3120 feel cheap.\n**Availability heuristic**  Easily remembered events seem more common.  After a plane-crash news story, flying feels riskier than driving.\n**Confirmation bias**  You seek and trust evidence that agrees with you.  Reading only the reviews that support the product you already want.\n**Loss aversion**  Losses hurt about twice as much as equal gains please.  Keeping a losing stock to avoid \"taking the loss\".\n**Sunk cost**  You continue because of what you already spent.  Finishing a bad film because you paid for the ticket.\n**Framing effect**  The same facts feel different when worded differently.  \"90% survive\" sounds better than \"10% die\"."
@@ -439,11 +447,9 @@ window.ATLAS_NOTES = [
         "title": "Behavior analysis",
         "lead": "Behavior analysis starts with one discipline: describe the behavior in terms anyone could see and count. \"Lazy\" is a label. \"Arrives more than 10 minutes late three days a week\" is a behavior.",
         "why_it_matters": "Most failed attempts to change someone, including yourself, aim at a vague label. If you cannot measure the behavior you cannot tell whether your plan is working, and you will usually guess the wrong cause.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
-          {
-            "title": "The A-B-C model",
-            "content": "Antecedent\nAlarm rings at 6:30\n\nBehavior\nPresses snooze\n\nConsequence\n10 more minutes of sleep\n\nResult: snoozing becomes more likely tomorrow\nWhy does the behavior happen? Four common functions\n\nAttention\nto get noticed\nEscape\nto avoid something\nTangible\nto get an item or treat\nSensory\nit feels good in itself\n\nOne worked A-B-C chain, and the four functions most behavior serves."
-          },
           {
             "title": "The analysis steps",
             "content": "- **Define the behavior operationally.** Use observable actions: \"sends the report after the Friday 5 pm deadline\", not \"is unreliable\".\n\n- **Take a baseline.** Count or time the behavior for a week before changing anything. Without a baseline you cannot prove improvement.\n\n- **Record A-B-C.** Note what happened before and after each instance. Patterns usually appear within a few days.\n\n- **Identify the function.** The same behavior (shouting) can be maintained by attention for one person and by escape from a task for another. The fix differs.\n\n- **Pick a replacement behavior** that gets the same payoff in a better way.\n\nBehavior is not character\nBehaviorists look to situations and consequences before blaming personality. Changing what comes before and after a behavior is usually faster than trying to change the person."
@@ -458,10 +464,12 @@ window.ATLAS_NOTES = [
         "title": "Reinforcement & punishment",
         "lead": "A consequence either makes a behavior **more** likely (reinforcement) or **less** likely (punishment). Whether you *add* or *remove* something gives four combinations, and the names are the most-confused terms in psychology.",
         "why_it_matters": "Managers, parents and teachers use consequences every day, often by accident. Rewarding the wrong thing, or punishing without teaching an alternative, produces exactly the behavior they wanted to remove.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The four quadrants",
-            "content": "Behavior becomes MORE likely\nBehavior becomes LESS likely\nSomething\nADDED\nSomething\nREMOVED\n\nPositive reinforcement\nYou hit the target,\nyou get a bonus.\ngood thing added\nPositive punishment\nYou speed,\nyou get a fine.\nbad thing added\nNegative reinforcement\nYou buckle up,\nthe alarm stops.\nbad thing removed\nNegative punishment\nYou break a rule,\nyou lose a privilege.\ngood thing removed\n\nPositive and negative mean added and removed. Reinforcement and punishment mean the behavior goes up or down.\n\nA quick test: ask \"did the behavior increase or decrease?\" first, then \"was something added or removed?\". **Negative reinforcement is not punishment**, because the behavior increases."
+            "content": "A quick test: ask \"did the behavior increase or decrease?\" first, then \"was something added or removed?\". **Negative reinforcement is not punishment**, because the behavior increases."
           },
           {
             "title": "Making reinforcement work",
@@ -481,11 +489,9 @@ window.ATLAS_NOTES = [
         "title": "Habit formation",
         "lead": "A habit is a behavior that has been repeated in the same context so often that the context itself triggers it. You do not decide to brush your teeth. The bathroom does it for you.",
         "why_it_matters": "Willpower is limited and unreliable. Habits are cheap: they run without effort. Anyone who wants lasting change, from fitness to better work practices, is really trying to build or break habits.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
-          {
-            "title": "The habit loop",
-            "content": "1 \u00b7 Cue\nSees coffee machine\n\n2 \u00b7 Routine\nMakes a cup\n\n3 \u00b7 Reward\nFeels alert, warm\n\nreward strengthens the cue-routine link\nRepeat in the same context: the cue starts to trigger the routine on its own.\n\nCue, routine, reward. Repeating the loop makes it automatic."
-          },
           {
             "title": "Building a habit",
             "content": "- **Anchor it to a stable cue.** Same time, place or preceding action.\n\n- **Habit stacking:** attach the new habit to an existing one. \"After I pour my morning coffee, I write down my top three tasks.\"\n\n- **Make it tiny.** Two minutes of exercise is easier to repeat than forty. Repetition matters more than size.\n\n- **Reward immediately.** A check mark or a moment of satisfaction closes the loop.\n\n- **Reduce friction.** Lay out clothes the night before. Put the book on the pillow.\n\nHow long does it take?\nThe popular \"21 days\" is a myth. In one study the average was about 66 days, ranging from 18 to over 250 depending on the person and the behavior. Missing a single day did not reset progress, so do not quit after a slip."
@@ -504,11 +510,9 @@ window.ATLAS_NOTES = [
         "title": "Behavior change strategies",
         "lead": "Knowing what to do rarely changes what people do. Lasting change comes from shaping the situation: make the behavior easy, trigger it at the right moment and reward it, then watch the data and adjust.",
         "why_it_matters": "Diets, training programs, safety rules and new software all fail for the same reason: they rely on motivation. Strategies that lower the effort and add a clear trigger work even when motivation is low.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
-          {
-            "title": "A simple model: B = M \u00b7 A \u00b7 P",
-            "content": "Motivation\ndo I want to?\n\nAbility\nis it easy enough?\n\nPrompt\nwhat tells me to start?\n\nBehavior\nall three at once\nNot happening? Fix one:\nToo hard?  Shrink the step.\nNot wanted?  Link it to something valued.\nForgotten?  Add a clear trigger.\nUsually make it easier first:\nmotivation is the least reliable lever.\n\nBJ Fogg's behavior model. A behavior needs motivation, ability and a prompt at the same moment."
-          },
           {
             "title": "Strategies that work",
             "content": "- **Implementation intentions:** an \"if-then\" plan. \"If it is 7:30 and I have put my shoes on, then I walk for ten minutes.\" Naming the trigger roughly doubles follow-through in many studies.\n\n- **Start with a tiny version** and let it grow (shaping).\n\n- **Redesign the environment.** Put the desired behavior on the easy path and the unwanted one behind friction.\n\n- **Self-monitoring.** Tracking the behavior, with a chart or tick marks, changes it by itself and tells you what is working.\n\n- **Commitment and social support.** Tell someone, or pair up. Modeling and accountability help.\n\n- **Plan for slips.** Decide in advance how to restart after a missed day."
@@ -567,6 +571,8 @@ window.ATLAS_NOTES = [
         "title": "Intrinsic vs extrinsic motivation",
         "lead": "**Intrinsic motivation** refers to doing an activity for its inherent satisfaction, joy, or curiosity. **Extrinsic motivation** refers to performing a behavior to earn an external reward, prize, or social status, or to avoid punishment.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Self-Determination Theory (Deci & Ryan)",
@@ -582,6 +588,8 @@ window.ATLAS_NOTES = [
         "title": "Persuasion techniques",
         "lead": "Persuasion is not manipulation; it is the ethical alignment of ideas with human decision heuristics. Social psychologist Robert Cialdini identified six universal psychological principles that govern compliance and influence.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Cialdini's Six Principles of Influence",
@@ -597,6 +605,8 @@ window.ATLAS_NOTES = [
         "title": "Incentives & rewards",
         "lead": "Organizations rely heavily on bonuses, gamification, and incentives to guide behavior. However, poorly designed incentive structures often create toxic unintended consequences.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "When Do Rewards Work?",
@@ -612,6 +622,8 @@ window.ATLAS_NOTES = [
         "title": "Goal-setting",
         "lead": "Human beings are goal-directed creatures, but setting vague aspirations like *\"I will exercise more\"* or *\"Do your best\"* reliably fails. Goal-setting theory establishes the exact mechanics required for sustained execution.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Locke & Latham's Goal Setting Theory",
@@ -671,6 +683,8 @@ window.ATLAS_NOTES = [
         "title": "Effective communication",
         "lead": "Most people do not listen with the intent to understand; they listen with the intent to reply. True communication requires active listening, cognitive perspective-taking, and strategic message framing.",
         "why_it_matters": "#### Cognitive vs Emotional Empathy\n\n**Cognitive empathy** is the intellectual ability to see a situation through someone else's lens and understand their mental constraints. Unlike emotional empathy (which absorbs feelings and can lead to burnout), cognitive empathy enables calm, strategic, high-leverage negotiation.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [],
         "bullet_points": [
           "**Paraphrasing & Reflecting:** Repeating the core meaning of what the speaker said in your own words (e.g. *\"It sounds like your primary concern is missing the deployment deadline rather than the extra cost\"*).",
@@ -685,6 +699,8 @@ window.ATLAS_NOTES = [
         "title": "Influence & compliance",
         "lead": "Compliance psychology examines how requests are framed to maximize voluntary agreement without coercion. Understanding these mechanisms also helps you recognize and neutralize manipulation.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Sequential Request Techniques",
@@ -700,6 +716,8 @@ window.ATLAS_NOTES = [
         "title": "Negotiation",
         "lead": "Negotiation is often misunderstood as aggressive haggling over a fixed pie. Modern negotiation theory, pioneered by the Harvard Negotiation Project (Fisher & Ury), focuses on expanding mutual value through integrative bargaining.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Core Concepts: BATNA and ZOPA",
@@ -719,6 +737,8 @@ window.ATLAS_NOTES = [
         "title": "Conflict resolution",
         "lead": "Conflict is an inevitable feature of human collaboration. Handled poorly, it produces toxic politics and resentment; handled skillfully, it sparks innovation and clarifies organizational priorities.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The Thomas-Kilmann Conflict Mode Instrument (TKI)",
@@ -784,6 +804,8 @@ window.ATLAS_NOTES = [
         "title": "Team psychology",
         "lead": "Why do some teams of brilliant engineers and analysts implode while other modest groups achieve breakthrough outcomes? The answer lies in psychological safety and developmental stages.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Psychological Safety (Amy Edmondson)",
@@ -803,6 +825,8 @@ window.ATLAS_NOTES = [
         "title": "Leadership",
         "lead": "Leadership is not an inherent genetic personality trait or executive title; it is the behavioral capacity to align, inspire, and develop human capability toward a common mission.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Transformational vs Transactional Leadership",
@@ -822,6 +846,8 @@ window.ATLAS_NOTES = [
         "title": "Group decision-making",
         "lead": "Groups possess far more information than any individual, yet group deliberation frequently produces decisions far worse than any individual member would have made alone.",
         "why_it_matters": "#### Institutionalizing Dissent: The Devil's Advocate\n\nTo inoculate teams against groupthink, assign an official **Devil's Advocate** role during strategic decision meetings. Because dissent is explicitly mandated by the role, the individual can challenge foundational assumptions without risking social ostracism.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Groupthink (Irving Janis)",
@@ -841,6 +867,8 @@ window.ATLAS_NOTES = [
         "title": "Cooperation & competition",
         "lead": "Human society and team success depend on cooperation. Game theory models the mathematical incentives that govern when people choose to cooperate versus when they compete or betray.",
         "why_it_matters": "#### The Shadow of the Future\n\nCooperation flourishes when the probability of repeated future interaction is high (the *Shadow of the Future*). In organizations with stable teams and transparent reputations, mutual cooperation is the dominant evolutionary strategy.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The Prisoner's Dilemma",
@@ -926,6 +954,8 @@ window.ATLAS_NOTES = [
         "title": "Motivation at work",
         "lead": "Why do employees show up with energy or slide into 'quiet quitting'? Job satisfaction and daily engagement are determined by how work is structured.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Herzberg's Two-Factor Theory",
@@ -945,6 +975,8 @@ window.ATLAS_NOTES = [
         "title": "Stress management",
         "lead": "Stress is not inherently toxic; our biological stress response evolved to sharpen alertness and mobilize energy. The problem arises when temporary activation becomes chronic distress.",
         "why_it_matters": "#### Stress Mindset: Threat vs Challenge\n\nStanford psychologist Alia Crum showed that interpreting stress as an energizing physiological resource (*\"My body is preparing me to perform\"*) lowers vascular resistance and improves executive problem-solving compared to viewing stress as harmful damage.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The Yerkes-Dodson Law",
@@ -960,6 +992,8 @@ window.ATLAS_NOTES = [
         "title": "Flow & peak performance",
         "lead": "**Flow** is the optimal state of consciousness where you feel your best and perform your best. Pioneered by Mihaly Csikszentmihalyi, it occurs when attention is completely absorbed in an activity.",
         "why_it_matters": "#### Transient Hypofrontality\n\nDuring deep flow, neuroscientists observe a temporary downregulation of the prefrontal cortex's default mode network. The inner critic, self-doubt, and anxious timekeeping go quiet, freeing up massive computational bandwidth for real-time creativity.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Triggers of the Flow State",
@@ -975,6 +1009,8 @@ window.ATLAS_NOTES = [
         "title": "Burnout prevention",
         "lead": "Burnout is an occupational phenomenon recognized by the World Health Organization. It is not ordinary tiredness that a weekend nap can fix; it is the systemic exhaustion of emotional and physical capacity.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The Three Dimensions of Burnout (Christina Maslach)",
@@ -1028,6 +1064,8 @@ window.ATLAS_NOTES = [
         "title": "Why people resist change",
         "lead": "Resistance to change is not obstinacy; it is a predictable evolutionary survival mechanism. When leaders understand the psychological roots of resistance, they can address genuine human anxieties rather than dismissing dissent.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The Roots of Status Quo Bias",
@@ -1043,6 +1081,8 @@ window.ATLAS_NOTES = [
         "title": "Strategies for adoption",
         "lead": "Organizations do not adopt change all at once. Everett Rogers' *Diffusion of Innovations* maps the psychological segments of any population during a transformation.",
         "why_it_matters": "#### The Pilot Strategy\n\nNever mandate a company-wide tool migration overnight. Instead, run a high-support pilot with respected Early Adopters. Measure their tangible productivity gains, turn them into internal advocates, and let their success create organic pull across the chasm.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Rogers' Adoption Segments & Moore's Chasm",
@@ -1058,6 +1098,8 @@ window.ATLAS_NOTES = [
         "title": "Habit change",
         "lead": "Over 40% of daily actions are not conscious decisions; they are automated habits processed in the basal ganglia. Lasting organizational change requires reshaping daily behavioral loops.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "The Habit Loop (Duhigg)",
@@ -1077,6 +1119,8 @@ window.ATLAS_NOTES = [
         "title": "Organizational change",
         "lead": "Scaling change from individuals to an entire enterprise requires structural frameworks that align incentives, culture, and communication.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Kurt Lewin's 3-Stage Model",
@@ -1136,6 +1180,8 @@ window.ATLAS_NOTES = [
         "title": "Stress, anxiety & depression",
         "lead": "Anxiety is a future-oriented emotional state characterized by apprehension, muscle tension, and vigilance. Cognitive Behavioral Therapy (CBT), founded by Dr. Aaron Beck, revealed that emotional distress is primarily mediated by automatic cognitive distortions.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Common Cognitive Distortions",
@@ -1155,6 +1201,8 @@ window.ATLAS_NOTES = [
         "title": "Coping strategies",
         "lead": "Psychologists Richard Lazarus and Susan Folkman established the transactional model of stress, proving that human coping falls into two primary strategies depending on locus of control.",
         "why_it_matters": "#### Cognitive Reappraisal in Real-Time\n\nCognitive reappraisal involves consciously reframing an emotional event. When facing unexpected layoffs or project cancellations, ask: *\"What does this make possible?\"* or *\"What hidden capability can I cultivate through this challenge?\"* Neuroimaging confirms that reappraisal down-regulates amygdala reactivity within seconds.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Problem-Focused vs Emotion-Focused Coping",
@@ -1170,6 +1218,8 @@ window.ATLAS_NOTES = [
         "title": "Building resilience",
         "lead": "Resilience is not callous stoicism or emotional numbness; it is the capacity to endure setbacks, process difficulty adaptively, and integrate experiences into greater wisdom and strength.",
         "why_it_matters": "",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Psychological Flexibility (ACT)",
@@ -1189,6 +1239,8 @@ window.ATLAS_NOTES = [
         "title": "Well-being practices",
         "lead": "Positive psychology investigates not just how to relieve misery, but how to enable individuals and communities to flourish with vitality, joy, and profound meaning.",
         "why_it_matters": "#### The Physiological Sigh Protocol\n\nDiscovered by neurobiologists and popularized by Dr. Andrew Huberman, the **physiological sigh** is the fastest real-time tool to down-regulate autonomic nervous system arousal: take two quick sharp inhales through the nose (the second to re-inflate collapsed alveoli in the lungs), followed by a slow, extended exhale through the mouth. Performing 2\u20133 cycles resets vagal tone in under 30 seconds.",
+        "key_ideas": [],
+        "pitfalls": [],
         "subsections": [
           {
             "title": "Seligman's PERMA Model",
