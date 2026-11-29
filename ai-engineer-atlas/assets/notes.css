@@ -1,0 +1,495 @@
+/* ==========================================================================
+   Comprehensive Chapter Notes & Formulas Styling
+   ========================================================================== */
+
+.notes-page-body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-layout-container {
+  display: flex;
+  flex: 1;
+  max-width: 1400px; box-sizing: border-box; overflow-x: hidden;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+/* Sidebar Styles */
+.notes-sidebar-pane {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 16px;
+  height: calc(100vh - 120px);
+  position: sticky;
+  top: 84px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.notes-sidebar-header {
+  margin-bottom: 14px;
+}
+
+.notes-sidebar-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.notes-sidebar-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.notes-count-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.notes-search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.notes-search-box input {
+  width: 100%;
+  padding: 8px 12px 8px 32px;
+  font-size: 0.84rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.notes-search-box input:focus {
+  border-color: var(--accent);
+}
+
+.notes-search-box svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.notes-sidebar-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.notes-full-dl-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-ink, #ffffff);
+  border: none;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+}
+
+.notes-full-dl-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.notes-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+}
+
+.notes-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: all .15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.notes-nav-item:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.notes-nav-item.active {
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.notes-nav-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.notes-nav-title {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.notes-nav-meta {
+  font-size: 0.7rem;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+/* Main Content Area */
+.notes-main-area { max-width: calc(100% - 370px); box-sizing: border-box; overflow-x: hidden;
+  flex: 1;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 32px 36px 60px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.notes-chapter-article {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.notes-chapter-header {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notes-chapter-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+.notes-chapter-heading {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+}
+
+.notes-header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.notes-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.notes-action-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notes-action-btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink, #ffffff);
+  border-color: var(--accent);
+}
+
+.notes-action-btn.primary:hover {
+  opacity: 0.92;
+  color: var(--accent-ink, #ffffff);
+}
+
+/* Callout Mental Model */
+.notes-callout-mental {
+  background: linear-gradient(135deg, var(--surface-2), var(--surface));
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.notes-callout-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.notes-callout-text {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* Formula Section */
+.notes-section-subtitle {
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px 0;
+  color: var(--ink);
+}
+
+.notes-formula-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 26px;
+  transition: box-shadow .2s;
+}
+
+.notes-formula-card:hover {
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+
+.notes-formula-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.notes-formula-idx {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-ink, #fff);
+  letter-spacing: 0.05em;
+}
+
+.notes-formula-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Equation Display Box */
+.notes-equation-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.notes-equation-box .katex-display {
+  margin: 0.4em 0;
+}
+
+/* Character Legend Table */
+.notes-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.notes-character-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  text-align: left;
+}
+
+.notes-character-table th {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notes-character-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.notes-character-table tr:last-child td {
+  border-bottom: none;
+}
+
+.notes-character-table .sym-cell {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.notes-character-table .name-cell strong {
+  color: var(--ink);
+}
+
+.notes-character-table .type-cell code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.notes-character-table .desc-cell {
+  color: var(--ink);
+}
+
+/* Intuition Box */
+.notes-formula-intuition {
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.05);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.87rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.notes-formula-intuition strong {
+  color: var(--accent);
+}
+
+/* Print Layout */
+@media print {
+  .topbar, .notes-sidebar-pane, .notes-header-actions, .notes-search-box {
+    display: none !important;
+  }
+  .notes-layout-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  .notes-main-area { max-width: calc(100% - 370px); box-sizing: border-box; overflow-x: hidden;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  .notes-formula-card {
+    border: 1px solid #ccc !important;
+    page-break-inside: avoid;
+    margin-bottom: 20px !important;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  .notes-layout-container {
+    flex-direction: column;
+    padding: 16px 12px;
+  }
+  .notes-sidebar-pane {
+    width: 100%;
+    height: auto;
+    max-height: 280px;
+    position: static;
+  }
+  .notes-main-area { max-width: calc(100% - 370px); box-sizing: border-box; overflow-x: hidden;
+    padding: 20px 16px;
+  }
+  .notes-chapter-heading {
+    font-size: 1.45rem;
+  }
+}
+
+
+/* Clean Topbar Links across all Atlases */
+.topbar .topbar-nav .topbar-link,
+.topbar .nav-link {
+  text-decoration: none !important;
+}
+
+.topbar .topbar-nav .topbar-link:hover,
+.topbar .nav-link:hover {
+  text-decoration: none !important;
+  color: var(--accent) !important;
+}

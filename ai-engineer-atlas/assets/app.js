@@ -599,6 +599,7 @@
       nav.className = "topbar-nav";
       nav.innerHTML = [
         '<a class="topbar-link" href="' + prefix + 'index.html#map">Curriculum</a>',
+        '<a class="topbar-link" href="' + prefix + 'notes.html" title="Chapter-wise Revision Notes & Formulas" style="color:var(--accent);font-weight:600;">📝 Notes</a>',
         '<div class="topbar-tool-dropdown">',
         '  <button type="button" class="topbar-link" style="cursor:pointer;background:transparent;">⚡ Tools ▾</button>',
         '  <div class="topbar-dropdown-menu">',

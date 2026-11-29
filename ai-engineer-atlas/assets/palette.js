@@ -96,6 +96,15 @@
       url: (location.pathname.indexOf("/topics/") >= 0 ? "../review.html" : "review.html")
     });
 
+    items.push({
+      type: "tool",
+      title: "Master Revision Notes & Formulas",
+      category: "Revision & Formulas",
+      desc: "Chapter-wise notes, KaTeX equations, symbol breakdown tables, and Markdown export",
+      keywords: "notes formulas revision equations symbols markdown download math cheatsheet",
+      url: (location.pathname.indexOf("/topics/") >= 0 ? "../notes.html" : "notes.html")
+    });
+
     // 20 Areas
     A.areas.forEach(function (a) {
       var tier = A.tiers.find(function (t) { return t.id === a.tier; });
