@@ -16,8 +16,14 @@
   /* ---- theme (applied immediately to avoid a flash) ---- */
   var root = document.documentElement;
   var savedTheme = store.get("atlas:theme");
-  // warm light is the default; dark mode is an opt-in that's remembered
-  root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+  var savedVibe = store.get("atlas:vibe");
+  if (savedVibe && savedVibe !== "obsidian") {
+    root.setAttribute("data-vibe", savedVibe);
+    if (savedVibe === "studio") root.setAttribute("data-theme", "light");
+    else root.setAttribute("data-theme", "dark");
+  } else {
+    root.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+  }
   var ICON_MOON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.3A6.8 6.8 0 0 1 7.7 3.5a6.8 6.8 0 1 0 8.8 8.8z"/></svg>';
   var ICON_SUN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg>';
   function syncToggles() {
@@ -30,6 +36,27 @@
     });
   }
   document.addEventListener("DOMContentLoaded", syncToggles);
+
+  function setVibe(vibeName) {
+    if (!vibeName || vibeName === "default" || vibeName === "obsidian") {
+      root.removeAttribute("data-vibe");
+      root.setAttribute("data-theme", "dark");
+      store.set("atlas:theme", "dark");
+      store.set("atlas:vibe", "obsidian");
+    } else if (vibeName === "studio") {
+      root.setAttribute("data-vibe", "studio");
+      root.setAttribute("data-theme", "light");
+      store.set("atlas:theme", "light");
+      store.set("atlas:vibe", "studio");
+    } else {
+      root.setAttribute("data-vibe", vibeName);
+      root.setAttribute("data-theme", "dark");
+      store.set("atlas:theme", "dark");
+      store.set("atlas:vibe", vibeName);
+    }
+    syncToggles();
+  }
+
   function currentTheme() {
     var t = root.getAttribute("data-theme");
     if (t) return t;
@@ -53,7 +80,7 @@
   function areaDone(area) { return area.subs.filter(function (s) { return isMastered(area.id, s[0]); }).length; }
   function tierOf(area) { return A.tiers.find(function (t) { return t.id === area.tier; }); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  window.Atlas = { isMastered: isMastered, setMastered: setMastered, areaDone: areaDone, data: A, base: BASE, tierOf: tierOf, pad: pad };
+  window.Atlas = { isMastered: isMastered, setMastered: setMastered, areaDone: areaDone, data: A, base: BASE, tierOf: tierOf, pad: pad, setVibe: setVibe };
 
   var ICON_CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
   var ICON_CIRCLE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.6"/></svg>';
@@ -562,19 +589,71 @@
     });
   }
 
+  function initGlobalUI() {
+    var topbarWrap = document.querySelector(".topbar .wrap");
+    if (topbarWrap && !topbarWrap.querySelector(".topbar-nav")) {
+      var isTopic = location.pathname.indexOf("/topics/") >= 0;
+      var prefix = isTopic ? "../" : "";
+      var architectPrefix = isTopic ? "../../ai-architect-atlas/index.html" : "../ai-architect-atlas/index.html";
+      var nav = document.createElement("div");
+      nav.className = "topbar-nav";
+      nav.innerHTML = [
+        '<a class="topbar-link" href="' + prefix + 'index.html#map">Curriculum</a>',
+        '<div class="topbar-tool-dropdown">',
+        '  <button type="button" class="topbar-link" style="cursor:pointer;background:transparent;">⚡ Tools ▾</button>',
+        '  <div class="topbar-dropdown-menu">',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openVramCalc()">⚡ GPU VRAM &amp; KV Sizer</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openFinopsCalc()">⚖️ FinOps Breakeven</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openMatrix()">📊 Architecture Decision Matrix</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openPagedAttnSim()">🧩 PagedAttn Simulator</button>',
+        '  </div>',
+        '</div>',
+        '<div class="topbar-tool-dropdown">',
+        '  <button type="button" class="topbar-link" style="cursor:pointer;background:transparent;" title="Study Aesthetics &amp; Vibe">🎨 Vibe ▾</button>',
+        '  <div class="topbar-dropdown-menu" style="width:200px;">',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'obsidian\')">🌌 Cosmic Obsidian</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'forest\')">🌲 Forest &amp; Sage Zen</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'twilight\')">🌆 Tokyo Twilight</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.Atlas &amp;&amp; window.Atlas.setVibe(\'studio\')">☀️ Clean Studio Light</button>',
+        '  </div>',
+        '</div>',
+        '<a class="topbar-link" href="' + architectPrefix + '" title="Open 20-domain Staff AI Architect Atlas" style="color:var(--accent);font-weight:600;">🏛️ Architect Atlas</a>',
+        '<button type="button" class="topbar-search-trigger" id="topbar-search-trigger" onclick="window.ArchitectPalette && window.ArchitectPalette.open()"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M14 14l-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button>'
+      ].join("");
+
+      var spacer = topbarWrap.querySelector(".spacer");
+      if (spacer) {
+        topbarWrap.insertBefore(nav, spacer);
+      }
+
+      nav.querySelectorAll(".topbar-tool-dropdown > button").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var parent = btn.closest(".topbar-tool-dropdown");
+          var wasOpen = parent.classList.contains("open");
+          document.querySelectorAll(".topbar-tool-dropdown").forEach(function (d) { d.classList.remove("open"); });
+          if (!wasOpen) parent.classList.add("open");
+        });
+      });
+      document.addEventListener("click", function () {
+        document.querySelectorAll(".topbar-tool-dropdown").forEach(function (d) { d.classList.remove("open"); });
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initGlobalUI();
     var areaId = document.body.getAttribute("data-area");
     if (areaId) initTopic(areaId);
     if (document.body.getAttribute("data-page") === "home") initHome();
     if (BASE) {
       if (document.body.getAttribute("data-area")) { var ls = document.createElement("script"); ls.src = BASE + "lesson.js"; ls.async = false; document.body.appendChild(ls); }
-      var es = document.createElement("script"); es.src = BASE + "engage.js"; es.async = false; document.body.appendChild(es); }
+      var es = document.createElement("script"); es.src = BASE + "engage.js"; es.async = false; document.body.appendChild(es);
+      if (!window.ArchitectPalette) { var ps = document.createElement("script"); ps.src = BASE + "palette.js"; ps.async = false; document.body.appendChild(ps); }
+      if (!window.ArchitectTools) { var ts = document.createElement("script"); ts.src = BASE + "tools.js"; ts.async = false; document.body.appendChild(ts); }
+    }
     initCode();
     initAnimations();
-    if (false) {
-      if (document.body.getAttribute("data-area")) { var ls = document.createElement("script"); ls.src = BASE + "lesson.js"; ls.async = false; document.body.appendChild(ls); }
-      var es = document.createElement("script"); es.src = BASE + "engage.js"; es.async = false; document.body.appendChild(es);
-    }
     initMath();
   });
   window.addEventListener("pageshow", function (e) { if (e.persisted && document.body.getAttribute("data-page") === "home") initHome(); });
