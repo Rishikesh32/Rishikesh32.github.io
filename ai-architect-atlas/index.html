@@ -53,6 +53,13 @@
           <div><span class="big" data-fill="n-done">0</span><span class="eyebrow">Mastered</span></div>
           <div class="overall"><span>Overall</span><span class="bar"><i data-fill="overall-bar"></i></span><span class="num" data-fill="pct">0%</span></div>
         </div>
+        <div class="hero-tools-row" style="margin-top: 20px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-chunky small" onclick="window.ArchitectTools &amp;&amp; window.ArchitectTools.openVramCalc()">⚡ GPU VRAM &amp; KV Sizer</button>
+          <button type="button" class="btn-chunky small" onclick="window.ArchitectTools &amp;&amp; window.ArchitectTools.openFinopsCalc()">⚖️ FinOps Breakeven</button>
+          <button type="button" class="btn-chunky small" onclick="window.ArchitectTools &amp;&amp; window.ArchitectTools.openMatrix()">📊 Decision Matrix</button>
+          <button type="button" class="btn-chunky small" onclick="window.ArchitectTools &amp;&amp; window.ArchitectTools.openPagedAttnSim()">🧩 PagedAttn Simulator</button>
+          <button type="button" class="btn-chunky small primary" onclick="window.ArchitectPalette &amp;&amp; window.ArchitectPalette.open()">🔍 Search (⌘K)</button>
+        </div>
       </div>
       <div class="atlas3d" id="atlas3d" role="img" aria-label="3D map of the 20 architectural areas grouped into six tiers.">
         <div class="a3-hud"><span class="a3-badge">3D System Architecture</span><span>Drag to rotate · Click any block to inspect area</span></div>

@@ -1,0 +1,295 @@
+/* AI Architect Atlas — Global Command Palette (Cmd+K / Ctrl+K) & Instant Search */
+(function () {
+  "use strict";
+
+  var items = [];
+  var modal, input, list, selectedIndex = 0;
+  var isOpen = false;
+
+  function initIndex() {
+    if (!window.ATLAS) return;
+    var A = window.ATLAS;
+
+    // Quick tools
+    items.push({
+      type: "tool",
+      title: "GPU VRAM & KV Cache Calculator",
+      category: "Architectural Tool",
+      desc: "Calculate model weights, MHA/GQA/MLA KV cache VRAM & GPU requirements",
+      action: function () {
+        closePalette();
+        if (window.ArchitectTools && window.ArchitectTools.openVramCalc) {
+          window.ArchitectTools.openVramCalc();
+        } else {
+          location.href = (window.Atlas && window.Atlas.base ? window.Atlas.base + "../topics/04-transformer-internals.html#vram-calculator" : "topics/04-transformer-internals.html#vram-calculator");
+        }
+      }
+    });
+
+    items.push({
+      type: "tool",
+      title: "FinOps API vs. Self-Hosted Breakeven Simulator",
+      category: "Architectural Tool",
+      desc: "Simulate token volumes and calculate the exact cost breakeven for dedicated GPU clusters",
+      action: function () {
+        closePalette();
+        if (window.ArchitectTools && window.ArchitectTools.openFinopsCalc) {
+          window.ArchitectTools.openFinopsCalc();
+        } else {
+          location.href = (window.Atlas && window.Atlas.base ? window.Atlas.base + "../topics/20-system-design-finops-leadership.html#finops-calculator" : "topics/20-system-design-finops-leadership.html#finops-calculator");
+        }
+      }
+    });
+
+    items.push({
+      type: "tool",
+      title: "Architecture Decision Matrix",
+      category: "Architectural Tool",
+      desc: "Compare serving engines, adaptation techniques, alignment recipes & vector indexes",
+      action: function () {
+        closePalette();
+        if (window.ArchitectTools && window.ArchitectTools.openMatrix) {
+          window.ArchitectTools.openMatrix();
+        }
+      }
+    });
+
+    items.push({
+      type: "tool",
+      title: "PagedAttention Dynamic Visualizer",
+      category: "Visual Simulator",
+      desc: "Interactive continuous batching & virtual block table defragmenter simulation",
+      action: function () {
+        closePalette();
+        if (window.ArchitectTools && window.ArchitectTools.openPagedAttnSim) {
+          window.ArchitectTools.openPagedAttnSim();
+        } else {
+          location.href = (window.Atlas && window.Atlas.base ? window.Atlas.base + "../topics/07-serving-optimization.html#paged-attention-virtual-memory" : "topics/07-serving-optimization.html#paged-attention-virtual-memory");
+        }
+      }
+    });
+
+    items.push({
+      type: "tool",
+      title: "Daily Architectural Review Deck",
+      category: "Spaced Review",
+      desc: "100+ Staff-level scenario challenges & flashcard recall",
+      url: (location.pathname.indexOf("/topics/") >= 0 ? "../review.html" : "review.html")
+    });
+
+    // 20 Areas
+    A.areas.forEach(function (a) {
+      var tier = A.tiers.find(function (t) { return t.id === a.tier; });
+      var prefix = location.pathname.indexOf("/topics/") >= 0 ? "" : "topics/";
+      items.push({
+        type: "area",
+        title: String(a.n).padStart(2, "0") + " · " + a.title,
+        category: "Domain · " + (tier ? tier.name : "Tier " + a.tier),
+        desc: a.summary,
+        url: prefix + a.file
+      });
+
+      // 142 Subtopics
+      a.subs.forEach(function (s, idx) {
+        items.push({
+          type: "subtopic",
+          title: s[1],
+          category: "Area " + String(a.n).padStart(2, "0") + " · Subtopic " + (idx + 1),
+          desc: "Deep dive in " + a.title,
+          url: prefix + a.file + "#" + s[0]
+        });
+      });
+    });
+  }
+
+  function createPaletteUI() {
+    if (document.getElementById("cmd-palette-root")) return;
+
+    var root = document.createElement("div");
+    root.id = "cmd-palette-root";
+    root.className = "cmd-palette-overlay";
+    root.setAttribute("aria-hidden", "true");
+    root.innerHTML = [
+      '<div class="cmd-palette-card" role="dialog" aria-modal="true" aria-label="Command Palette">',
+      '  <div class="cmd-palette-search-row">',
+      '    <svg class="cmd-search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M17.5 17.5L12.5 12.5"/></svg>',
+      '    <input class="cmd-palette-input" type="text" placeholder="Search 20 domains, 142 subtopics, calculators & tools... (Esc to close)" spellcheck="false" autocomplete="off">',
+      '    <kbd class="cmd-kbd-esc">ESC</kbd>',
+      '  </div>',
+      '  <div class="cmd-palette-results" role="listbox"></div>',
+      '  <div class="cmd-palette-footer">',
+      '    <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>',
+      '    <span><kbd>↵</kbd> to select</span>',
+      '    <span><kbd>ESC</kbd> to dismiss</span>',
+      '  </div>',
+      '</div>'
+    ].join("\n");
+
+    document.body.appendChild(root);
+
+    modal = root;
+    input = root.querySelector(".cmd-palette-input");
+    list = root.querySelector(".cmd-palette-results");
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closePalette();
+    });
+
+    input.addEventListener("input", function () {
+      renderResults(input.value.trim().toLowerCase());
+    });
+
+    input.addEventListener("keydown", handleKeydown);
+
+    // Insert topbar Search pill if not present
+    var topbarWrap = document.querySelector(".topbar .wrap");
+    if (topbarWrap && !document.getElementById("topbar-search-trigger")) {
+      var trigger = document.createElement("button");
+      trigger.id = "topbar-search-trigger";
+      trigger.type = "button";
+      trigger.className = "topbar-search-btn";
+      trigger.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M14 14l-3.8-3.8"/></svg><span>Search...</span><kbd>⌘K</kbd>';
+      trigger.addEventListener("click", openPalette);
+
+      var spacer = topbarWrap.querySelector(".spacer");
+      if (spacer) topbarWrap.insertBefore(trigger, spacer);
+      else topbarWrap.appendChild(trigger);
+    }
+  }
+
+  function handleKeydown(e) {
+    var resultItems = list.querySelectorAll(".cmd-palette-item");
+    if (e.key === "Escape") {
+      closePalette();
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (resultItems.length) {
+        selectedIndex = (selectedIndex + 1) % resultItems.length;
+        updateSelection(resultItems);
+      }
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (resultItems.length) {
+        selectedIndex = (selectedIndex - 1 + resultItems.length) % resultItems.length;
+        updateSelection(resultItems);
+      }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (resultItems.length && resultItems[selectedIndex]) {
+        resultItems[selectedIndex].click();
+      }
+    }
+  }
+
+  function updateSelection(resultItems) {
+    resultItems.forEach(function (el, i) {
+      if (i === selectedIndex) {
+        el.classList.add("selected");
+        el.scrollIntoView({ block: "nearest" });
+      } else {
+        el.classList.remove("selected");
+      }
+    });
+  }
+
+  function renderResults(q) {
+    selectedIndex = 0;
+    var filtered = items.filter(function (it) {
+      if (!q) return it.type === "tool" || it.type === "area";
+      return it.title.toLowerCase().indexOf(q) >= 0 ||
+             it.desc.toLowerCase().indexOf(q) >= 0 ||
+             it.category.toLowerCase().indexOf(q) >= 0;
+    });
+
+    if (!filtered.length) {
+      list.innerHTML = '<div class="cmd-no-results">No architectural topics matching "<b>' + escapeHtml(q) + '</b>"</div>';
+      return;
+    }
+
+    var html = "";
+    filtered.slice(0, 30).forEach(function (it, idx) {
+      var icon = it.type === "tool" ? '⚡' : (it.type === "area" ? '🏛️' : '📄');
+      html += [
+        '<div class="cmd-palette-item ' + (idx === 0 ? "selected" : "") + '" data-idx="' + idx + '" role="option">',
+        '  <span class="cmd-item-icon">' + icon + '</span>',
+        '  <div class="cmd-item-info">',
+        '    <div class="cmd-item-title-row">',
+        '      <span class="cmd-item-title">' + highlightMatch(it.title, q) + '</span>',
+        '      <span class="cmd-item-cat">' + it.category + '</span>',
+        '    </div>',
+        '    <div class="cmd-item-desc">' + highlightMatch(it.desc, q) + '</div>',
+        '  </div>',
+        '</div>'
+      ].join("");
+    });
+
+    list.innerHTML = html;
+
+    var rendered = list.querySelectorAll(".cmd-palette-item");
+    rendered.forEach(function (row, idx) {
+      row.addEventListener("mouseenter", function () {
+        selectedIndex = idx;
+        updateSelection(rendered);
+      });
+      row.addEventListener("click", function () {
+        var match = filtered[idx];
+        if (match.action) {
+          match.action();
+        } else if (match.url) {
+          closePalette();
+          location.href = match.url;
+        }
+      });
+    });
+  }
+
+  function highlightMatch(text, q) {
+    if (!q) return escapeHtml(text);
+    var idx = text.toLowerCase().indexOf(q);
+    if (idx < 0) return escapeHtml(text);
+    return escapeHtml(text.slice(0, idx)) + '<mark>' + escapeHtml(text.slice(idx, idx + q.length)) + '</mark>' + escapeHtml(text.slice(idx + q.length));
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function openPalette() {
+    createPaletteUI();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    isOpen = true;
+    input.value = "";
+    renderResults("");
+    setTimeout(function () { input.focus(); }, 40);
+  }
+
+  function closePalette() {
+    if (!modal) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    isOpen = false;
+  }
+
+  // Keyboard shortcut listener: Cmd+K or Ctrl+K
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      isOpen ? closePalette() : openPalette();
+    }
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initIndex();
+    createPaletteUI();
+  });
+
+  window.ArchitectPalette = {
+    open: openPalette,
+    close: closePalette
+  };
+})();
