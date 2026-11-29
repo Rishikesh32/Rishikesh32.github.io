@@ -7,6 +7,7 @@
   var isOpen = false;
 
   function initIndex() {
+    if (items.length) return;
     if (!window.ATLAS) return;
     var A = window.ATLAS;
 
@@ -16,6 +17,7 @@
       title: "GPU VRAM & KV Cache Calculator",
       category: "Architectural Tool",
       desc: "Calculate model weights, MHA/GQA/MLA KV cache VRAM & GPU requirements",
+      keywords: "vram memory gpu hardware sizing h100 a100 mha gqa mla deepseek cache",
       action: function () {
         closePalette();
         if (window.ArchitectTools && window.ArchitectTools.openVramCalc) {
@@ -31,6 +33,7 @@
       title: "FinOps API vs. Self-Hosted Breakeven Simulator",
       category: "Architectural Tool",
       desc: "Simulate token volumes and calculate the exact cost breakeven for dedicated GPU clusters",
+      keywords: "finops cost pricing api self-hosted vllm tokens breakeven budget economics",
       action: function () {
         closePalette();
         if (window.ArchitectTools && window.ArchitectTools.openFinopsCalc) {
@@ -46,6 +49,7 @@
       title: "Architecture Decision Matrix",
       category: "Architectural Tool",
       desc: "Compare serving engines, adaptation techniques, alignment recipes & vector indexes",
+      keywords: "decision matrix trade-offs vllm sglang tensorrt lora rag ppo dpo grpo hnsw diskann",
       action: function () {
         closePalette();
         if (window.ArchitectTools && window.ArchitectTools.openMatrix) {
@@ -59,6 +63,7 @@
       title: "PagedAttention Dynamic Visualizer",
       category: "Visual Simulator",
       desc: "Interactive continuous batching & virtual block table defragmenter simulation",
+      keywords: "pagedattention vllm virtual memory dram pages fragmentation simulator",
       action: function () {
         closePalette();
         if (window.ArchitectTools && window.ArchitectTools.openPagedAttnSim) {
@@ -74,6 +79,7 @@
       title: "Daily Architectural Review Deck",
       category: "Spaced Review",
       desc: "100+ Staff-level scenario challenges & flashcard recall",
+      keywords: "review flashcards scenarios challenges active recall spaced repetition",
       url: (location.pathname.indexOf("/topics/") >= 0 ? "../review.html" : "review.html")
     });
 
@@ -86,6 +92,7 @@
         title: String(a.n).padStart(2, "0") + " · " + a.title,
         category: "Domain · " + (tier ? tier.name : "Tier " + a.tier),
         desc: a.summary,
+        keywords: a.title + " " + a.summary,
         url: prefix + a.file
       });
 
@@ -96,6 +103,7 @@
           title: s[1],
           category: "Area " + String(a.n).padStart(2, "0") + " · Subtopic " + (idx + 1),
           desc: "Deep dive in " + a.title,
+          keywords: s[0] + " " + s[1] + " " + a.title,
           url: prefix + a.file + "#" + s[0]
         });
       });
@@ -257,6 +265,7 @@
   }
 
   function openPalette() {
+    if (!items.length) initIndex();
     createPaletteUI();
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
@@ -283,10 +292,15 @@
     }
   });
 
-  document.addEventListener("DOMContentLoaded", function () {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      initIndex();
+      createPaletteUI();
+    });
+  } else {
     initIndex();
     createPaletteUI();
-  });
+  }
 
   window.ArchitectPalette = {
     open: openPalette,

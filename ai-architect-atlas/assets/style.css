@@ -1235,6 +1235,12 @@ pre.code { position: relative; }
   border: 1px solid var(--line); font: 600 .74rem var(--font-mono); padding: 4px 8px;
   border-radius: 6px; cursor: pointer; transition: all .12s ease;
 }
+.code-actions-group .copy-btn, .code-actions-group .run-btn {
+  position: static !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 .run-btn { color: var(--good); font-weight: 700; }
 .run-btn:hover { background: var(--good-soft); color: var(--good); border-color: var(--good); }
 .copy-btn:hover { background: var(--surface); color: var(--ink); border-color: var(--ink); }

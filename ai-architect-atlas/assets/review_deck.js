@@ -105,7 +105,7 @@
   }
 
   function renderDeck() {
-    var root = document.getElementById("review-root");
+    var root = document.getElementById("arch-review-root");
     if (!root) return;
 
     var filtered = SCENARIOS.filter(function (s) {
@@ -228,6 +228,19 @@
         renderDeck();
       });
     });
+
+    if (typeof window.renderMathInElement === "function") {
+      try {
+        window.renderMathInElement(root, {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+          throwOnError: false
+        });
+      } catch (e) {}
+    }
   }
 
   // Keyboard navigation for review deck
