@@ -667,6 +667,86 @@
   color: var(--accent) !important;
 }
 
+/* ═══════════════════════════════════════════════════════
+   SPOKEN FORMULA — "How to Say It Out Loud" Box
+   ═══════════════════════════════════════════════════════ */
+.notes-spoken-box {
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+
+.notes-spoken-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.notes-spoken-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════
+   STEP-BY-STEP LOGIC BOX
+   ═══════════════════════════════════════════════════════ */
+.notes-steps-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+
+.notes-steps-title {
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.notes-steps-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.notes-steps-list li {
+  margin-bottom: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════
+   PRONUNCIATION TABLE — 5-Column Character Table
+   ═══════════════════════════════════════════════════════ */
+.pron-cell {
+  vertical-align: top;
+  padding: 10px 14px;
+}
+
+.pron-badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 /* Print Layout */
 @media print {
   .topbar, .notes-sidebar-pane, .notes-header-actions, .notes-search-box {

@@ -1,4 +1,4 @@
-/* AI Architect Atlas — Complete Distributable Master Notes & Comprehensive Study Guide */
+/* AI Architect Atlas — Complete Distributable Master Notes with Spoken Formulas & Character Guides */
 window.ATLAS_NOTES = [
   {
     "id": "math-foundations",
@@ -14,29 +14,43 @@ window.ATLAS_NOTES = [
             "sym": "A",
             "name": "Data or Weight Matrix",
             "type": "\\mathbb{R}^{m \\times n}",
-            "desc": "Arbitrary rank-r linear operator or neural network projection tensor."
+            "desc": "Arbitrary rank-r linear operator or neural network projection tensor.",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Arbitrary rank-r linear operator or neural network projection tensor."
           },
           {
             "sym": "U",
             "name": "Left Singular Vectors",
             "type": "\\mathbb{R}^{m \\times m}",
-            "desc": "Orthonormal basis representing eigenvectors of AA^T (output feature directions)."
+            "desc": "Orthonormal basis representing eigenvectors of AA^T (output feature directions).",
+            "pronunciation": "\"U\" (symbol variable)",
+            "plain_english": "In simple terms: Orthonormal basis representing eigenvectors of AA^T (output feature directions)."
           },
           {
             "sym": "\\Sigma",
             "name": "Singular Value Matrix",
             "type": "\\mathbb{R}^{m \\times n}",
-            "desc": "Non-negative singular values \\sigma_1 \\ge \\dots \\ge \\sigma_r \\ge 0 on the diagonal."
+            "desc": "Non-negative singular values \\sigma_1 \\ge \\dots \\ge \\sigma_r \\ge 0 on the diagonal.",
+            "pronunciation": "\"Sigma\" (pronounced SIG-muh)",
+            "plain_english": "In simple terms: Non-negative singular values \\sigma_1 \\ge \\dots \\ge \\sigma_r \\ge 0 on the diagonal."
           },
           {
             "sym": "V^T",
             "name": "Right Singular Vectors",
             "type": "\\mathbb{R}^{n \\times n}",
-            "desc": "Orthonormal basis representing eigenvectors of A^T A (input feature directions)."
+            "desc": "Orthonormal basis representing eigenvectors of A^T A (input feature directions).",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Orthonormal basis representing eigenvectors of A^T A (input feature directions)."
           }
         ],
         "explanation": "SVD decomposes linear transformations into rotation, scaling, and rotation. The Eckart-Young-Mirsky Theorem guarantees that truncating SVD to rank k yields the lowest possible Frobenius norm error, forming the theoretical backbone of weight compression and LoRA initialization.",
-        "code": "U, S, Vt = torch.linalg.svd(W, full_matrices=False)\nW_k = (U[:, :k] * S[:k]) @ Vt[:k, :]"
+        "code": "U, S, Vt = torch.linalg.svd(W, full_matrices=False)\nW_k = (U[:, :k] * S[:k]) @ Vt[:k, :]",
+        "spoken_reading": "Matrix A equals matrix U times diagonal matrix Sigma times matrix V transpose.",
+        "step_by_step": [
+          "1. Any grid of numbers (matrix A) can be split into three simpler pieces.",
+          "2. U rotates space, Sigma stretches it along principal directions, and V^T rotates it back.",
+          "3. Keeping only the top singular values in Sigma lets you shrink LLM weights (e.g. in LoRA) by up to 90% while keeping almost all information."
+        ]
       },
       {
         "name": "Autograd Vector-Jacobian Product (VJP)",
@@ -46,23 +60,35 @@ window.ATLAS_NOTES = [
             "sym": "v",
             "name": "Cotangent / Upstream Gradient",
             "type": "\\mathbb{R}^m",
-            "desc": "Scalar loss derivative with respect to layer outputs \\nabla_y \\mathcal{L}."
+            "desc": "Scalar loss derivative with respect to layer outputs \\nabla_y \\mathcal{L}.",
+            "pronunciation": "\"v\" (symbol variable)",
+            "plain_english": "In simple terms: Scalar loss derivative with respect to layer outputs \\nabla_y \\mathcal{L}."
           },
           {
             "sym": "J_f(x)",
             "name": "Jacobian Operator",
             "type": "\\mathbb{R}^{m \\times n}",
-            "desc": "Partial derivatives \\partial f_i / \\partial x_j of transformation f."
+            "desc": "Partial derivatives \\partial f_i / \\partial x_j of transformation f.",
+            "pronunciation": "\"J_f(x)\" (symbol variable)",
+            "plain_english": "In simple terms: Partial derivatives \\partial f_i / \\partial x_j of transformation f."
           },
           {
             "sym": "x",
             "name": "Input Activation Tensor",
             "type": "\\mathbb{R}^{n}",
-            "desc": "Upstream activations stored in the tape-based autograd graph."
+            "desc": "Upstream activations stored in the tape-based autograd graph.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: Upstream activations stored in the tape-based autograd graph."
           }
         ],
         "explanation": "Reverse-mode automatic differentiation avoids allocating the full m \\times n Jacobian matrix in memory. Computing the vector-Jacobian product directly reduces memory from \\mathcal{O}(m \\cdot n) to \\mathcal{O}(n).",
-        "code": "y = f(x); y.backward(gradient=v)"
+        "code": "y = f(x); y.backward(gradient=v)",
+        "spoken_reading": "Mathematical equality for Autograd Vector-Jacobian Product (VJP) defined as v^T J_f(x) = \\left[ \\sum_{i=1}^m v_i \\frac{\\partial f_i}{\\partial x_1}, \\dots, \\sum_{i=1}^m v_i \\frac{\\partial f_i}{\\partial x_n} \\right].",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -188,41 +214,59 @@ window.ATLAS_NOTES = [
             "sym": "g_i",
             "name": "First-Order Gradient",
             "type": "\\mathbb{R}",
-            "desc": "First derivative \\partial \\ell / \\partial \\hat{y}^{(t-1)} indicating residual error direction."
+            "desc": "First derivative \\partial \\ell / \\partial \\hat{y}^{(t-1)} indicating residual error direction.",
+            "pronunciation": "\"g_i\" (symbol variable)",
+            "plain_english": "In simple terms: First derivative \\partial \\ell / \\partial \\hat{y}^{(t-1)} indicating residual error direction."
           },
           {
             "sym": "h_i",
             "name": "Second-Order Hessian",
             "type": "\\mathbb{R}^+",
-            "desc": "Second derivative \\partial^2 \\ell / \\partial (\\hat{y}^{(t-1)})^2 indicating loss curvature / certainty."
+            "desc": "Second derivative \\partial^2 \\ell / \\partial (\\hat{y}^{(t-1)})^2 indicating loss curvature / certainty.",
+            "pronunciation": "\"h\" (Hidden State Vector)",
+            "plain_english": "In simple terms: Second derivative \\partial^2 \\ell / \\partial (\\hat{y}^{(t-1)})^2 indicating loss curvature / certainty."
           },
           {
             "sym": "f_t(x_i)",
             "name": "Tree Leaf Prediction",
             "type": "\\mathbb{R}",
-            "desc": "Continuous output assigned by leaf node to sample x_i."
+            "desc": "Continuous output assigned by leaf node to sample x_i.",
+            "pronunciation": "\"f_t(x_i)\" (symbol variable)",
+            "plain_english": "In simple terms: Continuous output assigned by leaf node to sample x_i."
           },
           {
             "sym": "\\gamma",
             "name": "Leaf Penalty Regularizer",
             "type": "\\mathbb{R}^+",
-            "desc": "Complexity cost penalizing tree node splitting."
+            "desc": "Complexity cost penalizing tree node splitting.",
+            "pronunciation": "\"gamma\" (pronounced GAM-uh)",
+            "plain_english": "In simple terms: Complexity cost penalizing tree node splitting."
           },
           {
             "sym": "w_j",
             "name": "Leaf Node Weight",
             "type": "\\mathbb{R}",
-            "desc": "Optimal prediction value of leaf j: w_j^* = - \\frac{\\sum g_i}{\\sum h_i + \\lambda}."
+            "desc": "Optimal prediction value of leaf j: w_j^* = - \\frac{\\sum g_i}{\\sum h_i + \\lambda}.",
+            "pronunciation": "\"w_j\" (symbol variable)",
+            "plain_english": "In simple terms: Optimal prediction value of leaf j: w_j^* = - \\frac{\\sum g_i}{\\sum h_i + \\lambda}."
           },
           {
             "sym": "\\lambda",
             "name": "L2 Regularization Penalty",
             "type": "\\mathbb{R}^+",
-            "desc": "Shrinkage factor preventing overfitting on noisy leaves."
+            "desc": "Shrinkage factor preventing overfitting on noisy leaves.",
+            "pronunciation": "\"lambda\" (pronounced LAM-duh)",
+            "plain_english": "In simple terms: Shrinkage factor preventing overfitting on noisy leaves."
           }
         ],
         "explanation": "GBDTs optimize loss using a second-order Newton-Raphson approximation. Incorporating the Hessian h_i allows trees to make larger steps in flat regions and conservative steps in steep regions.",
-        "code": "w_opt = -np.sum(g[leaf]) / (np.sum(h[leaf]) + reg_lambda)"
+        "code": "w_opt = -np.sum(g[leaf]) / (np.sum(h[leaf]) + reg_lambda)",
+        "spoken_reading": "Mathematical equality for Second-Order Taylor Tree Loss (XGBoost / LightGBM) defined as \\tilde{\\mathcal{L}}^{(t)} \\approx \\sum_{i=1}^n \\left[ g_i f_t(x_i) + \\frac{1}{2} h_i f_t^2(x_i) \\right] + \\gamma T + \\frac{1}{2}\\lambda \\sum_{j=1}^T w_j^2.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Hybrid Router Threshold Decision Gate",
@@ -232,17 +276,27 @@ window.ATLAS_NOTES = [
             "sym": "P(y=c|x)",
             "name": "Calibrated Class Posterior",
             "type": "[0, 1]",
-            "desc": "Probability score output by calibrated tabular ensemble or classifier."
+            "desc": "Probability score output by calibrated tabular ensemble or classifier.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Probability score output by calibrated tabular ensemble or classifier."
           },
           {
             "sym": "\\tau_{\\text{conf}}",
             "name": "Confidence Threshold",
             "type": "[0, 1]",
-            "desc": "Calibrated cutoff (typically 0.85-0.95) balancing precision and LLM fallback cost."
+            "desc": "Calibrated cutoff (typically 0.85-0.95) balancing precision and LLM fallback cost.",
+            "pronunciation": "\"tau\" (pronounced TOW (rhymes with cow))",
+            "plain_english": "In simple terms: Calibrated cutoff (typically 0.85-0.95) balancing precision and LLM fallback cost."
           }
         ],
         "explanation": "In production, high-confidence queries are resolved in 2ms via local GBDTs, saving 90%+ in token costs and shielding external LLM quotas.",
-        "code": "route = 'fast_gbdt' if max(probs) >= tau else 'frontier_llm'"
+        "code": "route = 'fast_gbdt' if max(probs) >= tau else 'frontier_llm'",
+        "spoken_reading": "Mathematical equality for Hybrid Router Threshold Decision Gate defined as \\text{Route}(x) = \\begin{cases} \\text{Model}_{\\text{GBDT}}(x) & \\text{if } \\max_{c} P(y=c|x) \\ge \\tau_{\\text{conf}} \\\\ \\text{Model}_{\\text{LLM}}(x) & \\text{if } \\max_{c} P(y=c|x) < \\tau_{\\text{conf}} \\end{cases}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -420,23 +474,35 @@ window.ATLAS_NOTES = [
             "sym": "A, B",
             "name": "Token Shingle Sets",
             "type": "\\mathcal{P}(\\mathcal{S})",
-            "desc": "Sets of n-gram tokens extracted from documents A and B."
+            "desc": "Sets of n-gram tokens extracted from documents A and B.",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Sets of n-gram tokens extracted from documents A and B."
           },
           {
             "sym": "h",
             "name": "Uniform Random Hash",
             "type": "\\mathcal{S} \\to \\mathbb{N}",
-            "desc": "Permutation hash function finding minimum token hash."
+            "desc": "Permutation hash function finding minimum token hash.",
+            "pronunciation": "\"h\" (Hidden State Vector)",
+            "plain_english": "In simple terms: Permutation hash function finding minimum token hash."
           },
           {
             "sym": "J(A, B)",
             "name": "Jaccard Similarity Index",
             "type": "[0, 1]",
-            "desc": "Exact ratio of shared n-grams over total unique n-grams."
+            "desc": "Exact ratio of shared n-grams over total unique n-grams.",
+            "pronunciation": "\"J(A, B)\" (symbol variable)",
+            "plain_english": "In simple terms: Exact ratio of shared n-grams over total unique n-grams."
           }
         ],
         "explanation": "MinHash computes a fixed-length signature for arbitrary text. The probability that two documents share the same minimum hash under a random permutation equals their exact Jaccard similarity.",
-        "code": "jaccard_est = np.mean([h(A).min() == h(B).min() for h in hash_family])"
+        "code": "jaccard_est = np.mean([h(A).min() == h(B).min() for h in hash_family])",
+        "spoken_reading": "Mathematical equality for MinHash Jaccard Similarity Expectation defined as \\Pr[h(A) = h(B)] = J(A, B) = \\frac{|A \\cap B|}{|A \\cup B|}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "LSH Banding Probability S-Curve",
@@ -446,23 +512,35 @@ window.ATLAS_NOTES = [
             "sym": "s",
             "name": "True Jaccard Similarity",
             "type": "[0, 1]",
-            "desc": "Actual document overlap score."
+            "desc": "Actual document overlap score.",
+            "pronunciation": "\"s\" (symbol variable)",
+            "plain_english": "In simple terms: Actual document overlap score."
           },
           {
             "sym": "b",
             "name": "Number of Hash Bands",
             "type": "\\mathbb{N}",
-            "desc": "Partition of signature matrix into b independent horizontal bands."
+            "desc": "Partition of signature matrix into b independent horizontal bands.",
+            "pronunciation": "\"b\" (Bias Vector)",
+            "plain_english": "In simple terms: Partition of signature matrix into b independent horizontal bands."
           },
           {
             "sym": "r",
             "name": "Rows per Band",
             "type": "\\mathbb{N}",
-            "desc": "Signatures per band such that total hash count k = b \\times r."
+            "desc": "Signatures per band such that total hash count k = b \\times r.",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Signatures per band such that total hash count k = b \\times r."
           }
         ],
         "explanation": "LSH banding turns linear similarity into an S-curve. Documents with similarity above threshold s^* \\approx (1/b)^{1/r} collide with probability near 1.0, enabling sub-linear deduplication across billions of tokens.",
-        "code": "p_candidate = 1 - (1 - s**r)**b"
+        "code": "p_candidate = 1 - (1 - s**r)**b",
+        "spoken_reading": "Mathematical equality for LSH Banding Probability S-Curve defined as P(\\text{Candidate Pair}) = 1 - (1 - s^r)^b.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -610,41 +688,59 @@ window.ATLAS_NOTES = [
             "sym": "Q",
             "name": "Query Matrix",
             "type": "\\mathbb{R}^{N \\times d_k}",
-            "desc": "Active tokens querying context across sequence."
+            "desc": "Active tokens querying context across sequence.",
+            "pronunciation": "\"Q\" (Query Matrix or Vector)",
+            "plain_english": "In simple terms: Active tokens querying context across sequence."
           },
           {
             "sym": "K",
             "name": "Key Matrix",
             "type": "\\mathbb{R}^{M \\times d_k}",
-            "desc": "Context tokens advertising geometric representations."
+            "desc": "Context tokens advertising geometric representations.",
+            "pronunciation": "\"K\" (Key Matrix or Vector)",
+            "plain_english": "In simple terms: Context tokens advertising geometric representations."
           },
           {
             "sym": "V",
             "name": "Value Matrix",
             "type": "\\mathbb{R}^{M \\times d_v}",
-            "desc": "Information payload aggregated into token representations."
+            "desc": "Information payload aggregated into token representations.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Information payload aggregated into token representations."
           },
           {
             "sym": "d_k",
             "name": "Head Dimension",
             "type": "\\mathbb{N}",
-            "desc": "Channel size per attention head (typically 64 or 128)."
+            "desc": "Channel size per attention head (typically 64 or 128).",
+            "pronunciation": "\"d\" (Dimension or Differential)",
+            "plain_english": "In simple terms: Channel size per attention head (typically 64 or 128)."
           },
           {
             "sym": "\\sqrt{d_k}",
             "name": "Variance Normalizing Divisor",
             "type": "\\mathbb{R}^+",
-            "desc": "Prevents dot products from scaling with dimension, which causes softmax gradients to vanish."
+            "desc": "Prevents dot products from scaling with dimension, which causes softmax gradients to vanish.",
+            "pronunciation": "\"square root\" (pronounced SKWAIR ROOT of)",
+            "plain_english": "In simple terms: Prevents dot products from scaling with dimension, which causes softmax gradients to vanish."
           },
           {
             "sym": "M",
             "name": "Causal Mask Matrix",
             "type": "\\mathbb{R}^{N \\times M}",
-            "desc": "Upper triangular -\\infty mask ensuring autoregressive factorization."
+            "desc": "Upper triangular -\\infty mask ensuring autoregressive factorization.",
+            "pronunciation": "\"M\" (symbol variable)",
+            "plain_english": "In simple terms: Upper triangular -\\infty mask ensuring autoregressive factorization."
           }
         ],
         "explanation": "Softmax transforms normalized similarity scores into a convex combination of value vectors. Multiplying by V creates a context-aware token embedding.",
-        "code": "scores = (Q @ K.transpose(-2, -1)) / math.sqrt(d_k) + mask\nattn = torch.softmax(scores, dim=-1) @ V"
+        "code": "scores = (Q @ K.transpose(-2, -1)) / math.sqrt(d_k) + mask\nattn = torch.softmax(scores, dim=-1) @ V",
+        "spoken_reading": "Mathematical equality for Scaled Dot-Product Self-Attention defined as \\text{Attention}(Q, K, V) = \\text{softmax}\\left( \\frac{QK^T}{\\sqrt{d_k}} + M \\right) V.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "DeepSeek Multi-Head Latent Attention (MLA) Low-Rank Projection",
@@ -654,23 +750,35 @@ window.ATLAS_NOTES = [
             "sym": "c_t^{KV}",
             "name": "Compressed KV Latent",
             "type": "\\mathbb{R}^{d_c}",
-            "desc": "Low-rank latent vector stored in GPU VRAM cache (d_c \\ll 2 \\cdot n_h \\cdot d_h)."
+            "desc": "Low-rank latent vector stored in GPU VRAM cache (d_c \\ll 2 \\cdot n_h \\cdot d_h).",
+            "pronunciation": "\"c_t^{KV}\" (symbol variable)",
+            "plain_english": "In simple terms: Low-rank latent vector stored in GPU VRAM cache (d_c \\ll 2 \\cdot n_h \\cdot d_h)."
           },
           {
             "sym": "W^{DKV}",
             "name": "Down-Projection Matrix",
             "type": "\\mathbb{R}^{d_c \\times d}",
-            "desc": "Compresses hidden state into low-rank latent."
+            "desc": "Compresses hidden state into low-rank latent.",
+            "pronunciation": "\"W\" (Weight Matrix)",
+            "plain_english": "In simple terms: Compresses hidden state into low-rank latent."
           },
           {
             "sym": "W^{UK}, W^{UV}",
             "name": "Up-Projection Decompressors",
             "type": "\\mathbb{R}^{n_h d_h \\times d_c}",
-            "desc": "Reconstructs key/value heads dynamically during attention."
+            "desc": "Reconstructs key/value heads dynamically during attention.",
+            "pronunciation": "\"W\" (Weight Matrix)",
+            "plain_english": "In simple terms: Reconstructs key/value heads dynamically during attention."
           }
         ],
         "explanation": "MLA compresses key and value heads into a single shared latent vector, slashing KV cache memory consumption by up to 93% compared to conventional Multi-Head Attention.",
-        "code": "c_kv = W_down @ h_t # cached in memory\nk, v = W_up_k @ c_kv, W_up_v @ c_kv"
+        "code": "c_kv = W_down @ h_t # cached in memory\nk, v = W_up_k @ c_kv, W_up_v @ c_kv",
+        "spoken_reading": "Mathematical equality for DeepSeek Multi-Head Latent Attention (MLA) Low-Rank Projection defined as c_t^{KV} = W^{DKV} h_t, \\quad k_t = W^{UK} c_t^{KV}, \\quad v_t = W^{UV} c_t^{KV}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -818,35 +926,51 @@ window.ATLAS_NOTES = [
             "sym": "h(t)",
             "name": "Continuous Hidden State",
             "type": "\\mathbb{R}^N",
-            "desc": "Internal state vector storing compressed history."
+            "desc": "Internal state vector storing compressed history.",
+            "pronunciation": "\"h\" (Hidden State Vector)",
+            "plain_english": "In simple terms: Internal state vector storing compressed history."
           },
           {
             "sym": "x(t)",
             "name": "Input Signal / Token",
             "type": "\\mathbb{R}",
-            "desc": "Incoming sequence token embedding."
+            "desc": "Incoming sequence token embedding.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: Incoming sequence token embedding."
           },
           {
             "sym": "A",
             "name": "Transition Matrix",
             "type": "\\mathbb{R}^{N \\times N}",
-            "desc": "Structured HiPPO matrix compressing continuous history."
+            "desc": "Structured HiPPO matrix compressing continuous history.",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Structured HiPPO matrix compressing continuous history."
           },
           {
             "sym": "\\Delta",
             "name": "Input-Dependent Step Size",
             "type": "\\mathbb{R}^+",
-            "desc": "Selectivity timescale parameter: \\Delta = \\text{softplus}(\\text{Linear}(x_t))."
+            "desc": "Selectivity timescale parameter: \\Delta = \\text{softplus}(\\text{Linear}(x_t)).",
+            "pronunciation": "\"Delta\" (pronounced DEL-tuh)",
+            "plain_english": "In simple terms: Selectivity timescale parameter: \\Delta = \\text{softplus}(\\text{Linear}(x_t))."
           },
           {
             "sym": "\\bar{A}, \\bar{B}",
             "name": "Discretized State Operators",
             "type": "\\mathbb{R}^{N \\times N}, \\mathbb{R}^N",
-            "desc": "Zero-order hold (ZOH) discretized transition operators for digital compute."
+            "desc": "Zero-order hold (ZOH) discretized transition operators for digital compute.",
+            "pronunciation": "\"\\bar{A}, \\bar{B}\" (symbol variable)",
+            "plain_english": "In simple terms: Zero-order hold (ZOH) discretized transition operators for digital compute."
           }
         ],
         "explanation": "Selective SSMs (Mamba) make \\Delta, B, and C input-dependent functions of token x_t. This enables the model to selectively filter out irrelevant tokens or preserve critical facts across millions of tokens in \\mathcal{O}(L) time.",
-        "code": "delta = F.softplus(W_delta(x))\nA_bar = torch.exp(delta * A)\nB_bar = delta * B\nh = A_bar * h_prev + B_bar * x"
+        "code": "delta = F.softplus(W_delta(x))\nA_bar = torch.exp(delta * A)\nB_bar = delta * B\nh = A_bar * h_prev + B_bar * x",
+        "spoken_reading": "Mathematical equality for Continuous State Space Model ODE & Discretization defined as h'(t) = A h(t) + B x(t), \\quad y(t) = C h(t); \\quad \\bar{A} = \\exp(\\Delta A), \\quad \\bar{B} = (\\Delta A)^{-1}(\\bar{A} - I) \\cdot \\Delta B.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -989,41 +1113,59 @@ window.ATLAS_NOTES = [
             "sym": "x",
             "name": "Prompt Context",
             "type": "\\mathcal{X}",
-            "desc": "Instruction or task specification."
+            "desc": "Instruction or task specification.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: Instruction or task specification."
           },
           {
             "sym": "y_w, y_l",
             "name": "Winning and Losing Responses",
             "type": "\\mathcal{Y}",
-            "desc": "Pairwise completion where y_w \\succ y_l according to human or judge preference."
+            "desc": "Pairwise completion where y_w \\succ y_l according to human or judge preference.",
+            "pronunciation": "\"y\" (Target Label or Output Vector)",
+            "plain_english": "In simple terms: Pairwise completion where y_w \\succ y_l according to human or judge preference."
           },
           {
             "sym": "\\pi_\\theta",
             "name": "Policy Model",
             "type": "\\mathcal{P}",
-            "desc": "Active model undergoing gradient updates."
+            "desc": "Active model undergoing gradient updates.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Active model undergoing gradient updates."
           },
           {
             "sym": "\\pi_{\\text{ref}}",
             "name": "Frozen Reference Baseline",
             "type": "\\mathcal{P}",
-            "desc": "Pre-trained or SFT base model preventing policy collapse."
+            "desc": "Pre-trained or SFT base model preventing policy collapse.",
+            "pronunciation": "\"pi\" (pronounced PY)",
+            "plain_english": "In simple terms: Pre-trained or SFT base model preventing policy collapse."
           },
           {
             "sym": "\\beta",
             "name": "KL Regularization Parameter",
             "type": "\\mathbb{R}^+",
-            "desc": "Controls conservative adherence to the reference model (typically 0.1)."
+            "desc": "Controls conservative adherence to the reference model (typically 0.1).",
+            "pronunciation": "\"beta\" (pronounced BAY-tuh)",
+            "plain_english": "In simple terms: Controls conservative adherence to the reference model (typically 0.1)."
           },
           {
             "sym": "\\sigma",
             "name": "Sigmoid Activation",
             "type": "\\mathbb{R} \\to (0, 1)",
-            "desc": "Converts log-ratio margins to logistic probabilities."
+            "desc": "Converts log-ratio margins to logistic probabilities.",
+            "pronunciation": "\"sigma\" (pronounced SIG-muh)",
+            "plain_english": "In simple terms: Converts log-ratio margins to logistic probabilities."
           }
         ],
         "explanation": "DPO derives an exact mathematical equivalence between the Bradley-Terry preference model and the optimal policy. It eliminates training a separate reward model and actor-critic networks.",
-        "code": "diff = (logp_w - ref_logp_w) - (logp_l - ref_logp_l)\nloss = -F.logsigmoid(beta * diff).mean()"
+        "code": "diff = (logp_w - ref_logp_w) - (logp_l - ref_logp_l)\nloss = -F.logsigmoid(beta * diff).mean()",
+        "spoken_reading": "Loss of DPO equals the negative expected value over winning and losing completions of log sigmoid of beta times the log ratio of policy probabilities minus reference model probabilities.",
+        "step_by_step": [
+          "1. Compare how much more the active model prefers the winning answer (y_w) compared to the frozen reference model.",
+          "2. Subtract how much the active model prefers the losing answer (y_l) compared to the frozen reference model.",
+          "3. Scale by beta and pass through a sigmoid to penalize errors, raising the probability of preferred answers while penalizing bad answers without needing an unstable reinforcement learning reward model."
+        ]
       },
       {
         "name": "Group Relative Policy Optimization (GRPO) Advantage",
@@ -1033,23 +1175,35 @@ window.ATLAS_NOTES = [
             "sym": "G",
             "name": "Group Sampling Size",
             "type": "\\mathbb{N}",
-            "desc": "Number of completions sampled per prompt (typically 4-16)."
+            "desc": "Number of completions sampled per prompt (typically 4-16).",
+            "pronunciation": "\"G\" (symbol variable)",
+            "plain_english": "In simple terms: Number of completions sampled per prompt (typically 4-16)."
           },
           {
             "sym": "r_i",
             "name": "Verifier Reward Score",
             "type": "\\mathbb{R}",
-            "desc": "Deterministic reward from unit tests, math verifiers, or compilers."
+            "desc": "Deterministic reward from unit tests, math verifiers, or compilers.",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Deterministic reward from unit tests, math verifiers, or compilers."
           },
           {
             "sym": "A_i",
             "name": "Standardized Group Advantage",
             "type": "\\mathbb{R}",
-            "desc": "Relative reward baseline removing the need for a critic model."
+            "desc": "Relative reward baseline removing the need for a critic model.",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Relative reward baseline removing the need for a critic model."
           }
         ],
         "explanation": "GRPO (DeepSeek-R1) eliminates the value model in PPO by using the group's sample mean as the baseline. This allows training test-time reasoning trajectories using verifiable program checkers.",
-        "code": "adv = (rewards - rewards.mean()) / (rewards.std() + 1e-8)"
+        "code": "adv = (rewards - rewards.mean()) / (rewards.std() + 1e-8)",
+        "spoken_reading": "Mathematical equality for Group Relative Policy Optimization (GRPO) Advantage defined as A_i = \\frac{r_i - \\text{mean}(\\{r_1, \\dots, r_G\\})}{\\text{std}(\\{r_1, \\dots, r_G\\}) + \\epsilon}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1209,17 +1363,27 @@ window.ATLAS_NOTES = [
             "sym": "I",
             "name": "Operational Intensity",
             "type": "\\mathbb{R}^+",
-            "desc": "FLOPs executed per byte transferred from GPU memory."
+            "desc": "FLOPs executed per byte transferred from GPU memory.",
+            "pronunciation": "\"I\" (symbol variable)",
+            "plain_english": "In simple terms: FLOPs executed per byte transferred from GPU memory."
           },
           {
             "sym": "I_{\\text{knee}}",
             "name": "Roofline Hardware Boundary",
             "type": "\\mathbb{R}^+",
-            "desc": "Threshold separating memory-bandwidth-bound and compute-bound regimes (H100 SXM \\approx 590 FLOP/B)."
+            "desc": "Threshold separating memory-bandwidth-bound and compute-bound regimes (H100 SXM \\approx 590 FLOP/B).",
+            "pronunciation": "\"I_{\\text{knee}}\" (symbol variable)",
+            "plain_english": "In simple terms: Threshold separating memory-bandwidth-bound and compute-bound regimes (H100 SXM \\approx 590 FLOP/B)."
           }
         ],
         "explanation": "In autoregressive token generation (decode phase), batch size must be scaled until arithmetic intensity crosses I_{\\text{knee}} to achieve maximum compute saturation on Tensor Cores.",
-        "code": "intensity = total_flops / total_bytes_transferred"
+        "code": "intensity = total_flops / total_bytes_transferred",
+        "spoken_reading": "Mathematical equality for Arithmetic Intensity & GPU Roofline Knee defined as I = \\frac{\\text{FLOPs}}{\\text{Bytes Transferred}}, \\quad I_{\\text{knee}} = \\frac{\\text{Peak Compute (TFLOP/s)}}{\\text{Memory Bandwidth (TB/s)}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "KV Cache Memory Formula",
@@ -1229,47 +1393,67 @@ window.ATLAS_NOTES = [
             "sym": "2",
             "name": "Key and Value Multiplier",
             "type": "\\mathbb{N}",
-            "desc": "Stores both Key and Value tensors."
+            "desc": "Stores both Key and Value tensors.",
+            "pronunciation": "\"2\" (symbol variable)",
+            "plain_english": "In simple terms: Stores both Key and Value tensors."
           },
           {
             "sym": "n_{\\text{layers}}",
             "name": "Layer Depth",
             "type": "\\mathbb{N}",
-            "desc": "Total transformer layers."
+            "desc": "Total transformer layers.",
+            "pronunciation": "\"n_{\\text{layers}}\" (symbol variable)",
+            "plain_english": "In simple terms: Total transformer layers."
           },
           {
             "sym": "n_{\\text{heads\\_kv}}",
             "name": "KV Heads",
             "type": "\\mathbb{N}",
-            "desc": "Number of key/value heads per layer (GQA reduces this)."
+            "desc": "Number of key/value heads per layer (GQA reduces this).",
+            "pronunciation": "\"n_{\\text{heads\\_kv}}\" (symbol variable)",
+            "plain_english": "In simple terms: Number of key/value heads per layer (GQA reduces this)."
           },
           {
             "sym": "d_{\\text{head}}",
             "name": "Head Channel Dimension",
             "type": "\\mathbb{N}",
-            "desc": "Hidden dimension per head (e.g. 128)."
+            "desc": "Hidden dimension per head (e.g. 128).",
+            "pronunciation": "\"d\" (Dimension or Differential)",
+            "plain_english": "In simple terms: Hidden dimension per head (e.g. 128)."
           },
           {
             "sym": "b",
             "name": "Batch Concurrency",
             "type": "\\mathbb{N}",
-            "desc": "Active parallel request streams."
+            "desc": "Active parallel request streams.",
+            "pronunciation": "\"b\" (Bias Vector)",
+            "plain_english": "In simple terms: Active parallel request streams."
           },
           {
             "sym": "s",
             "name": "Sequence Context Tokens",
             "type": "\\mathbb{N}",
-            "desc": "Total tokens in context."
+            "desc": "Total tokens in context.",
+            "pronunciation": "\"s\" (symbol variable)",
+            "plain_english": "In simple terms: Total tokens in context."
           },
           {
             "sym": "p",
             "name": "Bytes per Element",
             "type": "\\mathbb{N}",
-            "desc": "Precision factor: FP16 = 2, FP8 = 1, INT4 = 0.5."
+            "desc": "Precision factor: FP16 = 2, FP8 = 1, INT4 = 0.5.",
+            "pronunciation": "\"p\" (symbol variable)",
+            "plain_english": "In simple terms: Precision factor: FP16 = 2, FP8 = 1, INT4 = 0.5."
           }
         ],
         "explanation": "Calculates exact VRAM required for KV cache memory allocation. At 128k context, KV cache dominates weights; PagedAttention prevents fragmentation.",
-        "code": "kv_bytes = 2 * layers * kv_heads * d_head * batch * seq_len * precision"
+        "code": "kv_bytes = 2 * layers * kv_heads * d_head * batch * seq_len * precision",
+        "spoken_reading": "Mathematical equality for KV Cache Memory Formula defined as M_{\\text{KV}} = 2 \\times n_{\\text{layers}} \\times n_{\\text{heads\\_kv}} \\times d_{\\text{head}} \\times b \\times s \\times p \\quad [\\text{Bytes}].",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1429,29 +1613,43 @@ window.ATLAS_NOTES = [
             "sym": "x",
             "name": "Original Float Value",
             "type": "\\mathbb{R}",
-            "desc": "High-precision tensor element in FP16 or FP32."
+            "desc": "High-precision tensor element in FP16 or FP32.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: High-precision tensor element in FP16 or FP32."
           },
           {
             "sym": "S",
             "name": "Quantization Scale Factor",
             "type": "\\mathbb{R}^+",
-            "desc": "Step size mapping integer bins to real range: S = \\frac{x_{\\max} - x_{\\min}}{q_{\\max} - q_{\\min}}."
+            "desc": "Step size mapping integer bins to real range: S = \\frac{x_{\\max} - x_{\\min}}{q_{\\max} - q_{\\min}}.",
+            "pronunciation": "\"S\" (Sensation or Stock Price)",
+            "plain_english": "In simple terms: Step size mapping integer bins to real range: S = \\frac{x_{\\max} - x_{\\min}}{q_{\\max} - q_{\\min}}."
           },
           {
             "sym": "Z",
             "name": "Zero-Point Offset",
             "type": "\\mathbb{Z}",
-            "desc": "Integer value mapping real zero to quantized space."
+            "desc": "Integer value mapping real zero to quantized space.",
+            "pronunciation": "\"Z\" (symbol variable)",
+            "plain_english": "In simple terms: Integer value mapping real zero to quantized space."
           },
           {
             "sym": "q",
             "name": "Quantized Integer Value",
             "type": "\\mathbb{Z}",
-            "desc": "Compressed low-bit representation (INT8: [-128, 127], INT4: [0, 15])."
+            "desc": "Compressed low-bit representation (INT8: [-128, 127], INT4: [0, 15]).",
+            "pronunciation": "\"q\" (symbol variable)",
+            "plain_english": "In simple terms: Compressed low-bit representation (INT8: [-128, 127], INT4: [0, 15])."
           }
         ],
         "explanation": "Uniform quantization divides the continuous dynamic range into discrete bins. In Post-Training Quantization (PTQ), preserving outlier channels (AWQ, SmoothQuant) prevents catastrophic perplexity spikes.",
-        "code": "q = np.clip(np.round(x / S) + Z, q_min, q_max)\nx_hat = S * (q - Z)"
+        "code": "q = np.clip(np.round(x / S) + Z, q_min, q_max)\nx_hat = S * (q - Z)",
+        "spoken_reading": "Mathematical equality for Uniform Affine Quantization & Dequantization defined as q = \\text{clip}\\left( \\left\\lfloor \\frac{x}{S} \\right\\rceil + Z, q_{\\min}, q_{\\max} \\right), \\quad \\hat{x} = S \\cdot (q - Z).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1594,23 +1792,35 @@ window.ATLAS_NOTES = [
             "sym": "N",
             "name": "Total Number of GPUs",
             "type": "\\mathbb{N}",
-            "desc": "Number of interconnected GPUs participating in collective reduction."
+            "desc": "Number of interconnected GPUs participating in collective reduction.",
+            "pronunciation": "\"N\" (Sample Size or Sequence Length)",
+            "plain_english": "In simple terms: Number of interconnected GPUs participating in collective reduction."
           },
           {
             "sym": "M",
             "name": "Gradient Tensor Size",
             "type": "\\mathbb{N}",
-            "desc": "Total model gradient parameters in bytes."
+            "desc": "Total model gradient parameters in bytes.",
+            "pronunciation": "\"M\" (symbol variable)",
+            "plain_english": "In simple terms: Total model gradient parameters in bytes."
           },
           {
             "sym": "2",
             "name": "Scatter-Reduce + AllGather Phase Multiplier",
             "type": "\\mathbb{N}",
-            "desc": "First phase reduces segments; second phase gathers reduced values."
+            "desc": "First phase reduces segments; second phase gathers reduced values.",
+            "pronunciation": "\"2\" (symbol variable)",
+            "plain_english": "In simple terms: First phase reduces segments; second phase gathers reduced values."
           }
         ],
         "explanation": "Ring-AllReduce splits tensors into N chunks and circulates them in a ring. As N increases, communication volume approaches 2M bytes per GPU, making communication time invariant to cluster size.",
-        "code": "per_gpu_comm_bytes = 2 * ((n_gpus - 1) / n_gpus) * tensor_bytes"
+        "code": "per_gpu_comm_bytes = 2 * ((n_gpus - 1) / n_gpus) * tensor_bytes",
+        "spoken_reading": "Mathematical equality for NCCL Ring-AllReduce Communication Volume defined as \\text{Comm Volume} = 2 \\times \\left( \\frac{N - 1}{N} \\right) \\times M \\quad [\\text{Bytes transferred per GPU}].",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1753,23 +1963,35 @@ window.ATLAS_NOTES = [
             "sym": "m",
             "name": "Token Position Index",
             "type": "\\mathbb{N}",
-            "desc": "Sequential integer position of token in sequence."
+            "desc": "Sequential integer position of token in sequence.",
+            "pronunciation": "\"m\" (symbol variable)",
+            "plain_english": "In simple terms: Sequential integer position of token in sequence."
           },
           {
             "sym": "\\theta_i",
             "name": "Base Frequency",
             "type": "\\mathbb{R}^+",
-            "desc": "Geometric frequency progression decaying across hidden channels."
+            "desc": "Geometric frequency progression decaying across hidden channels.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Geometric frequency progression decaying across hidden channels."
           },
           {
             "sym": "R_{\\Theta, m}",
             "name": "Orthogonal Rotation Matrix",
             "type": "\\text{SO}(2)",
-            "desc": "2D rotation operator encoding position into complex query/key pairs."
+            "desc": "2D rotation operator encoding position into complex query/key pairs.",
+            "pronunciation": "\"Theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: 2D rotation operator encoding position into complex query/key pairs."
           }
         ],
         "explanation": "RoPE preserves inner product relative distance: \\langle R_m q, R_n k \\rangle = g(q, k, m-n). Attention scores depend strictly on relative token distance rather than absolute index.",
-        "code": "# Rotate pairs in 2D plane\nx_rot = torch.cat([-x[..., 1::2], x[..., 0::2]], dim=-1)\nx_out = x * cos + x_rot * sin"
+        "code": "# Rotate pairs in 2D plane\nx_rot = torch.cat([-x[..., 1::2], x[..., 0::2]], dim=-1)\nx_out = x * cos + x_rot * sin",
+        "spoken_reading": "R theta m d is a block diagonal matrix of two-by-two 2D rotation matrices evaluated at token position m and base frequency theta.",
+        "step_by_step": [
+          "1. Divide the query and key vectors into pairs of numbers (2D coordinates).",
+          "2. Rotate each pair on a 2D plane by an angle proportional to the token's position index m.",
+          "3. When you compute the dot product between token m and token n, the result depends strictly on the difference (m - n), giving natural relative distance."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1912,29 +2134,43 @@ window.ATLAS_NOTES = [
             "sym": "d",
             "name": "Candidate Document",
             "type": "\\mathcal{D}",
-            "desc": "Document chunk retrieved from search index."
+            "desc": "Document chunk retrieved from search index.",
+            "pronunciation": "\"d\" (Dimension or Differential)",
+            "plain_english": "In simple terms: Document chunk retrieved from search index."
           },
           {
             "sym": "M",
             "name": "Retrieval Systems",
             "type": "\\mathcal{M}",
-            "desc": "Set of independent retrieval engines (e.g. BM25 sparse + HNSW dense)."
+            "desc": "Set of independent retrieval engines (e.g. BM25 sparse + HNSW dense).",
+            "pronunciation": "\"M\" (symbol variable)",
+            "plain_english": "In simple terms: Set of independent retrieval engines (e.g. BM25 sparse + HNSW dense)."
           },
           {
             "sym": "r_m(d)",
             "name": "Rank Position in Engine m",
             "type": "\\mathbb{N}",
-            "desc": "Ordinal rank position of document d in engine m (1-indexed)."
+            "desc": "Ordinal rank position of document d in engine m (1-indexed).",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Ordinal rank position of document d in engine m (1-indexed)."
           },
           {
             "sym": "k",
             "name": "Smoothing Constant",
             "type": "\\mathbb{R}^+",
-            "desc": "Damping factor preventing top-ranked items from dominating (typically k=60)."
+            "desc": "Damping factor preventing top-ranked items from dominating (typically k=60).",
+            "pronunciation": "\"k\" (symbol variable)",
+            "plain_english": "In simple terms: Damping factor preventing top-ranked items from dominating (typically k=60)."
           }
         ],
         "explanation": "RRF combines rankings without requiring calibrated similarity score distributions. It is mathematically robust against disparate score scales between BM25 and cosine distance.",
-        "code": "rrf_score = sum(1.0 / (60 + ranks[m][doc_id]) for m in engines if doc_id in ranks[m])"
+        "code": "rrf_score = sum(1.0 / (60 + ranks[m][doc_id]) for m in engines if doc_id in ranks[m])",
+        "spoken_reading": "Mathematical equality for Reciprocal Rank Fusion (RRF) defined as \\text{RRF}(d) = \\sum_{m \\in M} \\frac{1}{k + r_m(d)}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "ColBERT Late Interaction MaxSim Operator",
@@ -1944,23 +2180,35 @@ window.ATLAS_NOTES = [
             "sym": "E_{q_i}",
             "name": "Query Token Embedding",
             "type": "\\mathbb{R}^d",
-            "desc": "Token-level vector representation of query token i."
+            "desc": "Token-level vector representation of query token i.",
+            "pronunciation": "\"E_{q_i}\" (symbol variable)",
+            "plain_english": "In simple terms: Token-level vector representation of query token i."
           },
           {
             "sym": "E_{d_j}",
             "name": "Document Token Embedding",
             "type": "\\mathbb{R}^d",
-            "desc": "Token-level vector representation of document token j."
+            "desc": "Token-level vector representation of document token j.",
+            "pronunciation": "\"E_{d_j}\" (symbol variable)",
+            "plain_english": "In simple terms: Token-level vector representation of document token j."
           },
           {
             "sym": "\\max",
             "name": "Maximal Similarity Match",
             "type": "\\mathbb{R}",
-            "desc": "Finds the single most relevant token in the document for query token i."
+            "desc": "Finds the single most relevant token in the document for query token i.",
+            "pronunciation": "\"\\max\" (symbol variable)",
+            "plain_english": "In simple terms: Finds the single most relevant token in the document for query token i."
           }
         ],
         "explanation": "Late interaction preserves fine-grained token representations instead of compressing an entire document into a single vector. Computing MaxSim delivers cross-encoder accuracy with vector search speed.",
-        "code": "max_sim = (Q_emb @ D_emb.T).max(dim=-1).values.sum()"
+        "code": "max_sim = (Q_emb @ D_emb.T).max(dim=-1).values.sum()",
+        "spoken_reading": "Mathematical equality for ColBERT Late Interaction MaxSim Operator defined as \\text{Score}(Q, D) = \\sum_{i=1}^{|Q|} \\max_{j=1}^{|D|} \\left( E_{q_i} \\cdot E_{d_j}^T \\right).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2137,23 +2385,35 @@ window.ATLAS_NOTES = [
             "sym": "s_t",
             "name": "Agent Context Trajectory",
             "type": "\\mathcal{S}",
-            "desc": "Cumulative message history up to step t."
+            "desc": "Cumulative message history up to step t.",
+            "pronunciation": "\"s_t\" (symbol variable)",
+            "plain_english": "In simple terms: Cumulative message history up to step t."
           },
           {
             "sym": "\\text{Action}_t",
             "name": "Tool Invocation Name",
             "type": "\\text{String}",
-            "desc": "Target function to execute (e.g. search_db)."
+            "desc": "Target function to execute (e.g. search_db).",
+            "pronunciation": "\"\\text{Action}_t\" (symbol variable)",
+            "plain_english": "In simple terms: Target function to execute (e.g. search_db)."
           },
           {
             "sym": "o_t",
             "name": "Environment Observation",
             "type": "\\text{Payload}",
-            "desc": "Result returned by tool execution."
+            "desc": "Result returned by tool execution.",
+            "pronunciation": "\"o_t\" (symbol variable)",
+            "plain_english": "In simple terms: Result returned by tool execution."
           }
         ],
         "explanation": "ReAct interleaves reasoning traces ('Thought') with concrete environment interventions ('Action'). Checkpointing agent state at each step enables resilient failure recovery and time-travel debugging.",
-        "code": "thought, action, args = agent.step(trajectory)\nobs = execute_tool(action, args)\ntrajectory.append({'role': 'tool', 'content': obs})"
+        "code": "thought, action, args = agent.step(trajectory)\nobs = execute_tool(action, args)\ntrajectory.append({'role': 'tool', 'content': obs})",
+        "spoken_reading": "Mathematical equality for ReAct Step Execution Cycle defined as s_{t+1} = \\text{LLM}(s_t) \\to (\\text{Thought}_t, \\text{Action}_t, \\text{Input}_t); \\quad o_t = \\text{Exec}(\\text{Action}_t, \\text{Input}_t); \\quad s_{t+1} = s_t \\circ o_t.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2313,17 +2573,27 @@ window.ATLAS_NOTES = [
             "sym": "T_{\\text{code}}",
             "name": "Syntax Tree Nodes",
             "type": "\\mathcal{T}",
-            "desc": "Hierarchical node structure generated by language grammar parser."
+            "desc": "Hierarchical node structure generated by language grammar parser.",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Hierarchical node structure generated by language grammar parser."
           },
           {
             "sym": "T_{\\text{target}}",
             "name": "Target Refactor Pattern",
             "type": "\\mathcal{T}",
-            "desc": "S-expression query pattern matching code constructs."
+            "desc": "S-expression query pattern matching code constructs.",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: S-expression query pattern matching code constructs."
           }
         ],
         "explanation": "AST-based refactoring operates on structural syntax nodes rather than raw text regexes, preventing broken syntax during LLM-generated code patch applications.",
-        "code": "cursor = tree.walk(); match = cursor.goto_first_child()"
+        "code": "cursor = tree.walk(); match = cursor.goto_first_child()",
+        "spoken_reading": "Mathematical equality for Tree-Sitter AST Structural Distance / Edit Match defined as \\text{Match}(T_{\\text{target}}, T_{\\text{code}}) = \\frac{2 \\times |\\text{Shared Subtrees}|}{|T_{\\text{target}}| + |T_{\\text{code}}|}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2466,29 +2736,43 @@ window.ATLAS_NOTES = [
             "sym": "T_{\\text{VAD}}",
             "name": "Voice Activity Detection Delay",
             "type": "\\text{ms}",
-            "desc": "Time to detect user end-of-speech (typically 80-120ms)."
+            "desc": "Time to detect user end-of-speech (typically 80-120ms).",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Time to detect user end-of-speech (typically 80-120ms)."
           },
           {
             "sym": "T_{\\text{Net}}",
             "name": "WebRTC Round-Trip Network Time",
             "type": "\\text{ms}",
-            "desc": "WebSocket / WebRTC UDP transit latency (30-60ms)."
+            "desc": "WebSocket / WebRTC UDP transit latency (30-60ms).",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: WebSocket / WebRTC UDP transit latency (30-60ms)."
           },
           {
             "sym": "T_{\\text{TTFT}}",
             "name": "Time to First Token",
             "type": "\\text{ms}",
-            "desc": "LLM prefill latency generating initial response token (80-150ms)."
+            "desc": "LLM prefill latency generating initial response token (80-150ms).",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: LLM prefill latency generating initial response token (80-150ms)."
           },
           {
             "sym": "T_{\\text{TTS\\_first}}",
             "name": "Audio Synthesis Latency",
             "type": "\\text{ms}",
-            "desc": "Synthesizing first audio packet (50-80ms)."
+            "desc": "Synthesizing first audio packet (50-80ms).",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Synthesizing first audio packet (50-80ms)."
           }
         ],
         "explanation": "Human conversation breaks down if conversational latency exceeds 300ms. Native speech-to-speech models stream audio tokens directly via WebRTC data channels to preserve intonation and support natural barge-in.",
-        "code": "assert t_vad + t_net + t_ttft + t_tts <= 300, 'Latency exceeds conversation threshold'"
+        "code": "assert t_vad + t_net + t_ttft + t_tts <= 300, 'Latency exceeds conversation threshold'",
+        "spoken_reading": "Mathematical equality for End-to-End Real-Time Voice Latency Budget defined as T_{\\text{E2E}} = T_{\\text{VAD}} + T_{\\text{Net}} + T_{\\text{TTFT}} + T_{\\text{Chunk}} + T_{\\text{TTS\\_first}} \\le 300\\text{ms}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2614,29 +2898,43 @@ window.ATLAS_NOTES = [
             "sym": "\\epsilon_\\theta(x_t, c)",
             "name": "Conditioned Noise Prediction",
             "type": "\\mathbb{R}^d",
-            "desc": "Model noise vector conditioned on text prompt embedding c."
+            "desc": "Model noise vector conditioned on text prompt embedding c.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Model noise vector conditioned on text prompt embedding c."
           },
           {
             "sym": "\\epsilon_\\theta(x_t, \\emptyset)",
             "name": "Unconditioned Noise Prediction",
             "type": "\\mathbb{R}^d",
-            "desc": "Model noise vector conditioned on empty/null prompt."
+            "desc": "Model noise vector conditioned on empty/null prompt.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Model noise vector conditioned on empty/null prompt."
           },
           {
             "sym": "s",
             "name": "Guidance Scale Multiplier",
             "type": "\\mathbb{R}^+",
-            "desc": "Amplification factor (typically 5.0 - 7.5) pushing generation toward conditioning vector."
+            "desc": "Amplification factor (typically 5.0 - 7.5) pushing generation toward conditioning vector.",
+            "pronunciation": "\"s\" (symbol variable)",
+            "plain_english": "In simple terms: Amplification factor (typically 5.0 - 7.5) pushing generation toward conditioning vector."
           },
           {
             "sym": "\\hat{\\epsilon}_\\theta",
             "name": "Guided Score Vector",
             "type": "\\mathbb{R}^d",
-            "desc": "Final extrapolated vector used in denoising step."
+            "desc": "Final extrapolated vector used in denoising step.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Final extrapolated vector used in denoising step."
           }
         ],
         "explanation": "CFG amplifies the difference between conditioned and unconditioned trajectories. High values of s increase prompt adherence at the cost of diversity and dynamic range saturation.",
-        "code": "noise_pred = noise_uncond + scale * (noise_cond - noise_uncond)"
+        "code": "noise_pred = noise_uncond + scale * (noise_cond - noise_uncond)",
+        "spoken_reading": "Mathematical equality for Classifier-Free Guidance (CFG) defined as \\hat{\\epsilon}_\\theta(x_t, c) = \\epsilon_\\theta(x_t, \\emptyset) + s \\cdot \\left( \\epsilon_\\theta(x_t, c) - \\epsilon_\\theta(x_t, \\emptyset) \\right).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2762,29 +3060,43 @@ window.ATLAS_NOTES = [
             "sym": "Q_{\\text{gold}}",
             "name": "Ground Truth Query",
             "type": "\\text{SQL}",
-            "desc": "Reference query written by human database expert."
+            "desc": "Reference query written by human database expert.",
+            "pronunciation": "\"Q\" (Query Matrix or Vector)",
+            "plain_english": "In simple terms: Reference query written by human database expert."
           },
           {
             "sym": "Q_{\\text{pred}}",
             "name": "Generated Query",
             "type": "\\text{SQL}",
-            "desc": "SQL statement generated by LLM agent."
+            "desc": "SQL statement generated by LLM agent.",
+            "pronunciation": "\"Q\" (Query Matrix or Vector)",
+            "plain_english": "In simple terms: SQL statement generated by LLM agent."
           },
           {
             "sym": "D",
             "name": "Target Database Instance",
             "type": "\\mathcal{D}",
-            "desc": "Evaluation database containing representative records."
+            "desc": "Evaluation database containing representative records.",
+            "pronunciation": "\"D\" (symbol variable)",
+            "plain_english": "In simple terms: Evaluation database containing representative records."
           },
           {
             "sym": "\\mathbb{I}",
             "name": "Indicator Function",
             "type": "\\{0, 1\\}",
-            "desc": "Returns 1 if query result tables match identically, 0 otherwise."
+            "desc": "Returns 1 if query result tables match identically, 0 otherwise.",
+            "pronunciation": "\"\\mathbb{I}\" (symbol variable)",
+            "plain_english": "In simple terms: Returns 1 if query result tables match identically, 0 otherwise."
           }
         ],
         "explanation": "Evaluating text-to-SQL agents requires execution match (EX) rather than string equality, since valid SQL can be formulated using joins, subqueries, or CTEs that return identical data.",
-        "code": "ex_match = 1.0 if db.query(q_pred) == db.query(q_gold) else 0.0"
+        "code": "ex_match = 1.0 if db.query(q_pred) == db.query(q_gold) else 0.0",
+        "spoken_reading": "Mathematical equality for Spider Benchmark Execution Match Accuracy defined as \\text{EX}(Q_{\\text{gold}}, Q_{\\text{pred}}) = \\mathbb{I}\\left( \\text{Exec}(Q_{\\text{gold}}, D) = \\text{Exec}(Q_{\\text{pred}}, D) \\right).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2927,29 +3239,43 @@ window.ATLAS_NOTES = [
             "sym": "M",
             "name": "Confidence Bins",
             "type": "\\mathbb{N}",
-            "desc": "Interval partitions of predicted probabilities (e.g., 10 equal bins in [0, 1])."
+            "desc": "Interval partitions of predicted probabilities (e.g., 10 equal bins in [0, 1]).",
+            "pronunciation": "\"M\" (symbol variable)",
+            "plain_english": "In simple terms: Interval partitions of predicted probabilities (e.g., 10 equal bins in [0, 1])."
           },
           {
             "sym": "B_m",
             "name": "Samples in Bin m",
             "type": "\\mathcal{B}",
-            "desc": "Subset of predictions falling into confidence interval m."
+            "desc": "Subset of predictions falling into confidence interval m.",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Subset of predictions falling into confidence interval m."
           },
           {
             "sym": "\\text{acc}(B_m)",
             "name": "Observed Accuracy",
             "type": "[0, 1]",
-            "desc": "Actual fraction of correct predictions in bin m."
+            "desc": "Actual fraction of correct predictions in bin m.",
+            "pronunciation": "\"\\text{acc}(B_m)\" (symbol variable)",
+            "plain_english": "In simple terms: Actual fraction of correct predictions in bin m."
           },
           {
             "sym": "\\text{conf}(B_m)",
             "name": "Mean Predicted Confidence",
             "type": "[0, 1]",
-            "desc": "Average predicted probability assigned to samples in bin m."
+            "desc": "Average predicted probability assigned to samples in bin m.",
+            "pronunciation": "\"\\text{conf}(B_m)\" (symbol variable)",
+            "plain_english": "In simple terms: Average predicted probability assigned to samples in bin m."
           }
         ],
         "explanation": "In healthcare and autonomous systems, a model must be well-calibrated (ECE near 0). If confidence is 90%, the model must be correct exactly 9 times out of 10. Uncalibrated confidence leads to catastrophic decision failures.",
-        "code": "ece = sum((len(b)/N) * abs(acc(b) - conf(b)) for b in bins)"
+        "code": "ece = sum((len(b)/N) * abs(acc(b) - conf(b)) for b in bins)",
+        "spoken_reading": "Mathematical equality for Confidence Calibration Expected Calibration Error (ECE) defined as \\text{ECE} = \\sum_{m=1}^M \\frac{|B_m|}{N} \\left| \\text{acc}(B_m) - \\text{conf}(B_m) \\right|.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3075,23 +3401,35 @@ window.ATLAS_NOTES = [
             "sym": "p_o",
             "name": "Observed Relative Agreement",
             "type": "[0, 1]",
-            "desc": "Proportion of items where judge and human agree: \\sum p_{ii}."
+            "desc": "Proportion of items where judge and human agree: \\sum p_{ii}.",
+            "pronunciation": "\"p_o\" (symbol variable)",
+            "plain_english": "In simple terms: Proportion of items where judge and human agree: \\sum p_{ii}."
           },
           {
             "sym": "p_e",
             "name": "Hypothetical Chance Agreement",
             "type": "[0, 1]",
-            "desc": "Probability of agreement occurring by pure random chance: \\sum p_{i\\cdot} p_{\\cdot i}."
+            "desc": "Probability of agreement occurring by pure random chance: \\sum p_{i\\cdot} p_{\\cdot i}.",
+            "pronunciation": "\"p_e\" (symbol variable)",
+            "plain_english": "In simple terms: Probability of agreement occurring by pure random chance: \\sum p_{i\\cdot} p_{\\cdot i}."
           },
           {
             "sym": "\\kappa",
             "name": "Kappa Statistic",
             "type": "[-1, 1]",
-            "desc": "Agreement metric: > 0.80 indicates strong agreement; < 0.40 indicates uncalibrated judges."
+            "desc": "Agreement metric: > 0.80 indicates strong agreement; < 0.40 indicates uncalibrated judges.",
+            "pronunciation": "\"\\kappa\" (symbol variable)",
+            "plain_english": "In simple terms: Agreement metric: > 0.80 indicates strong agreement; < 0.40 indicates uncalibrated judges."
           }
         ],
         "explanation": "Quantifies whether an LLM judge aligns with human expert consensus beyond chance. High Kappa indicates that the LLM judge can safely automate human review queues.",
-        "code": "kappa = (p_obs - p_exp) / (1.0 - p_exp)"
+        "code": "kappa = (p_obs - p_exp) / (1.0 - p_exp)",
+        "spoken_reading": "Mathematical equality for Cohen's Kappa Inter-Annotator Agreement defined as \\kappa = \\frac{p_o - p_e}{1 - p_e}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Normalized Discounted Cumulative Gain (NDCG@K)",
@@ -3101,23 +3439,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{rel}_i",
             "name": "Relevance Grade",
             "type": "\\mathbb{R}^+",
-            "desc": "Graded relevance score of document at rank position i."
+            "desc": "Graded relevance score of document at rank position i.",
+            "pronunciation": "\"\\text{rel}_i\" (symbol variable)",
+            "plain_english": "In simple terms: Graded relevance score of document at rank position i."
           },
           {
             "sym": "i",
             "name": "Rank Position",
             "type": "\\mathbb{N}",
-            "desc": "1-indexed position in returned retrieval list."
+            "desc": "1-indexed position in returned retrieval list.",
+            "pronunciation": "\"i\" (symbol variable)",
+            "plain_english": "In simple terms: 1-indexed position in returned retrieval list."
           },
           {
             "sym": "\\text{IDCG}@K",
             "name": "Ideal DCG",
             "type": "\\mathbb{R}^+",
-            "desc": "DCG score of perfectly sorted ranking list by true relevance."
+            "desc": "DCG score of perfectly sorted ranking list by true relevance.",
+            "pronunciation": "\"\\text{IDCG}@K\" (symbol variable)",
+            "plain_english": "In simple terms: DCG score of perfectly sorted ranking list by true relevance."
           }
         ],
         "explanation": "Standard metric for search and RAG retrieval quality. Penalizes relevant documents that appear low in the retrieved context window where 'Lost in the Middle' attention degradation occurs.",
-        "code": "dcg = sum((2**rel - 1) / np.log2(idx + 2) for idx, rel in enumerate(rankings[:k]))"
+        "code": "dcg = sum((2**rel - 1) / np.log2(idx + 2) for idx, rel in enumerate(rankings[:k]))",
+        "spoken_reading": "Mathematical equality for Normalized Discounted Cumulative Gain (NDCG@K) defined as \\text{DCG}@K = \\sum_{i=1}^K \\frac{2^{\\text{rel}_i} - 1}{\\log_2(i + 1)}, \\quad \\text{NDCG}@K = \\frac{\\text{DCG}@K}{\\text{IDCG}@K}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3260,29 +3610,43 @@ window.ATLAS_NOTES = [
             "sym": "D, D'",
             "name": "Neighboring Datasets",
             "type": "\\mathcal{D}",
-            "desc": "Two datasets differing by exactly one individual user record."
+            "desc": "Two datasets differing by exactly one individual user record.",
+            "pronunciation": "\"D, D'\" (symbol variable)",
+            "plain_english": "In simple terms: Two datasets differing by exactly one individual user record."
           },
           {
             "sym": "\\mathcal{M}",
             "name": "Randomized AI Algorithm",
             "type": "\\mathcal{D} \\to \\mathcal{S}",
-            "desc": "Training algorithm (e.g. DP-SGD) or data query mechanism."
+            "desc": "Training algorithm (e.g. DP-SGD) or data query mechanism.",
+            "pronunciation": "\"\\mathcal{M}\" (symbol variable)",
+            "plain_english": "In simple terms: Training algorithm (e.g. DP-SGD) or data query mechanism."
           },
           {
             "sym": "\\epsilon",
             "name": "Privacy Loss Budget",
             "type": "\\mathbb{R}^+",
-            "desc": "Upper bound on privacy leakage (lower \\epsilon means stronger privacy)."
+            "desc": "Upper bound on privacy leakage (lower \\epsilon means stronger privacy).",
+            "pronunciation": "\"epsilon\" (pronounced EP-si-lon)",
+            "plain_english": "In simple terms: Upper bound on privacy leakage (lower \\epsilon means stronger privacy)."
           },
           {
             "sym": "\\delta",
             "name": "Failure Probability",
             "type": "\\mathbb{R}^+",
-            "desc": "Probability that \\epsilon privacy bound is violated (typically < 10^{-5})."
+            "desc": "Probability that \\epsilon privacy bound is violated (typically < 10^{-5}).",
+            "pronunciation": "\"delta\" (pronounced DEL-tuh)",
+            "plain_english": "In simple terms: Probability that \\epsilon privacy bound is violated (typically < 10^{-5})."
           }
         ],
         "explanation": "Guarantees that an observer cannot reliably determine whether a specific individual was included in the training set or RAG index by inspecting model weights or generated outputs.",
-        "code": "# DP-SGD clips per-sample gradients and adds calibrated Gaussian noise\nclipped_grad = grad / max(1.0, grad.norm() / max_norm)\nnoisy_grad = clipped_grad + torch.randn_like(grad) * (noise_multiplier * max_norm)"
+        "code": "# DP-SGD clips per-sample gradients and adds calibrated Gaussian noise\nclipped_grad = grad / max(1.0, grad.norm() / max_norm)\nnoisy_grad = clipped_grad + torch.randn_like(grad) * (noise_multiplier * max_norm)",
+        "spoken_reading": "Mathematical equality for Differential Privacy (\\epsilon, \\delta)-Guarantee defined as \\Pr[\\mathcal{M}(D) \\in S] \\le e^{\\epsilon} \\Pr[\\mathcal{M}(D') \\in S] + \\delta.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3425,29 +3789,43 @@ window.ATLAS_NOTES = [
             "sym": "V^*",
             "name": "Breakeven Token Volume",
             "type": "\\mathbb{N}",
-            "desc": "Monthly token throughput above which self-hosting becomes cheaper than managed API calls."
+            "desc": "Monthly token throughput above which self-hosting becomes cheaper than managed API calls.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Monthly token throughput above which self-hosting becomes cheaper than managed API calls."
           },
           {
             "sym": "C_{\\text{cluster\\_fixed}}",
             "name": "Fixed Monthly Cluster Cost",
             "type": "\\$",
-            "desc": "Reserved instance GPU rental, networking, storage, and platform engineering salary."
+            "desc": "Reserved instance GPU rental, networking, storage, and platform engineering salary.",
+            "pronunciation": "\"C_{\\text{cluster\\_fixed}}\" (symbol variable)",
+            "plain_english": "In simple terms: Reserved instance GPU rental, networking, storage, and platform engineering salary."
           },
           {
             "sym": "P_{\\text{API}}",
             "name": "Commercial API Blended Price",
             "type": "\\$/\\text{token}",
-            "desc": "Cost per million tokens charged by commercial provider (e.g., $2.50/M tokens)."
+            "desc": "Cost per million tokens charged by commercial provider (e.g., $2.50/M tokens).",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Cost per million tokens charged by commercial provider (e.g., $2.50/M tokens)."
           },
           {
             "sym": "C_{\\text{cluster\\_var}}",
             "name": "Variable Hosting Cost",
             "type": "\\$/\\text{token}",
-            "desc": "Marginal electricity, egress bandwidth, and observability per token."
+            "desc": "Marginal electricity, egress bandwidth, and observability per token.",
+            "pronunciation": "\"C_{\\text{cluster\\_var}}\" (symbol variable)",
+            "plain_english": "In simple terms: Marginal electricity, egress bandwidth, and observability per token."
           }
         ],
         "explanation": "Calculates the quantitative threshold for the 'Build vs. Buy' decision. If monthly volume V < V^*, API calls minimize total cost of ownership; when V > V^*, self-hosting vLLM clusters achieves economies of scale.",
-        "code": "breakeven_tokens = fixed_monthly_cost / (api_price_per_token - var_cost_per_token)"
+        "code": "breakeven_tokens = fixed_monthly_cost / (api_price_per_token - var_cost_per_token)",
+        "spoken_reading": "Mathematical equality for API vs. Dedicated GPU Cluster Cost Breakeven Formula defined as V^* = \\frac{C_{\\text{cluster\\_fixed}}}{P_{\\text{API}} - C_{\\text{cluster\\_var}}} \\quad [\\text{Tokens / Month}].",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [

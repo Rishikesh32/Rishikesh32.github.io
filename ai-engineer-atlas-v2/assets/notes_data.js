@@ -1,4 +1,4 @@
-/* AI Engineer Atlas V2 — Complete Distributable Master Notes & Comprehensive Study Guide */
+/* AI Engineer Atlas V2 — Complete Distributable Master Notes with Spoken Formulas & Character Guides */
 window.ATLAS_NOTES = [
   {
     "id": "foundations",
@@ -14,23 +14,36 @@ window.ATLAS_NOTES = [
             "sym": "\\theta_t",
             "name": "Model Parameters / Weights",
             "type": "\\mathbb{R}^d",
-            "desc": "Vector of all trainable weights and biases at step t."
+            "desc": "Vector of all trainable weights and biases at step t.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Vector of all trainable weights and biases at step t."
           },
           {
             "sym": "\\eta",
             "name": "Learning Rate",
             "type": "\\mathbb{R}^+",
-            "desc": "Step size hyperparameter governing convergence speed."
+            "desc": "Step size hyperparameter governing convergence speed.",
+            "pronunciation": "\"eta\" (pronounced AY-tuh)",
+            "plain_english": "In simple terms: Step size hyperparameter governing convergence speed."
           },
           {
             "sym": "\\nabla_\\theta \\mathcal{L}",
             "name": "Gradient Vector",
             "type": "\\mathbb{R}^d",
-            "desc": "Direction of steepest ascent on the scalar loss surface."
+            "desc": "Direction of steepest ascent on the scalar loss surface.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Direction of steepest ascent on the scalar loss surface."
           }
         ],
         "explanation": "Iteratively steps parameters in the direction opposite to the gradient to reach a local or global loss minimum. Learning rate schedules (cosine annealing, warmup) prevent divergence.",
-        "code": "theta = theta - lr * grad"
+        "code": "theta = theta - lr * grad",
+        "spoken_reading": "theta at step t plus one equals theta at step t, minus eta times the gradient of loss with respect to theta.",
+        "step_by_step": [
+          "1. Start with your current model weights (\u03b8_t).",
+          "2. Compute the gradient \u2207L, which tells you which direction makes errors increase.",
+          "3. Multiply this gradient by the learning rate \u03b7 to control how big of a step you take.",
+          "4. Subtract it to move downhill against the error, arriving at the improved weights (\u03b8_{t+1})."
+        ]
       },
       {
         "name": "Bayes' Theorem",
@@ -40,29 +53,44 @@ window.ATLAS_NOTES = [
             "sym": "P(A|B)",
             "name": "Posterior Probability",
             "type": "[0, 1]",
-            "desc": "Probability of hypothesis A given observed evidence B."
+            "desc": "Probability of hypothesis A given observed evidence B.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Probability of hypothesis A given observed evidence B."
           },
           {
             "sym": "P(B|A)",
             "name": "Likelihood",
             "type": "[0, 1]",
-            "desc": "Probability of observing evidence B given hypothesis A is true."
+            "desc": "Probability of observing evidence B given hypothesis A is true.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Probability of observing evidence B given hypothesis A is true."
           },
           {
             "sym": "P(A)",
             "name": "Prior Probability",
             "type": "[0, 1]",
-            "desc": "Initial degree of belief in hypothesis A before observing evidence."
+            "desc": "Initial degree of belief in hypothesis A before observing evidence.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Initial degree of belief in hypothesis A before observing evidence."
           },
           {
             "sym": "P(B)",
             "name": "Marginal Evidence",
             "type": "[0, 1]",
-            "desc": "Total probability of observing evidence B across all possible states."
+            "desc": "Total probability of observing evidence B across all possible states.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Total probability of observing evidence B across all possible states."
           }
         ],
         "explanation": "Fundamental framework for reasoning under uncertainty, Bayesian inference, and prompt perplexity evaluations.",
-        "code": "posterior = (likelihood * prior) / evidence"
+        "code": "posterior = (likelihood * prior) / evidence",
+        "spoken_reading": "Probability of A given B equals the probability of B given A times the probability of A, divided by the total probability of B.",
+        "step_by_step": [
+          "1. P(A) is what you believed before seeing evidence (the Prior).",
+          "2. P(B|A) is how likely you would observe this evidence if your belief was true (the Likelihood).",
+          "3. P(B) is the total probability of observing this evidence under all scenarios.",
+          "4. P(A|B) is your updated, realistic belief after observing the evidence (the Posterior)."
+        ]
       }
     ],
     "key_takeaways": [
@@ -415,17 +443,27 @@ window.ATLAS_NOTES = [
             "sym": "V_t",
             "name": "Current Period Value",
             "type": "\\mathbb{R}",
-            "desc": "Metric value in current time partition."
+            "desc": "Metric value in current time partition.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Metric value in current time partition."
           },
           {
             "sym": "V_{t-1}",
             "name": "Lagged Prior Value",
             "type": "\\mathbb{R}",
-            "desc": "Value accessed via SQL LAG() function: LAG(val, 1) OVER (PARTITION BY id ORDER BY date)."
+            "desc": "Value accessed via SQL LAG() function: LAG(val, 1) OVER (PARTITION BY id ORDER BY date).",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Value accessed via SQL LAG() function: LAG(val, 1) OVER (PARTITION BY id ORDER BY date)."
           }
         ],
         "explanation": "Window functions compute analytics over partitioned row slices without collapsing records like GROUP BY.",
-        "code": "SELECT id, date, (val - LAG(val, 1) OVER (PARTITION BY id ORDER BY date)) / LAG(val, 1) OVER (PARTITION BY id ORDER BY date) * 100 AS growth_pct FROM table"
+        "code": "SELECT id, date, (val - LAG(val, 1) OVER (PARTITION BY id ORDER BY date)) / LAG(val, 1) OVER (PARTITION BY id ORDER BY date) * 100 AS growth_pct FROM table",
+        "spoken_reading": "Mathematical equality for SQL Window Partition Growth Calculation defined as \\Delta\\% = \\frac{V_t - V_{t-1}}{V_{t-1}} \\times 100\\%.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -685,23 +723,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{MSE}",
             "name": "Mean Squared Error",
             "type": "\\mathbb{R}^+",
-            "desc": "\\frac{1}{n} \\sum (y_i - \\hat{y}_i)^2 empirical fit."
+            "desc": "\\frac{1}{n} \\sum (y_i - \\hat{y}_i)^2 empirical fit.",
+            "pronunciation": "\"\\text{MSE}\" (symbol variable)",
+            "plain_english": "In simple terms: \\frac{1}{n} \\sum (y_i - \\hat{y}_i)^2 empirical fit."
           },
           {
             "sym": "\\lambda",
             "name": "Regularization Strength",
             "type": "\\mathbb{R}^+",
-            "desc": "Hyperparameter penalizing weight magnitude."
+            "desc": "Hyperparameter penalizing weight magnitude.",
+            "pronunciation": "\"lambda\" (pronounced LAM-duh)",
+            "plain_english": "In simple terms: Hyperparameter penalizing weight magnitude."
           },
           {
             "sym": "w_j",
             "name": "Feature Weight",
             "type": "\\mathbb{R}",
-            "desc": "Coefficient assigned to input feature j."
+            "desc": "Coefficient assigned to input feature j.",
+            "pronunciation": "\"w_j\" (symbol variable)",
+            "plain_english": "In simple terms: Coefficient assigned to input feature j."
           }
         ],
         "explanation": "L1 (Lasso) produces sparse weight vectors by driving non-salient weights exactly to zero, performing automatic feature selection. L2 (Ridge) shrinks weights smoothly, handling multicollinear features.",
-        "code": "loss = mse + l1_lambda * torch.sum(torch.abs(w))"
+        "code": "loss = mse + l1_lambda * torch.sum(torch.abs(w))",
+        "spoken_reading": "Mathematical equality for Ridge vs. Lasso Regularization Loss defined as \\mathcal{L}_{\\text{Ridge}} = \\text{MSE} + \\lambda \\sum_{j=1}^p w_j^2, \\quad \\mathcal{L}_{\\text{Lasso}} = \\text{MSE} + \\lambda \\sum_{j=1}^p |w_j|.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Classification F1-Score Harmonic Mean",
@@ -711,23 +761,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{TP}",
             "name": "True Positives",
             "type": "\\mathbb{N}",
-            "desc": "Correct positive predictions."
+            "desc": "Correct positive predictions.",
+            "pronunciation": "\"\\text{TP}\" (symbol variable)",
+            "plain_english": "In simple terms: Correct positive predictions."
           },
           {
             "sym": "\\text{FP}",
             "name": "False Positives",
             "type": "\\mathbb{N}",
-            "desc": "Negative samples incorrectly predicted as positive (Type I error)."
+            "desc": "Negative samples incorrectly predicted as positive (Type I error).",
+            "pronunciation": "\"\\text{FP}\" (symbol variable)",
+            "plain_english": "In simple terms: Negative samples incorrectly predicted as positive (Type I error)."
           },
           {
             "sym": "\\text{FN}",
             "name": "False Negatives",
             "type": "\\mathbb{N}",
-            "desc": "Positive samples missed by the model (Type II error)."
+            "desc": "Positive samples missed by the model (Type II error).",
+            "pronunciation": "\"\\text{FN}\" (symbol variable)",
+            "plain_english": "In simple terms: Positive samples missed by the model (Type II error)."
           }
         ],
         "explanation": "Harmonic mean penalizes extreme imbalances between precision and recall, making it the primary metric for imbalanced classification tasks.",
-        "code": "f1 = 2 * (p * r) / (p + r + 1e-8)"
+        "code": "f1 = 2 * (p * r) / (p + r + 1e-8)",
+        "spoken_reading": "Mathematical equality for Classification F1-Score Harmonic Mean defined as F_1 = 2 \\times \\frac{\\text{Precision} \\times \\text{Recall}}{\\text{Precision} + \\text{Recall}} = \\frac{2 \\text{TP}}{2 \\text{TP} + \\text{FP} + \\text{FN}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -983,29 +1045,43 @@ window.ATLAS_NOTES = [
             "sym": "\\delta^{(l)}",
             "name": "Layer Error Vector",
             "type": "\\mathbb{R}^{d_l}",
-            "desc": "Gradient of scalar loss with respect to pre-activation: \\partial \\mathcal{L} / \\partial z^{(l)}."
+            "desc": "Gradient of scalar loss with respect to pre-activation: \\partial \\mathcal{L} / \\partial z^{(l)}.",
+            "pronunciation": "\"delta\" (pronounced DEL-tuh)",
+            "plain_english": "In simple terms: Gradient of scalar loss with respect to pre-activation: \\partial \\mathcal{L} / \\partial z^{(l)}."
           },
           {
             "sym": "W^{(l)}",
             "name": "Weight Matrix at Layer l",
             "type": "\\mathbb{R}^{d_l \\times d_{l-1}}",
-            "desc": "Trainable connection weights."
+            "desc": "Trainable connection weights.",
+            "pronunciation": "\"W\" (Weight Matrix)",
+            "plain_english": "In simple terms: Trainable connection weights."
           },
           {
             "sym": "\\sigma'",
             "name": "Activation Derivative",
             "type": "\\mathbb{R} \\to \\mathbb{R}",
-            "desc": "Derivative of non-linearity (e.g., ReLU derivative is 1 if z > 0 else 0)."
+            "desc": "Derivative of non-linearity (e.g., ReLU derivative is 1 if z > 0 else 0).",
+            "pronunciation": "\"sigma\" (pronounced SIG-muh)",
+            "plain_english": "In simple terms: Derivative of non-linearity (e.g., ReLU derivative is 1 if z > 0 else 0)."
           },
           {
             "sym": "\\odot",
             "name": "Hadamard Product",
             "type": "\\text{Operator}",
-            "desc": "Element-wise multiplication."
+            "desc": "Element-wise multiplication.",
+            "pronunciation": "\"\\odot\" (symbol variable)",
+            "plain_english": "In simple terms: Element-wise multiplication."
           }
         ],
         "explanation": "Errors flow backward from the final loss to early layers. Vanishing or exploding gradients occur when repeated matrix multiplications shrink or amplify gradient norms.",
-        "code": "delta = (W_next.T @ delta_next) * sigma_prime(z)\ngrad_W = delta @ a_prev.T"
+        "code": "delta = (W_next.T @ delta_next) * sigma_prime(z)\ngrad_W = delta @ a_prev.T",
+        "spoken_reading": "Mathematical equality for Backpropagation Layer-wise Chain Rule defined as \\delta^{(l)} = \\left( (W^{(l+1)})^T \\delta^{(l+1)} \\right) \\odot \\sigma'(z^{(l)}), \\quad \\frac{\\partial \\mathcal{L}}{\\partial W^{(l)}} = \\delta^{(l)} (a^{(l-1)})^T.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Adam Optimizer State Updates",
@@ -1015,29 +1091,43 @@ window.ATLAS_NOTES = [
             "sym": "m_t",
             "name": "First Moment Vector",
             "type": "\\mathbb{R}^d",
-            "desc": "Exponentially decaying average of past gradients (momentum)."
+            "desc": "Exponentially decaying average of past gradients (momentum).",
+            "pronunciation": "\"m_t\" (symbol variable)",
+            "plain_english": "In simple terms: Exponentially decaying average of past gradients (momentum)."
           },
           {
             "sym": "v_t",
             "name": "Second Moment Vector",
             "type": "\\mathbb{R}^d",
-            "desc": "Exponentially decaying average of past squared gradients (adaptive learning rate)."
+            "desc": "Exponentially decaying average of past squared gradients (adaptive learning rate).",
+            "pronunciation": "\"v_t\" (symbol variable)",
+            "plain_english": "In simple terms: Exponentially decaying average of past squared gradients (adaptive learning rate)."
           },
           {
             "sym": "\\beta_1, \\beta_2",
             "name": "Decay Rates",
             "type": "[0, 1]",
-            "desc": "Momentum coefficients (typically \\beta_1 = 0.9, \\beta_2 = 0.999)."
+            "desc": "Momentum coefficients (typically \\beta_1 = 0.9, \\beta_2 = 0.999).",
+            "pronunciation": "\"beta\" (pronounced BAY-tuh)",
+            "plain_english": "In simple terms: Momentum coefficients (typically \\beta_1 = 0.9, \\beta_2 = 0.999)."
           },
           {
             "sym": "\\hat{m}_t, \\hat{v}_t",
             "name": "Bias-Corrected Moments",
             "type": "\\mathbb{R}^d",
-            "desc": "Corrects for initialization bias toward zero during early training steps."
+            "desc": "Corrects for initialization bias toward zero during early training steps.",
+            "pronunciation": "\"\\hat{m}_t, \\hat{v}_t\" (symbol variable)",
+            "plain_english": "In simple terms: Corrects for initialization bias toward zero during early training steps."
           }
         ],
         "explanation": "Adam adapts individual learning rates per parameter, scaling down updates for frequently occurring features and stepping aggressively on rare gradients.",
-        "code": "m = beta1 * m + (1 - beta1) * grad\nv = beta2 * v + (1 - beta2) * (grad ** 2)\ntheta -= lr * (m / (1 - beta1**t)) / (torch.sqrt(v / (1 - beta2**t)) + eps)"
+        "code": "m = beta1 * m + (1 - beta1) * grad\nv = beta2 * v + (1 - beta2) * (grad ** 2)\ntheta -= lr * (m / (1 - beta1**t)) / (torch.sqrt(v / (1 - beta2**t)) + eps)",
+        "spoken_reading": "Mathematical equality for Adam Optimizer State Updates defined as m_t = \\beta_1 m_{t-1} + (1-\\beta_1)g_t, \\quad v_t = \\beta_2 v_{t-1} + (1-\\beta_2)g_t^2; \\quad \\hat{m}_t = \\frac{m_t}{1-\\beta_1^t}, \\quad \\hat{v}_t = \\frac{v_t}{1-\\beta_2^t}; \\quad \\theta_t = \\theta_{t-1} - \\frac{\\eta}{\\sqrt{\\hat{v}_t} + \\epsilon} \\hat{m}_t.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1273,29 +1363,44 @@ window.ATLAS_NOTES = [
             "sym": "Q",
             "name": "Query Matrix",
             "type": "\\mathbb{R}^{N \\times d_k}",
-            "desc": "Token representations querying relevance across the context window."
+            "desc": "Token representations querying relevance across the context window.",
+            "pronunciation": "\"Q\" (Query Matrix or Vector)",
+            "plain_english": "In simple terms: Token representations querying relevance across the context window."
           },
           {
             "sym": "K",
             "name": "Key Matrix",
             "type": "\\mathbb{R}^{M \\times d_k}",
-            "desc": "Target representations advertising content."
+            "desc": "Target representations advertising content.",
+            "pronunciation": "\"K\" (Key Matrix or Vector)",
+            "plain_english": "In simple terms: Target representations advertising content."
           },
           {
             "sym": "V",
             "name": "Value Matrix",
             "type": "\\mathbb{R}^{M \\times d_v}",
-            "desc": "Content aggregated into downstream token embeddings."
+            "desc": "Content aggregated into downstream token embeddings.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Content aggregated into downstream token embeddings."
           },
           {
             "sym": "\\sqrt{d_k}",
             "name": "Scaling Factor",
             "type": "\\mathbb{R}^+",
-            "desc": "Prevents large dot-product magnitudes from pushing softmax into vanishing gradient regimes."
+            "desc": "Prevents large dot-product magnitudes from pushing softmax into vanishing gradient regimes.",
+            "pronunciation": "\"square root\" (pronounced SKWAIR ROOT of)",
+            "plain_english": "In simple terms: Prevents large dot-product magnitudes from pushing softmax into vanishing gradient regimes."
           }
         ],
         "explanation": "Computes soft content-addressable memory lookup across sequences, enabling tokens to aggregate relevant information regardless of position.",
-        "code": "attn = torch.softmax((Q @ K.T) / math.sqrt(d_k) + mask, dim=-1) @ V"
+        "code": "attn = torch.softmax((Q @ K.T) / math.sqrt(d_k) + mask, dim=-1) @ V",
+        "spoken_reading": "Attention of Q, K, V equals softmax of Q times K transpose divided by the square root of d_k, all multiplied by V.",
+        "step_by_step": [
+          "1. Take the Query vector Q (what the token is looking for) and multiply it by Key transpose K^T (what all tokens offer) to get raw match scores.",
+          "2. Divide by the square root of d_k (the key vector dimension) to keep numbers small so gradients don't vanish.",
+          "3. Apply softmax to convert those scores into percentages (weights) that sum to 100% (1.0).",
+          "4. Multiply by the Value matrix V to pull in a weighted blend of information from the most relevant tokens."
+        ]
       },
       {
         "name": "Language Model Perplexity",
@@ -1305,17 +1410,27 @@ window.ATLAS_NOTES = [
             "sym": "N",
             "name": "Sequence Length",
             "type": "\\mathbb{N}",
-            "desc": "Total tokens evaluated in test text."
+            "desc": "Total tokens evaluated in test text.",
+            "pronunciation": "\"N\" (Sample Size or Sequence Length)",
+            "plain_english": "In simple terms: Total tokens evaluated in test text."
           },
           {
             "sym": "P(x_i | x_{< i})",
             "name": "Next-Token Conditional Probability",
             "type": "[0, 1]",
-            "desc": "Model predicted probability of ground-truth token given prefix history."
+            "desc": "Model predicted probability of ground-truth token given prefix history.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Model predicted probability of ground-truth token given prefix history."
           }
         ],
         "explanation": "Perplexity measures the effective branching factor of the model. A perplexity of 10 means the model is as uncertain as picking uniformly from 10 candidate words.",
-        "code": "ppl = torch.exp(loss.mean())"
+        "code": "ppl = torch.exp(loss.mean())",
+        "spoken_reading": "Mathematical equality for Language Model Perplexity defined as \\text{PPL} = \\exp\\left( -\\frac{1}{N} \\sum_{i=1}^N \\log P(x_i | x_{< i}) \\right) = \\exp(\\text{Cross-Entropy Loss}).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Rotary Position Embedding (RoPE - Su et al.)",
@@ -1325,22 +1440,34 @@ window.ATLAS_NOTES = [
             "sym": "m",
             "name": "Token Position Index",
             "type": "m \\in \\mathbb{N}",
-            "desc": "Discrete temporal position of token within sequence."
+            "desc": "Discrete temporal position of token within sequence.",
+            "pronunciation": "\"m\" (symbol variable)",
+            "plain_english": "In simple terms: Discrete temporal position of token within sequence."
           },
           {
             "sym": "\\theta_i",
             "name": "Base Frequency Scale",
             "type": "\\mathbb{R}",
-            "desc": "Wavelength defined as \\theta_i = 10000^{-2(i-1)/d}."
+            "desc": "Wavelength defined as \\theta_i = 10000^{-2(i-1)/d}.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Wavelength defined as \\theta_i = 10000^{-2(i-1)/d}."
           },
           {
             "sym": "R_{\\Theta, m}^d",
             "name": "Orthogonal Rotation Matrix",
             "type": "\\mathbb{R}^{d \\times d}",
-            "desc": "Block-diagonal rotation preserving inner products: \\langle R_m q, R_n k \\rangle = g(q, k, m-n)."
+            "desc": "Block-diagonal rotation preserving inner products: \\langle R_m q, R_n k \\rangle = g(q, k, m-n).",
+            "pronunciation": "\"Theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Block-diagonal rotation preserving inner products: \\langle R_m q, R_n k \\rangle = g(q, k, m-n)."
           }
         ],
-        "intuition": "RoPE injects relative positional distance into queries and keys via complex 2D planar rotations. The scalar product depends only on the relative offset (m - n), enabling natural generalization to longer context windows."
+        "intuition": "RoPE injects relative positional distance into queries and keys via complex 2D planar rotations. The scalar product depends only on the relative offset (m - n), enabling natural generalization to longer context windows.",
+        "spoken_reading": "R theta m d is a block diagonal matrix of two-by-two 2D rotation matrices evaluated at token position m and base frequency theta.",
+        "step_by_step": [
+          "1. Divide the query and key vectors into pairs of numbers (2D coordinates).",
+          "2. Rotate each pair on a 2D plane by an angle proportional to the token's position index m.",
+          "3. When you compute the dot product between token m and token n, the result depends strictly on the difference (m - n), giving natural relative distance."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1684,29 +1811,43 @@ window.ATLAS_NOTES = [
             "sym": "t_{\\text{wait}}",
             "name": "Sleep Duration",
             "type": "\\text{Seconds}",
-            "desc": "Delay interval before re-attempting failed API request."
+            "desc": "Delay interval before re-attempting failed API request.",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Delay interval before re-attempting failed API request."
           },
           {
             "sym": "t_{\\text{base}}",
             "name": "Base Backoff Time",
             "type": "\\text{Seconds}",
-            "desc": "Initial delay factor (e.g. 1.0 second)."
+            "desc": "Initial delay factor (e.g. 1.0 second).",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Initial delay factor (e.g. 1.0 second)."
           },
           {
             "sym": "t_{\\max}",
             "name": "Maximum Ceiling Delay",
             "type": "\\text{Seconds}",
-            "desc": "Upper cap on backoff delay (e.g. 60 seconds)."
+            "desc": "Upper cap on backoff delay (e.g. 60 seconds).",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Upper cap on backoff delay (e.g. 60 seconds)."
           },
           {
             "sym": "\\text{rand}",
             "name": "Uniform Random Function",
             "type": "[0, \\dots]",
-            "desc": "Prevents the 'thundering herd' problem when thousands of concurrent clients retry simultaneously."
+            "desc": "Prevents the 'thundering herd' problem when thousands of concurrent clients retry simultaneously.",
+            "pronunciation": "\"\\text{rand}\" (symbol variable)",
+            "plain_english": "In simple terms: Prevents the 'thundering herd' problem when thousands of concurrent clients retry simultaneously."
           }
         ],
         "explanation": "Guarantees graceful recovery from HTTP 429 rate limits and 503 provider outages by de-synchronizing retry spikes.",
-        "code": "delay = random.uniform(0, min(max_delay, base * (2 ** attempt)))"
+        "code": "delay = random.uniform(0, min(max_delay, base * (2 ** attempt)))",
+        "spoken_reading": "Mathematical equality for Exponential Backoff with Full Jitter defined as t_{\\text{wait}} = \\text{rand}(0, \\min(t_{\\max}, t_{\\text{base}} \\times 2^{\\text{retry}})).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1968,17 +2109,27 @@ window.ATLAS_NOTES = [
             "sym": "u, v",
             "name": "Dense Embedding Vectors",
             "type": "\\mathbb{R}^d",
-            "desc": "Normalized vector representations of user query and document chunk."
+            "desc": "Normalized vector representations of user query and document chunk.",
+            "pronunciation": "\"u, v\" (symbol variable)",
+            "plain_english": "In simple terms: Normalized vector representations of user query and document chunk."
           },
           {
             "sym": "\\|u\\|_2",
             "name": "L2 Euclidean Norm",
             "type": "\\mathbb{R}^+",
-            "desc": "Vector length; when embeddings are pre-normalized to unit norm, cosine similarity simplifies to pure dot product u \\cdot v."
+            "desc": "Vector length; when embeddings are pre-normalized to unit norm, cosine similarity simplifies to pure dot product u \\cdot v.",
+            "pronunciation": "\"\\|u\\|_2\" (symbol variable)",
+            "plain_english": "In simple terms: Vector length; when embeddings are pre-normalized to unit norm, cosine similarity simplifies to pure dot product u \\cdot v."
           }
         ],
         "explanation": "Measures the cosine of the angle between two semantic vectors, invariant to text length.",
-        "code": "sim = np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))"
+        "code": "sim = np.dot(u, v) / (np.linalg.norm(u) * np.linalg.norm(v))",
+        "spoken_reading": "Mathematical equality for Cosine Similarity defined as \\text{sim}(u, v) = \\frac{u \\cdot v}{\\|u\\|_2 \\|v\\|_2} = \\frac{\\sum_{i=1}^d u_i v_i}{\\sqrt{\\sum u_i^2} \\sqrt{\\sum v_i^2}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Reciprocal Rank Fusion (RRF)",
@@ -1988,17 +2139,27 @@ window.ATLAS_NOTES = [
             "sym": "r_m(d)",
             "name": "Rank Position in Engine m",
             "type": "\\mathbb{N}",
-            "desc": "Rank of document in search engine m (1-indexed)."
+            "desc": "Rank of document in search engine m (1-indexed).",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Rank of document in search engine m (1-indexed)."
           },
           {
             "sym": "k",
             "name": "Damping Constant",
             "type": "\\mathbb{R}^+",
-            "desc": "Regularizer (typically k=60) balancing sparse and dense rankings."
+            "desc": "Regularizer (typically k=60) balancing sparse and dense rankings.",
+            "pronunciation": "\"k\" (symbol variable)",
+            "plain_english": "In simple terms: Regularizer (typically k=60) balancing sparse and dense rankings."
           }
         ],
         "explanation": "Fuses BM25 keyword rankings with dense vector embeddings into a single unified candidate ranking.",
-        "code": "score = sum(1.0 / (60 + r) for r in ranks)"
+        "code": "score = sum(1.0 / (60 + r) for r in ranks)",
+        "spoken_reading": "Mathematical equality for Reciprocal Rank Fusion (RRF) defined as \\text{RRF}(d) = \\sum_{m \\in \\mathcal{M}} \\frac{1}{k + r_m(d)}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2256,29 +2417,43 @@ window.ATLAS_NOTES = [
             "sym": "M(t)",
             "name": "Memory Retention Weight",
             "type": "[0, 1]",
-            "desc": "Current salience or relevance of stored memory node."
+            "desc": "Current salience or relevance of stored memory node.",
+            "pronunciation": "\"M(t)\" (symbol variable)",
+            "plain_english": "In simple terms: Current salience or relevance of stored memory node."
           },
           {
             "sym": "M_0",
             "name": "Initial Memory Importance",
             "type": "[0, 1]",
-            "desc": "Salience assigned when memory was created."
+            "desc": "Salience assigned when memory was created.",
+            "pronunciation": "\"M_0\" (symbol variable)",
+            "plain_english": "In simple terms: Salience assigned when memory was created."
           },
           {
             "sym": "\\lambda",
             "name": "Decay Rate Coefficient",
             "type": "\\mathbb{R}^+",
-            "desc": "Half-life factor modeling forgetfulness over time."
+            "desc": "Half-life factor modeling forgetfulness over time.",
+            "pronunciation": "\"lambda\" (pronounced LAM-duh)",
+            "plain_english": "In simple terms: Half-life factor modeling forgetfulness over time."
           },
           {
             "sym": "t - t_0",
             "name": "Elapsed Time / Turns",
             "type": "\\mathbb{N}",
-            "desc": "Time elapsed since memory observation or last access."
+            "desc": "Time elapsed since memory observation or last access.",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Time elapsed since memory observation or last access."
           }
         ],
         "explanation": "Used in episodic memory architectures (MemGPT, Generative Agents) to score which historical interactions to include in the context window.",
-        "code": "salience = initial_importance * math.exp(-decay_lambda * elapsed_turns)"
+        "code": "salience = initial_importance * math.exp(-decay_lambda * elapsed_turns)",
+        "spoken_reading": "Mathematical equality for Exponential Memory Decay Function defined as M(t) = M_0 \\cdot e^{-\\lambda (t - t_0)}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2614,35 +2789,51 @@ window.ATLAS_NOTES = [
             "sym": "W_0",
             "name": "Frozen Base Weight Matrix",
             "type": "\\mathbb{R}^{d \\times k}",
-            "desc": "Pre-trained model parameters held frozen during training."
+            "desc": "Pre-trained model parameters held frozen during training.",
+            "pronunciation": "\"W\" (Weight Matrix)",
+            "plain_english": "In simple terms: Pre-trained model parameters held frozen during training."
           },
           {
             "sym": "B",
             "name": "Up-Projection LoRA Matrix",
             "type": "\\mathbb{R}^{d \\times r}",
-            "desc": "Trainable adapter matrix initialized to zeros."
+            "desc": "Trainable adapter matrix initialized to zeros.",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Trainable adapter matrix initialized to zeros."
           },
           {
             "sym": "A",
             "name": "Down-Projection LoRA Matrix",
             "type": "\\mathbb{R}^{r \\times k}",
-            "desc": "Trainable adapter matrix initialized with Gaussian random weights."
+            "desc": "Trainable adapter matrix initialized with Gaussian random weights.",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Trainable adapter matrix initialized with Gaussian random weights."
           },
           {
             "sym": "r",
             "name": "Adapter Rank",
             "type": "\\mathbb{N}",
-            "desc": "Bottleneck dimension (typically r \\in \\{8, 16, 64\\})."
+            "desc": "Bottleneck dimension (typically r \\in \\{8, 16, 64\\}).",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Bottleneck dimension (typically r \\in \\{8, 16, 64\\})."
           },
           {
             "sym": "\\alpha",
             "name": "LoRA Scaling Hyperparameter",
             "type": "\\mathbb{R}^+",
-            "desc": "Constant scaling factor (typically 2r) stabilizing training."
+            "desc": "Constant scaling factor (typically 2r) stabilizing training.",
+            "pronunciation": "\"alpha\" (pronounced AL-fuh)",
+            "plain_english": "In simple terms: Constant scaling factor (typically 2r) stabilizing training."
           }
         ],
         "explanation": "By constraining parameter updates \\Delta W to low rank r \\ll \\min(d, k), LoRA reduces trainable parameter counts by 99% with zero added inference latency after merging.",
-        "code": "output = F.linear(x, W_0) + (alpha / r) * (x @ A.T @ B.T)"
+        "code": "output = F.linear(x, W_0) + (alpha / r) * (x @ A.T @ B.T)",
+        "spoken_reading": "Mathematical equality for Low-Rank Adaptation (LoRA) Forward Pass defined as h = W_0 x + \\Delta W x = W_0 x + \\frac{\\alpha}{r} B A x.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Direct Preference Optimization (DPO Loss - Rafailov et al.)",
@@ -2652,28 +2843,42 @@ window.ATLAS_NOTES = [
             "sym": "\\pi_\\theta",
             "name": "Parameterized Policy Model",
             "type": "\\mathcal{P}(\\mathcal{Y} \\mid \\mathcal{X})",
-            "desc": "Active language model being fine-tuned on preference pairs."
+            "desc": "Active language model being fine-tuned on preference pairs.",
+            "pronunciation": "\"theta\" (pronounced THAY-tuh)",
+            "plain_english": "In simple terms: Active language model being fine-tuned on preference pairs."
           },
           {
             "sym": "\\pi_{\\text{ref}}",
             "name": "Frozen Reference Model",
             "type": "\\mathcal{P}(\\mathcal{Y} \\mid \\mathcal{X})",
-            "desc": "Anchor model penalizing excessive KL drift away from original distribution."
+            "desc": "Anchor model penalizing excessive KL drift away from original distribution.",
+            "pronunciation": "\"pi\" (pronounced PY)",
+            "plain_english": "In simple terms: Anchor model penalizing excessive KL drift away from original distribution."
           },
           {
             "sym": "y_w, y_l",
             "name": "Winning and Losing Trajectories",
             "type": "y \\in \\mathcal{Y}",
-            "desc": "Human or AI judge preferred (win) vs dispreferred (lose) completions."
+            "desc": "Human or AI judge preferred (win) vs dispreferred (lose) completions.",
+            "pronunciation": "\"y\" (Target Label or Output Vector)",
+            "plain_english": "In simple terms: Human or AI judge preferred (win) vs dispreferred (lose) completions."
           },
           {
             "sym": "\\beta",
             "name": "Implicit Reward Regularization",
             "type": "\\mathbb{R}^+",
-            "desc": "Hyperparameter controlling strength of KL divergence constraint."
+            "desc": "Hyperparameter controlling strength of KL divergence constraint.",
+            "pronunciation": "\"beta\" (pronounced BAY-tuh)",
+            "plain_english": "In simple terms: Hyperparameter controlling strength of KL divergence constraint."
           }
         ],
-        "intuition": "DPO algebraically solves for the optimal policy under the Bradley-Terry preference model, entirely eliminating the need to train a separate reward model or sample trajectories during training via unstable PPO loops."
+        "intuition": "DPO algebraically solves for the optimal policy under the Bradley-Terry preference model, entirely eliminating the need to train a separate reward model or sample trajectories during training via unstable PPO loops.",
+        "spoken_reading": "Loss of DPO equals the negative expected value over winning and losing completions of log sigmoid of beta times the log ratio of policy probabilities minus reference model probabilities.",
+        "step_by_step": [
+          "1. Compare how much more the active model prefers the winning answer (y_w) compared to the frozen reference model.",
+          "2. Subtract how much the active model prefers the losing answer (y_l) compared to the frozen reference model.",
+          "3. Scale by beta and pass through a sigmoid to penalize errors, raising the probability of preferred answers while penalizing bad answers without needing an unstable reinforcement learning reward model."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2952,17 +3157,27 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Faithfulness}",
             "name": "Hallucination Metric",
             "type": "[0, 1]",
-            "desc": "Measures whether the generation contains unsupported assertions."
+            "desc": "Measures whether the generation contains unsupported assertions.",
+            "pronunciation": "\"\\text{Faithfulness}\" (symbol variable)",
+            "plain_english": "In simple terms: Measures whether the generation contains unsupported assertions."
           },
           {
             "sym": "\\text{Claims}",
             "name": "Atomic Statements",
             "type": "\\mathbb{N}",
-            "desc": "Individual verifiable facts extracted from model response."
+            "desc": "Individual verifiable facts extracted from model response.",
+            "pronunciation": "\"\\text{Claims}\" (symbol variable)",
+            "plain_english": "In simple terms: Individual verifiable facts extracted from model response."
           }
         ],
         "explanation": "Core evaluation metric in Ragas / TruLens. Isolates whether errors arise from retrieval failures or model hallucinations.",
-        "code": "faithfulness_score = grounded_claims / total_claims"
+        "code": "faithfulness_score = grounded_claims / total_claims",
+        "spoken_reading": "Mathematical equality for RAG Triad: Context Relevance & Faithfulness defined as \\text{Faithfulness} = \\frac{|\\text{Claims in Output Grounded in Context}|}{|\\text{Total Claims Made in Output}|}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3270,35 +3485,51 @@ window.ATLAS_NOTES = [
             "sym": "2",
             "name": "Key and Value Factor",
             "type": "\\mathbb{N}",
-            "desc": "Stores separate Key and Value representations."
+            "desc": "Stores separate Key and Value representations.",
+            "pronunciation": "\"2\" (symbol variable)",
+            "plain_english": "In simple terms: Stores separate Key and Value representations."
           },
           {
             "sym": "n_{\\text{layers}}",
             "name": "Number of Layers",
             "type": "\\mathbb{N}",
-            "desc": "Total depth of model."
+            "desc": "Total depth of model.",
+            "pronunciation": "\"n_{\\text{layers}}\" (symbol variable)",
+            "plain_english": "In simple terms: Total depth of model."
           },
           {
             "sym": "n_{\\text{heads\\_kv}}",
             "name": "KV Heads",
             "type": "\\mathbb{N}",
-            "desc": "Number of key/value heads (GQA reduces this)."
+            "desc": "Number of key/value heads (GQA reduces this).",
+            "pronunciation": "\"n_{\\text{heads\\_kv}}\" (symbol variable)",
+            "plain_english": "In simple terms: Number of key/value heads (GQA reduces this)."
           },
           {
             "sym": "d_{\\text{head}}",
             "name": "Head Channel Size",
             "type": "\\mathbb{N}",
-            "desc": "Dimensionality per attention head (e.g. 128)."
+            "desc": "Dimensionality per attention head (e.g. 128).",
+            "pronunciation": "\"d\" (Dimension or Differential)",
+            "plain_english": "In simple terms: Dimensionality per attention head (e.g. 128)."
           },
           {
             "sym": "p",
             "name": "Precision Bytes",
             "type": "\\mathbb{N}",
-            "desc": "FP16 = 2 bytes, FP8 = 1 byte."
+            "desc": "FP16 = 2 bytes, FP8 = 1 byte.",
+            "pronunciation": "\"p\" (symbol variable)",
+            "plain_english": "In simple terms: FP16 = 2 bytes, FP8 = 1 byte."
           }
         ],
         "explanation": "Allows engineers to calculate exact GPU VRAM headroom needed for concurrency.",
-        "code": "bytes_per_token = 2 * layers * kv_heads * d_head * precision"
+        "code": "bytes_per_token = 2 * layers * kv_heads * d_head * precision",
+        "spoken_reading": "Mathematical equality for KV Cache Per-Token Memory Calculation defined as \\text{Bytes / Token} = 2 \\times n_{\\text{layers}} \\times n_{\\text{heads\\_kv}} \\times d_{\\text{head}} \\times p.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "PagedAttention Block-Partitioned Query Attention (vLLM)",
@@ -3308,22 +3539,34 @@ window.ATLAS_NOTES = [
             "sym": "B",
             "name": "Page Block Size",
             "type": "B \\in \\mathbb{N}",
-            "desc": "Number of token key-value pairs stored in each non-contiguous physical page (e.g. 16 or 32)."
+            "desc": "Number of token key-value pairs stored in each non-contiguous physical page (e.g. 16 or 32).",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Number of token key-value pairs stored in each non-contiguous physical page (e.g. 16 or 32)."
           },
           {
             "sym": "\\text{BlockTable}",
             "name": "Virtual Memory Block Table",
             "type": "\\text{Array}[\\mathbb{N}]",
-            "desc": "OS-style translation mapping logical token positions to physical GPU DRAM page addresses."
+            "desc": "OS-style translation mapping logical token positions to physical GPU DRAM page addresses.",
+            "pronunciation": "\"\\text{BlockTable}\" (symbol variable)",
+            "plain_english": "In simple terms: OS-style translation mapping logical token positions to physical GPU DRAM page addresses."
           },
           {
             "sym": "K_j[\\text{block}(j)]",
             "name": "Paged Key Vector",
             "type": "\\mathbb{R}^{d_k}",
-            "desc": "Key representation fetched from non-contiguous DRAM page buffer."
+            "desc": "Key representation fetched from non-contiguous DRAM page buffer.",
+            "pronunciation": "\"K\" (Key Matrix or Vector)",
+            "plain_english": "In simple terms: Key representation fetched from non-contiguous DRAM page buffer."
           }
         ],
-        "intuition": "Traditional serving allocates static contiguous memory for maximum context length, wasting 60-80% of GPU VRAM due to internal/external fragmentation. PagedAttention mirrors OS virtual memory, dynamically allocating physical pages on demand to push GPU memory waste below 4%."
+        "intuition": "Traditional serving allocates static contiguous memory for maximum context length, wasting 60-80% of GPU VRAM due to internal/external fragmentation. PagedAttention mirrors OS virtual memory, dynamically allocating physical pages on demand to push GPU memory waste below 4%.",
+        "spoken_reading": "Attention weight A i j equals the exponential of query i times paged key j divided by the square root of d_k, mapped via the virtual block table.",
+        "step_by_step": [
+          "1. Divide token keys and values into small chunks (pages) of 16 or 32 tokens.",
+          "2. Store these pages anywhere in GPU RAM that has free space (no need to be continuous).",
+          "3. Use a lookup table (BlockTable) to translate logical token numbers into physical memory addresses, eliminating memory waste."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3616,23 +3859,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Actual}_i",
             "name": "Production Distribution Share",
             "type": "[0, 1]",
-            "desc": "Fraction of inference observations in bin i."
+            "desc": "Fraction of inference observations in bin i.",
+            "pronunciation": "\"\\text{Actual}_i\" (symbol variable)",
+            "plain_english": "In simple terms: Fraction of inference observations in bin i."
           },
           {
             "sym": "\\text{Expected}_i",
             "name": "Baseline Distribution Share",
             "type": "[0, 1]",
-            "desc": "Fraction of baseline training/eval samples in bin i."
+            "desc": "Fraction of baseline training/eval samples in bin i.",
+            "pronunciation": "\"\\text{Expected}_i\" (symbol variable)",
+            "plain_english": "In simple terms: Fraction of baseline training/eval samples in bin i."
           },
           {
             "sym": "\\text{PSI}",
             "name": "Stability Index",
             "type": "\\mathbb{R}^+",
-            "desc": "< 0.1: No change; 0.1-0.2: Moderate shift; > 0.2: Significant drift requiring retraining."
+            "desc": "< 0.1: No change; 0.1-0.2: Moderate shift; > 0.2: Significant drift requiring retraining.",
+            "pronunciation": "\"\\text{PSI}\" (symbol variable)",
+            "plain_english": "In simple terms: < 0.1: No change; 0.1-0.2: Moderate shift; > 0.2: Significant drift requiring retraining."
           }
         ],
         "explanation": "Standard statistical metric to detect data drift and concept drift in model inputs and predicted outputs over time.",
-        "code": "psi = np.sum((act - exp) * np.log((act + 1e-5) / (exp + 1e-5)))"
+        "code": "psi = np.sum((act - exp) * np.log((act + 1e-5) / (exp + 1e-5)))",
+        "spoken_reading": "Mathematical equality for Population Stability Index (PSI) Drift Metric defined as \\text{PSI} = \\sum_{i=1}^B \\left( \\text{Actual}_i - \\text{Expected}_i \\right) \\times \\ln\\left( \\frac{\\text{Actual}_i}{\\text{Expected}_i} \\right).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "PagedAttention Block-Partitioned Query Attention (vLLM)",
@@ -3642,22 +3897,34 @@ window.ATLAS_NOTES = [
             "sym": "B",
             "name": "Page Block Size",
             "type": "B \\in \\mathbb{N}",
-            "desc": "Number of token key-value pairs stored in each non-contiguous physical page (e.g. 16 or 32)."
+            "desc": "Number of token key-value pairs stored in each non-contiguous physical page (e.g. 16 or 32).",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Number of token key-value pairs stored in each non-contiguous physical page (e.g. 16 or 32)."
           },
           {
             "sym": "\\text{BlockTable}",
             "name": "Virtual Memory Block Table",
             "type": "\\text{Array}[\\mathbb{N}]",
-            "desc": "OS-style translation mapping logical token positions to physical GPU DRAM page addresses."
+            "desc": "OS-style translation mapping logical token positions to physical GPU DRAM page addresses.",
+            "pronunciation": "\"\\text{BlockTable}\" (symbol variable)",
+            "plain_english": "In simple terms: OS-style translation mapping logical token positions to physical GPU DRAM page addresses."
           },
           {
             "sym": "K_j[\\text{block}(j)]",
             "name": "Paged Key Vector",
             "type": "\\mathbb{R}^{d_k}",
-            "desc": "Key representation fetched from non-contiguous DRAM page buffer."
+            "desc": "Key representation fetched from non-contiguous DRAM page buffer.",
+            "pronunciation": "\"K\" (Key Matrix or Vector)",
+            "plain_english": "In simple terms: Key representation fetched from non-contiguous DRAM page buffer."
           }
         ],
-        "intuition": "Traditional serving allocates static contiguous memory for maximum context length, wasting 60-80% of GPU VRAM due to internal/external fragmentation. PagedAttention mirrors OS virtual memory, dynamically allocating physical pages on demand to push GPU memory waste below 4%."
+        "intuition": "Traditional serving allocates static contiguous memory for maximum context length, wasting 60-80% of GPU VRAM due to internal/external fragmentation. PagedAttention mirrors OS virtual memory, dynamically allocating physical pages on demand to push GPU memory waste below 4%.",
+        "spoken_reading": "Attention weight A i j equals the exponential of query i times paged key j divided by the square root of d_k, mapped via the virtual block table.",
+        "step_by_step": [
+          "1. Divide token keys and values into small chunks (pages) of 16 or 32 tokens.",
+          "2. Store these pages anywhere in GPU RAM that has free space (no need to be continuous).",
+          "3. Use a lookup table (BlockTable) to translate logical token numbers into physical memory addresses, eliminating memory waste."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3942,23 +4209,35 @@ window.ATLAS_NOTES = [
             "sym": "h",
             "name": "Semantic Cache Hit Rate",
             "type": "[0, 1]",
-            "desc": "Proportion of requests answered directly by cache."
+            "desc": "Proportion of requests answered directly by cache.",
+            "pronunciation": "\"h\" (Hidden State Vector)",
+            "plain_english": "In simple terms: Proportion of requests answered directly by cache."
           },
           {
             "sym": "C_{\\text{cache}}",
             "name": "Cache Lookup Cost",
             "type": "\\$/\\text{req}",
-            "desc": "Redis/vector lookup cost (typically < $0.0001)."
+            "desc": "Redis/vector lookup cost (typically < $0.0001).",
+            "pronunciation": "\"C_{\\text{cache}}\" (symbol variable)",
+            "plain_english": "In simple terms: Redis/vector lookup cost (typically < $0.0001)."
           },
           {
             "sym": "C_{\\text{model}}",
             "name": "Model Inference Cost",
             "type": "\\$/\\text{req}",
-            "desc": "Full inference cost per call."
+            "desc": "Full inference cost per call.",
+            "pronunciation": "\"C_{\\text{model}}\" (symbol variable)",
+            "plain_english": "In simple terms: Full inference cost per call."
           }
         ],
         "explanation": "Demonstrates why semantic caching provides the highest ROI optimization for high-volume conversational applications.",
-        "code": "effective_cost = hit_rate * cost_cache + (1 - hit_rate) * cost_model"
+        "code": "effective_cost = hit_rate * cost_cache + (1 - hit_rate) * cost_model",
+        "spoken_reading": "Mathematical equality for Effective Blended Serving Cost with Cache defined as C_{\\text{eff}} = h \\cdot C_{\\text{cache}} + (1 - h) \\cdot C_{\\text{model}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -4175,17 +4454,27 @@ window.ATLAS_NOTES = [
             "sym": "P_{\\text{tox}}",
             "name": "Toxicity Score",
             "type": "[0, 1]",
-            "desc": "Classifier probability of toxic/unsafe content (Llama Guard)."
+            "desc": "Classifier probability of toxic/unsafe content (Llama Guard).",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Classifier probability of toxic/unsafe content (Llama Guard)."
           },
           {
             "sym": "P_{\\text{inj}}",
             "name": "Injection Probability",
             "type": "[0, 1]",
-            "desc": "Classifier probability of jailbreak or instruction override attack."
+            "desc": "Classifier probability of jailbreak or instruction override attack.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Classifier probability of jailbreak or instruction override attack."
           }
         ],
         "explanation": "Guarantees that input payloads pass both content moderation and prompt injection classifiers before entering the model execution context.",
-        "code": "allow = tox_score < 0.05 and inj_score < 0.10"
+        "code": "allow = tox_score < 0.05 and inj_score < 0.10",
+        "spoken_reading": "Mathematical equality for Dual-Classifier Guardrail Voting Threshold defined as \\text{Allow}(x) = \\mathbb{I}\\left( P_{\\text{tox}}(x) < \\tau_{\\text{tox}} \\land P_{\\text{inj}}(x) < \\tau_{\\text{inj}} \\right).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -4417,23 +4706,35 @@ window.ATLAS_NOTES = [
             "sym": "x_p^i",
             "name": "Image Patch i",
             "type": "\\mathbb{R}^{P^2 C}",
-            "desc": "Flattened 2D image patch of size P \\times P with C color channels."
+            "desc": "Flattened 2D image patch of size P \\times P with C color channels.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: Flattened 2D image patch of size P \\times P with C color channels."
           },
           {
             "sym": "E",
             "name": "Patch Embedding Projection",
             "type": "\\mathbb{R}^{(P^2 C) \\times D}",
-            "desc": "Trainable linear projection mapping pixels into transformer hidden dimension D."
+            "desc": "Trainable linear projection mapping pixels into transformer hidden dimension D.",
+            "pronunciation": "\"E\" (symbol variable)",
+            "plain_english": "In simple terms: Trainable linear projection mapping pixels into transformer hidden dimension D."
           },
           {
             "sym": "E_{\\text{pos}}",
             "name": "1D Learnable Position Embedding",
             "type": "\\mathbb{R}^{(N+1) \\times D}",
-            "desc": "Positional representations preserving 2D spatial arrangement."
+            "desc": "Positional representations preserving 2D spatial arrangement.",
+            "pronunciation": "\"E_{\\text{pos}}\" (symbol variable)",
+            "plain_english": "In simple terms: Positional representations preserving 2D spatial arrangement."
           }
         ],
         "explanation": "ViT treats an image as a sequence of 16x16 pixel words, allowing standard transformer attention to operate directly on visual data.",
-        "code": "patches = img.unfold(2, P, P).unfold(3, P, P)\ntokens = linear_proj(patches.flatten(start_dim=2)) + pos_emb"
+        "code": "patches = img.unfold(2, P, P).unfold(3, P, P)\ntokens = linear_proj(patches.flatten(start_dim=2)) + pos_emb",
+        "spoken_reading": "Mathematical equality for Vision Transformer (ViT) Patch Linear Projection defined as z_0 = \\left[ x_{\\text{class}}; x_p^1 E; x_p^2 E; \\dots; x_p^N E \\right] + E_{\\text{pos}}, \\quad E \\in \\mathbb{R}^{(P^2 C) \\times D}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -4711,23 +5012,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Pass}_1",
             "name": "First Pass (5-10 min)",
             "type": "\\text{Survey}",
-            "desc": "Understand main claim, problem category, and key diagrams."
+            "desc": "Understand main claim, problem category, and key diagrams.",
+            "pronunciation": "\"\\text{Pass}_1\" (symbol variable)",
+            "plain_english": "In simple terms: Understand main claim, problem category, and key diagrams."
           },
           {
             "sym": "\\text{Pass}_2",
             "name": "Second Pass (30-60 min)",
             "type": "\\text{Mechanics}",
-            "desc": "Inspect mathematical formulations, assumptions, and failure modes."
+            "desc": "Inspect mathematical formulations, assumptions, and failure modes.",
+            "pronunciation": "\"\\text{Pass}_2\" (symbol variable)",
+            "plain_english": "In simple terms: Inspect mathematical formulations, assumptions, and failure modes."
           },
           {
             "sym": "\\text{Pass}_3",
             "name": "Third Pass (several hours)",
             "type": "\\text{Synthesis}",
-            "desc": "Reconstruct and verify key algorithms from scratch in code."
+            "desc": "Reconstruct and verify key algorithms from scratch in code.",
+            "pronunciation": "\"\\text{Pass}_3\" (symbol variable)",
+            "plain_english": "In simple terms: Reconstruct and verify key algorithms from scratch in code."
           }
         ],
         "explanation": "Systematic method used by top research engineers to quickly extract actionable insights from ArXiv preprints without getting bogged down in notation.",
-        "code": "# Pass 1: Read abstract + look at Figure 1 & Table 1\n# Pass 2: Grasp equations and baseline comparisons\n# Pass 3: Implement algorithm in PyTorch"
+        "code": "# Pass 1: Read abstract + look at Figure 1 & Table 1\n# Pass 2: Grasp equations and baseline comparisons\n# Pass 3: Implement algorithm in PyTorch",
+        "spoken_reading": "Mathematical equality for Three-Pass Research Paper Reading Framework defined as \\text{Depth} = \\text{Pass}_1(\\text{Title, Abstract, Figures}) \\to \\text{Pass}_2(\\text{Method, Results}) \\to \\text{Pass}_3(\\text{Re-implementation}).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [

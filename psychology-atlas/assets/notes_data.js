@@ -1,4 +1,4 @@
-/* Psychology Atlas — Complete Distributable Master Notes & Comprehensive Study Guide */
+/* Psychology Atlas — Complete Distributable Master Notes with Spoken Formulas & Character Guides */
 window.ATLAS_NOTES = [
   {
     "id": "learning",
@@ -14,41 +14,59 @@ window.ATLAS_NOTES = [
             "sym": "\\Delta V_i",
             "name": "Change in Associative Strength",
             "type": "\\mathbb{R}",
-            "desc": "Increment of learned association between conditioned stimulus CS_i and unconditioned stimulus US."
+            "desc": "Increment of learned association between conditioned stimulus CS_i and unconditioned stimulus US.",
+            "pronunciation": "\"Delta\" (pronounced DEL-tuh)",
+            "plain_english": "In simple terms: Increment of learned association between conditioned stimulus CS_i and unconditioned stimulus US."
           },
           {
             "sym": "\\alpha_i",
             "name": "CS Salience Parameter",
             "type": "[0, 1]",
-            "desc": "Perceptual intensity and conspicuousness of the conditioned cue."
+            "desc": "Perceptual intensity and conspicuousness of the conditioned cue.",
+            "pronunciation": "\"alpha\" (pronounced AL-fuh)",
+            "plain_english": "In simple terms: Perceptual intensity and conspicuousness of the conditioned cue."
           },
           {
             "sym": "\\beta",
             "name": "US Learning Rate Parameter",
             "type": "[0, 1]",
-            "desc": "Intrinsic speed of conditioning supported by the unconditioned stimulus."
+            "desc": "Intrinsic speed of conditioning supported by the unconditioned stimulus.",
+            "pronunciation": "\"beta\" (pronounced BAY-tuh)",
+            "plain_english": "In simple terms: Intrinsic speed of conditioning supported by the unconditioned stimulus."
           },
           {
             "sym": "\\lambda",
             "name": "Asymptote of Conditioning",
             "type": "\\mathbb{R}^+",
-            "desc": "Maximum associative strength that the biological reward/punishment can support."
+            "desc": "Maximum associative strength that the biological reward/punishment can support.",
+            "pronunciation": "\"lambda\" (pronounced LAM-duh)",
+            "plain_english": "In simple terms: Maximum associative strength that the biological reward/punishment can support."
           },
           {
             "sym": "V_{\\text{total}}",
             "name": "Total Current Associative Strength",
             "type": "\\mathbb{R}",
-            "desc": "Sum of associative strengths of all cues present: V_{\\text{total}} = \\sum V_j."
+            "desc": "Sum of associative strengths of all cues present: V_{\\text{total}} = \\sum V_j.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Sum of associative strengths of all cues present: V_{\\text{total}} = \\sum V_j."
           },
           {
             "sym": "\\lambda - V_{\\text{total}}",
             "name": "Prediction Error / Surprise Factor",
             "type": "\\mathbb{R}",
-            "desc": "Difference between actual and expected outcome; drives all associative learning."
+            "desc": "Difference between actual and expected outcome; drives all associative learning.",
+            "pronunciation": "\"lambda\" (pronounced LAM-duh)",
+            "plain_english": "In simple terms: Difference between actual and expected outcome; drives all associative learning."
           }
         ],
         "explanation": "Foundational mathematical model of Pavlovian classical conditioning. Demonstrates that learning occurs only when an event is surprising (\\lambda - V > 0); when an outcome is fully expected, no further learning occurs (blocking effect). This directly inspired modern temporal-difference (TD) reinforcement learning.",
-        "code": "delta_V = alpha * beta * (lambda_asymptote - V_total)\nV_i += delta_V"
+        "code": "delta_V = alpha * beta * (lambda_asymptote - V_total)\nV_i += delta_V",
+        "spoken_reading": "Mathematical equality for Rescorla-Wagner Associative Learning Model defined as \\Delta V_i = \\alpha_i \\beta (\\lambda - V_{\\text{total}}).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -204,23 +222,35 @@ window.ATLAS_NOTES = [
             "sym": "R(t)",
             "name": "Memory Retention Proportion",
             "type": "[0, 1]",
-            "desc": "Fraction of information retained in memory after elapsed time t."
+            "desc": "Fraction of information retained in memory after elapsed time t.",
+            "pronunciation": "\"R(t)\" (symbol variable)",
+            "plain_english": "In simple terms: Fraction of information retained in memory after elapsed time t."
           },
           {
             "sym": "t",
             "name": "Elapsed Time",
             "type": "\\text{Days}",
-            "desc": "Time elapsed since initial learning or last review."
+            "desc": "Time elapsed since initial learning or last review.",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Time elapsed since initial learning or last review."
           },
           {
             "sym": "S",
             "name": "Relative Strength of Memory",
             "type": "\\mathbb{R}^+",
-            "desc": "Stability of memory trace, expanded exponentially by spaced repetition intervals."
+            "desc": "Stability of memory trace, expanded exponentially by spaced repetition intervals.",
+            "pronunciation": "\"S\" (Sensation or Stock Price)",
+            "plain_english": "In simple terms: Stability of memory trace, expanded exponentially by spaced repetition intervals."
           }
         ],
         "explanation": "Memory decay is exponential without active review. Reviewing content right before the retrieval boundary flattens the curve, increasing memory stability S.",
-        "code": "retention = math.exp(-t / stability)"
+        "code": "retention = math.exp(-t / stability)",
+        "spoken_reading": "Mathematical equality for Ebbinghaus Forgetting Curve Equation defined as R(t) = e^{-\\frac{t}{S}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Kahneman-Tversky Prospect Theory Value Function",
@@ -230,23 +260,35 @@ window.ATLAS_NOTES = [
             "sym": "x",
             "name": "Objective Outcome Relative to Reference Point",
             "type": "\\mathbb{R}",
-            "desc": "Dollar gain or loss relative to psychological status quo."
+            "desc": "Dollar gain or loss relative to psychological status quo.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: Dollar gain or loss relative to psychological status quo."
           },
           {
             "sym": "\\lambda",
             "name": "Loss Aversion Coefficient",
             "type": "\\mathbb{R}^+",
-            "desc": "Steepness ratio: \\lambda \\approx 2.0 - 2.5 (losses hurt twice as much as equivalent gains feel good)."
+            "desc": "Steepness ratio: \\lambda \\approx 2.0 - 2.5 (losses hurt twice as much as equivalent gains feel good).",
+            "pronunciation": "\"lambda\" (pronounced LAM-duh)",
+            "plain_english": "In simple terms: Steepness ratio: \\lambda \\approx 2.0 - 2.5 (losses hurt twice as much as equivalent gains feel good)."
           },
           {
             "sym": "\\alpha, \\beta",
             "name": "Diminishing Sensitivity Exponents",
             "type": "[0, 1]",
-            "desc": "Concavity for gains, convexity for losses (typically \\approx 0.88)."
+            "desc": "Concavity for gains, convexity for losses (typically \\approx 0.88).",
+            "pronunciation": "\"alpha\" (pronounced AL-fuh)",
+            "plain_english": "In simple terms: Concavity for gains, convexity for losses (typically \\approx 0.88)."
           }
         ],
         "explanation": "Core behavioral economics formulation. Proves that humans are risk-averse in the domain of gains and risk-seeking in the domain of losses.",
-        "code": "value = (x ** 0.88) if x >= 0 else (-2.25 * ((-x) ** 0.88))"
+        "code": "value = (x ** 0.88) if x >= 0 else (-2.25 * ((-x) ** 0.88))",
+        "spoken_reading": "Mathematical equality for Kahneman-Tversky Prospect Theory Value Function defined as v(x) = \\begin{cases} x^\\alpha & \\text{if } x \\ge 0 \\quad (\\text{Gains}) \\\\ -\\lambda (-x)^\\beta & \\text{if } x < 0 \\quad (\\text{Losses}) \\end{cases}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Weber-Fechner Law of Psychophysical Sensation",
@@ -256,28 +298,42 @@ window.ATLAS_NOTES = [
             "sym": "S",
             "name": "Subjective Sensation Magnitude",
             "type": "\\mathbb{R}",
-            "desc": "Perceived psychological intensity experienced by the human observer."
+            "desc": "Perceived psychological intensity experienced by the human observer.",
+            "pronunciation": "\"S\" (Sensation or Stock Price)",
+            "plain_english": "In simple terms: Perceived psychological intensity experienced by the human observer."
           },
           {
             "sym": "I",
             "name": "Physical Stimulus Intensity",
             "type": "\\mathbb{R}^+",
-            "desc": "Objective physical measure (e.g. sound pressure, light luminance, weight)."
+            "desc": "Objective physical measure (e.g. sound pressure, light luminance, weight).",
+            "pronunciation": "\"I\" (symbol variable)",
+            "plain_english": "In simple terms: Objective physical measure (e.g. sound pressure, light luminance, weight)."
           },
           {
             "sym": "I_0",
             "name": "Sensory Threshold (Absolute Limen)",
             "type": "\\mathbb{R}^+",
-            "desc": "Minimum physical intensity detectable at chance level (50% detection)."
+            "desc": "Minimum physical intensity detectable at chance level (50% detection).",
+            "pronunciation": "\"I_0\" (symbol variable)",
+            "plain_english": "In simple terms: Minimum physical intensity detectable at chance level (50% detection)."
           },
           {
             "sym": "k_W",
             "name": "Weber Fraction Constant",
             "type": "\\mathbb{R}^+",
-            "desc": "Constant ratio of just-noticeable difference (JND) to baseline intensity."
+            "desc": "Constant ratio of just-noticeable difference (JND) to baseline intensity.",
+            "pronunciation": "\"k_W\" (symbol variable)",
+            "plain_english": "In simple terms: Constant ratio of just-noticeable difference (JND) to baseline intensity."
           }
         ],
-        "intuition": "Human sensory perception scales logarithmically rather than linearly. Doubling the perceived loudness or brightness requires an exponential multiplication of physical power. Also governs perceived price changes and UX friction."
+        "intuition": "Human sensory perception scales logarithmically rather than linearly. Doubling the perceived loudness or brightness requires an exponential multiplication of physical power. Also governs perceived price changes and UX friction.",
+        "spoken_reading": "Subjective sensation S equals constant k times the natural logarithm of physical stimulus intensity I divided by threshold I zero.",
+        "step_by_step": [
+          "1. Physical intensity (I) increases exponentially (multiplying by 2, 4, 8...).",
+          "2. Human perception (S) grows only by addition (step 1, step 2, step 3...).",
+          "3. This explains why adding $10 to a $20 meal feels huge, but adding $10 to a $10,000 car is imperceptible."
+        ]
       },
       {
         "name": "Signal Detection Theory (SDT Sensitivity Index d')",
@@ -287,28 +343,42 @@ window.ATLAS_NOTES = [
             "sym": "d'",
             "name": "Discriminability Index (Sensitivity)",
             "type": "\\mathbb{R}",
-            "desc": "Observer's intrinsic perceptual ability to distinguish true signals from background noise."
+            "desc": "Observer's intrinsic perceptual ability to distinguish true signals from background noise.",
+            "pronunciation": "\"d\" (Dimension or Differential)",
+            "plain_english": "In simple terms: Observer's intrinsic perceptual ability to distinguish true signals from background noise."
           },
           {
             "sym": "Z",
             "name": "Standard Normal Inverse CDF",
             "type": "\\Phi^{-1}",
-            "desc": "Quantile conversion transforming response rates to normal distribution z-scores."
+            "desc": "Quantile conversion transforming response rates to normal distribution z-scores.",
+            "pronunciation": "\"Z\" (symbol variable)",
+            "plain_english": "In simple terms: Quantile conversion transforming response rates to normal distribution z-scores."
           },
           {
             "sym": "\\text{Hit Rate}",
             "name": "Probability of True Positive Detection",
             "type": "[0, 1]",
-            "desc": "P(\"Signal\" \\mid Signal Present)."
+            "desc": "P(\"Signal\" \\mid Signal Present).",
+            "pronunciation": "\"\\text{Hit Rate}\" (symbol variable)",
+            "plain_english": "In simple terms: P(\"Signal\" \\mid Signal Present)."
           },
           {
             "sym": "\\text{False Alarm Rate}",
             "name": "Probability of False Positive Alarm",
             "type": "[0, 1]",
-            "desc": "P(\"Signal\" \\mid Noise Alone)."
+            "desc": "P(\"Signal\" \\mid Noise Alone).",
+            "pronunciation": "\"\\text{False Alarm Rate}\" (symbol variable)",
+            "plain_english": "In simple terms: P(\"Signal\" \\mid Noise Alone)."
           }
         ],
-        "intuition": "SDT separates an observer's true sensory competence (d') from their internal response bias (criterion c or \\beta). Used extensively in medical diagnosis, anomaly detection, radar operation, and UX cognitive load analysis."
+        "intuition": "SDT separates an observer's true sensory competence (d') from their internal response bias (criterion c or \\beta). Used extensively in medical diagnosis, anomaly detection, radar operation, and UX cognitive load analysis.",
+        "spoken_reading": "Sensitivity index d-prime equals standard normal Z score of Hit Rate minus Z score of False Alarm Rate.",
+        "step_by_step": [
+          "1. Calculate how often the observer correctly spots true signals (Hit Rate).",
+          "2. Calculate how often they mistakenly react when only noise is present (False Alarm Rate).",
+          "3. d' measures their genuine ability to tell signal from noise, separating true skill from random guessing or bias."
+        ]
       }
     ],
     "key_takeaways": [
@@ -424,17 +494,27 @@ window.ATLAS_NOTES = [
             "sym": "B_1, B_2",
             "name": "Behavioral Response Rates",
             "type": "\\mathbb{R}^+",
-            "desc": "Rate of choosing action 1 versus action 2."
+            "desc": "Rate of choosing action 1 versus action 2.",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Rate of choosing action 1 versus action 2."
           },
           {
             "sym": "R_1, R_2",
             "name": "Reinforcement Return Rates",
             "type": "\\mathbb{R}^+",
-            "desc": "Frequency or magnitude of reinforcement provided by option 1 versus option 2."
+            "desc": "Frequency or magnitude of reinforcement provided by option 1 versus option 2.",
+            "pronunciation": "\"R_1, R_2\" (symbol variable)",
+            "plain_english": "In simple terms: Frequency or magnitude of reinforcement provided by option 1 versus option 2."
           }
         ],
         "explanation": "Proves that in concurrent schedules of reinforcement, organisms allocate their time and behavior in direct proportion to the relative rewards obtained.",
-        "code": "b1_fraction = r1 / (r1 + r2)"
+        "code": "b1_fraction = r1 / (r1 + r2)",
+        "spoken_reading": "Mathematical equality for Herrnstein's Matching Law defined as \\frac{B_1}{B_1 + B_2} = \\frac{R_1}{R_1 + R_2}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -542,23 +622,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Expectancy}",
             "name": "Effort-to-Performance Belief",
             "type": "[0, 1]",
-            "desc": "Belief that one's effort will result in achieving the target performance level: P(\\text{Performance} | \\text{Effort})."
+            "desc": "Belief that one's effort will result in achieving the target performance level: P(\\text{Performance} | \\text{Effort}).",
+            "pronunciation": "\"\\text{Expectancy}\" (symbol variable)",
+            "plain_english": "In simple terms: Belief that one's effort will result in achieving the target performance level: P(\\text{Performance} | \\text{Effort})."
           },
           {
             "sym": "\\text{Instrumentality}",
             "name": "Performance-to-Reward Belief",
             "type": "[0, 1]",
-            "desc": "Belief that target performance will actually be rewarded: P(\\text{Reward} | \\text{Performance})."
+            "desc": "Belief that target performance will actually be rewarded: P(\\text{Reward} | \\text{Performance}).",
+            "pronunciation": "\"\\text{Instrumentality}\" (symbol variable)",
+            "plain_english": "In simple terms: Belief that target performance will actually be rewarded: P(\\text{Reward} | \\text{Performance})."
           },
           {
             "sym": "\\text{Valence}",
             "name": "Value of Outcome",
             "type": "[-1, 1]",
-            "desc": "Subjective personal importance placed on the expected reward."
+            "desc": "Subjective personal importance placed on the expected reward.",
+            "pronunciation": "\"\\text{Valence}\" (symbol variable)",
+            "plain_english": "In simple terms: Subjective personal importance placed on the expected reward."
           }
         ],
         "explanation": "Multiplicative model of motivation. If any of the three factors is zero (e.g. employee believes performance won't lead to reward), total motivation collapses to zero.",
-        "code": "motivation = expectancy * instrumentality * valence"
+        "code": "motivation = expectancy * instrumentality * valence",
+        "spoken_reading": "Mathematical equality for Vroom's Expectancy Theory of Motivation defined as \\text{Motivation} = \\text{Expectancy} \\times \\text{Instrumentality} \\times \\text{Valence}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -654,23 +746,35 @@ window.ATLAS_NOTES = [
             "sym": "C",
             "name": "Maximum Channel Capacity",
             "type": "\\mathbb{R}^+",
-            "desc": "Maximum rate at which information can be transmitted error-free."
+            "desc": "Maximum rate at which information can be transmitted error-free.",
+            "pronunciation": "\"C\" (symbol variable)",
+            "plain_english": "In simple terms: Maximum rate at which information can be transmitted error-free."
           },
           {
             "sym": "B",
             "name": "Channel Bandwidth",
             "type": "\\text{Hz}",
-            "desc": "Frequency breadth of the communication medium (e.g. text vs video vs in-person)."
+            "desc": "Frequency breadth of the communication medium (e.g. text vs video vs in-person).",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Frequency breadth of the communication medium (e.g. text vs video vs in-person)."
           },
           {
             "sym": "S/N",
             "name": "Signal-to-Noise Ratio",
             "type": "\\mathbb{R}^+",
-            "desc": "Ratio of message signal strength to environmental and cognitive noise."
+            "desc": "Ratio of message signal strength to environmental and cognitive noise.",
+            "pronunciation": "\"S\" (Sensation or Stock Price)",
+            "plain_english": "In simple terms: Ratio of message signal strength to environmental and cognitive noise."
           }
         ],
         "explanation": "Applied to human communication: high-fidelity mediums (face-to-face) offer higher bandwidth B; cognitive distractions and emotional stress introduce noise N that corrupts message fidelity.",
-        "code": "capacity = bandwidth * math.log2(1 + (signal / noise))"
+        "code": "capacity = bandwidth * math.log2(1 + (signal / noise))",
+        "spoken_reading": "Mathematical equality for Shannon-Weaver Channel Communication Capacity defined as C = B \\log_2 \\left( 1 + \\frac{S}{N} \\right) \\quad [\\text{Bits / Second}].",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -769,29 +873,43 @@ window.ATLAS_NOTES = [
             "sym": "F_n",
             "name": "Total Group Effort / Output",
             "type": "\\mathbb{R}^+",
-            "desc": "Aggregate force or productivity of n individuals."
+            "desc": "Aggregate force or productivity of n individuals.",
+            "pronunciation": "\"F_n\" (symbol variable)",
+            "plain_english": "In simple terms: Aggregate force or productivity of n individuals."
           },
           {
             "sym": "F_1",
             "name": "Individual Isolated Capability",
             "type": "\\mathbb{R}^+",
-            "desc": "Productivity of a single person working alone."
+            "desc": "Productivity of a single person working alone.",
+            "pronunciation": "\"F_1\" (symbol variable)",
+            "plain_english": "In simple terms: Productivity of a single person working alone."
           },
           {
             "sym": "n",
             "name": "Team Size",
             "type": "\\mathbb{N}",
-            "desc": "Number of members in working group."
+            "desc": "Number of members in working group.",
+            "pronunciation": "\"n\" (symbol variable)",
+            "plain_english": "In simple terms: Number of members in working group."
           },
           {
             "sym": "\\gamma",
             "name": "Coordination Loss & Social Loafing Parameter",
             "type": "\\mathbb{R}^+",
-            "desc": "Efficiency decay caused by diffusion of responsibility and communication overhead."
+            "desc": "Efficiency decay caused by diffusion of responsibility and communication overhead.",
+            "pronunciation": "\"gamma\" (pronounced GAM-uh)",
+            "plain_english": "In simple terms: Efficiency decay caused by diffusion of responsibility and communication overhead."
           }
         ],
         "explanation": "As team size increases, average individual contribution decreases due to motivation loss (social loafing) and coordination friction.",
-        "code": "group_output = individual_output * (n ** (1 - gamma))"
+        "code": "group_output = individual_output * (n ** (1 - gamma))",
+        "spoken_reading": "Mathematical equality for Ringelmann Effect / Social Loafing Equation defined as F_n = F_1 \\cdot n^{1 - \\gamma} \\quad (\\gamma > 0).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -899,23 +1017,35 @@ window.ATLAS_NOTES = [
             "sym": "P(A)",
             "name": "Observed Task Performance",
             "type": "[0, 1]",
-            "desc": "Efficiency and accuracy on cognitive task."
+            "desc": "Efficiency and accuracy on cognitive task.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Efficiency and accuracy on cognitive task."
           },
           {
             "sym": "A",
             "name": "Physiological / Mental Arousal",
             "type": "\\mathbb{R}^+",
-            "desc": "Stress, alertness, or neurochemical arousal (norepinephrine/dopamine)."
+            "desc": "Stress, alertness, or neurochemical arousal (norepinephrine/dopamine).",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Stress, alertness, or neurochemical arousal (norepinephrine/dopamine)."
           },
           {
             "sym": "A_{\\text{opt}}",
             "name": "Optimal Arousal Level",
             "type": "\\mathbb{R}^+",
-            "desc": "Peak performance sweet spot (lower for complex tasks, higher for simple motor tasks)."
+            "desc": "Peak performance sweet spot (lower for complex tasks, higher for simple motor tasks).",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Peak performance sweet spot (lower for complex tasks, higher for simple motor tasks)."
           }
         ],
         "explanation": "Inverted-U relationship between stress and performance. Under-arousal causes boredom and inattention; over-arousal causes anxiety, tunnel vision, and cognitive choking.",
-        "code": "perf = max_perf * math.exp(-((arousal - opt_arousal)**2) / (2 * sigma**2))"
+        "code": "perf = max_perf * math.exp(-((arousal - opt_arousal)**2) / (2 * sigma**2))",
+        "spoken_reading": "Mathematical equality for Yerkes-Dodson Law of Arousal and Performance defined as P(A) = P_{\\max} \\cdot \\exp\\left( -\\frac{(A - A_{\\text{opt}})^2}{2 \\sigma^2} \\right).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Cs\u00edkszentmih\u00e1lyi Flow Channel Boundary",
@@ -925,23 +1055,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Challenge}",
             "name": "Difficulty of Task",
             "type": "\\mathbb{R}^+",
-            "desc": "Demands placed on subject by environment."
+            "desc": "Demands placed on subject by environment.",
+            "pronunciation": "\"\\text{Challenge}\" (symbol variable)",
+            "plain_english": "In simple terms: Demands placed on subject by environment."
           },
           {
             "sym": "\\text{Skill}",
             "name": "Mastery of Subject",
             "type": "\\mathbb{R}^+",
-            "desc": "Technical competence of practitioner."
+            "desc": "Technical competence of practitioner.",
+            "pronunciation": "\"\\text{Skill}\" (symbol variable)",
+            "plain_english": "In simple terms: Technical competence of practitioner."
           },
           {
             "sym": "\\delta",
             "name": "Flow Channel Tolerance",
             "type": "\\mathbb{R}^+",
-            "desc": "Narrow band where anxiety (Challenge > Skill) and boredom (Skill > Challenge) are avoided."
+            "desc": "Narrow band where anxiety (Challenge > Skill) and boredom (Skill > Challenge) are avoided.",
+            "pronunciation": "\"delta\" (pronounced DEL-tuh)",
+            "plain_english": "In simple terms: Narrow band where anxiety (Challenge > Skill) and boredom (Skill > Challenge) are avoided."
           }
         ],
         "explanation": "When task difficulty matches practitioner ability at the edge of competence, self-consciousness vanishes and deep immersion (flow) emerges.",
-        "code": "in_flow = abs(challenge - skill) <= tolerance"
+        "code": "in_flow = abs(challenge - skill) <= tolerance",
+        "spoken_reading": "Mathematical equality for Cs\u00edkszentmih\u00e1lyi Flow Channel Boundary defined as \\text{Flow State Condition: } |\\text{Challenge Level} - \\text{Skill Level}| < \\delta.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1041,17 +1183,27 @@ window.ATLAS_NOTES = [
             "sym": "F_{\\text{driving}}",
             "name": "Driving Forces for Change",
             "type": "\\mathbb{R}^+",
-            "desc": "Pressures pushing towards new state (e.g. market competition, new technology)."
+            "desc": "Pressures pushing towards new state (e.g. market competition, new technology).",
+            "pronunciation": "\"F_{\\text{driving}}\" (symbol variable)",
+            "plain_english": "In simple terms: Pressures pushing towards new state (e.g. market competition, new technology)."
           },
           {
             "sym": "F_{\\text{restraining}}",
             "name": "Restraining Forces against Change",
             "type": "\\mathbb{R}^+",
-            "desc": "Barriers opposing change (e.g. employee fear, habit inertia, switching costs)."
+            "desc": "Barriers opposing change (e.g. employee fear, habit inertia, switching costs).",
+            "pronunciation": "\"F_{\\text{restraining}}\" (symbol variable)",
+            "plain_english": "In simple terms: Barriers opposing change (e.g. employee fear, habit inertia, switching costs)."
           }
         ],
         "explanation": "Successful change management focuses on reducing restraining friction forces rather than simply pushing driving forces, which often provokes equal and opposite psychological resistance.",
-        "code": "net_force = sum(driving_forces) - sum(restraining_forces)"
+        "code": "net_force = sum(driving_forces) - sum(restraining_forces)",
+        "spoken_reading": "Mathematical equality for Lewin's Force Field Analysis Net Equilibrium defined as \\Delta \\text{Change} \\propto \\sum_{i} F_{\\text{driving}, i} - \\sum_{j} F_{\\text{restraining}, j}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1151,23 +1303,35 @@ window.ATLAS_NOTES = [
             "sym": "A",
             "name": "External Activating Event",
             "type": "\\text{Event}",
-            "desc": "Objective reality or stressor (e.g., code deployment failed)."
+            "desc": "Objective reality or stressor (e.g., code deployment failed).",
+            "pronunciation": "\"A\" (Matrix A or Attention Score)",
+            "plain_english": "In simple terms: Objective reality or stressor (e.g., code deployment failed)."
           },
           {
             "sym": "B",
             "name": "Cognitive Belief / Interpretation",
             "type": "\\text{Schema}",
-            "desc": "Internal narrative and cognitive distortions (e.g., 'I am an incompetent engineer')."
+            "desc": "Internal narrative and cognitive distortions (e.g., 'I am an incompetent engineer').",
+            "pronunciation": "\"B\" (Matrix B or Batch Size)",
+            "plain_english": "In simple terms: Internal narrative and cognitive distortions (e.g., 'I am an incompetent engineer')."
           },
           {
             "sym": "C",
             "name": "Emotional and Behavioral Consequence",
             "type": "\\text{Affect}",
-            "desc": "Resulting state: despair vs constructive problem-solving."
+            "desc": "Resulting state: despair vs constructive problem-solving.",
+            "pronunciation": "\"C\" (symbol variable)",
+            "plain_english": "In simple terms: Resulting state: despair vs constructive problem-solving."
           }
         ],
         "explanation": "Events do not cause emotional distress directly; the interpretive belief system B produces the consequence C. Disputing (D) irrational beliefs transforms emotional outcomes.",
-        "code": "# Cognitive reframing: change B from catastrophizing to objective appraisal"
+        "code": "# Cognitive reframing: change B from catastrophizing to objective appraisal",
+        "spoken_reading": "Mathematical equality for Ellis CBT Rational Emotive ABC Model defined as A (\\text{Activating Event}) \\longrightarrow B (\\text{Beliefs / Self-Talk}) \\longrightarrow C (\\text{Consequential Emotion}).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [

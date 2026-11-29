@@ -8,7 +8,9 @@
  * - Production Pitfalls & High-Stakes Mistakes to Avoid
  * - Step-by-Step Deep-Dive Subsections with Formatted Code
  * - Mathematical & Algorithmic Formulations with KaTeX
- * - 4-Column Variable & Symbol Legend Breakdown Tables
+ * - How to Say/Read Each Formula Out Loud (Spoken Phonetics)
+ * - Step-by-Step Mathematical & Algorithmic Calculation Logic
+ * - 5-Column Variable & Symbol Legend Breakdown Tables with Pronunciations
  * - Mastery Objectives Checklist
  */
 (function() {
@@ -45,7 +47,12 @@
       var matchFormula = (ch.formulas || []).some(function(f) {
         return f.name.toLowerCase().indexOf(q) >= 0 ||
                (f.intuition || '').toLowerCase().indexOf(q) >= 0 ||
-               (f.characters || []).some(function(c) { return (c.name || '').toLowerCase().indexOf(q) >= 0 || (c.sym || '').toLowerCase().indexOf(q) >= 0; });
+               (f.spoken_reading || '').toLowerCase().indexOf(q) >= 0 ||
+               (f.characters || []).some(function(c) {
+                 return (c.name || '').toLowerCase().indexOf(q) >= 0 ||
+                        (c.sym || '').toLowerCase().indexOf(q) >= 0 ||
+                        (c.pronunciation || '').toLowerCase().indexOf(q) >= 0;
+               });
       });
       var matchTopics = (ch.deep_dive_topics || []).some(function(t) {
         return t.title.toLowerCase().indexOf(q) >= 0 ||
@@ -234,16 +241,16 @@
           html.push('      </div>');
         }
 
-        html.push('    </div>'); // /notes-topic-module-card
+        html.push('    </div>');
       });
 
       html.push('  </section>');
     }
 
-    // Mathematical Formulations Section
+    // Mathematical Formulations Section with Spoken Pronunciation & Step-by-Step Logic
     if (ch.formulas && ch.formulas.length > 0) {
       html.push('  <section class="notes-formulas-section">');
-      html.push('    <h2 class="notes-section-subtitle">Mathematical & Algorithmic Formulations</h2>');
+      html.push('    <h2 class="notes-section-subtitle">Mathematical & Algorithmic Formulations (With Pronunciation & Logic)</h2>');
 
       ch.formulas.forEach(function(f, idx) {
         html.push('    <div class="notes-formula-card">');
@@ -257,16 +264,40 @@
         html.push('        <div class="katex-eq" data-tex="' + escapeAttr(f.tex) + '">\\[ ' + f.tex + ' \\]</div>');
         html.push('      </div>');
 
-        // Character / Symbol Breakdown Table
+        // How to Say / Read this formula out loud
+        if (f.spoken_reading) {
+          html.push('      <div class="notes-spoken-box">');
+          html.push('        <div class="notes-spoken-label">');
+          html.push('          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>');
+          html.push('          <span>HOW TO SAY / READ THIS FORMULA OUT LOUD:</span>');
+          html.push('        </div>');
+          html.push('        <p class="notes-spoken-text">"' + escapeHtml(f.spoken_reading) + '"</p>');
+          html.push('      </div>');
+        }
+
+        // Step-by-Step Calculation Logic
+        if (f.step_by_step && f.step_by_step.length > 0) {
+          html.push('      <div class="notes-steps-box">');
+          html.push('        <div class="notes-steps-title">🔍 Step-by-Step Mathematical &amp; Algorithmic Logic:</div>');
+          html.push('        <ol class="notes-steps-list">');
+          f.step_by_step.forEach(function(st) {
+            html.push('          <li>' + escapeHtml(st) + '</li>');
+          });
+          html.push('        </ol>');
+          html.push('      </div>');
+        }
+
+        // Character / Symbol Breakdown Table with Spoken Word / Phonetic Pronunciation
         if (f.characters && f.characters.length > 0) {
           html.push('      <div class="notes-table-wrap">');
           html.push('        <table class="notes-character-table">');
           html.push('          <thead>');
           html.push('            <tr>');
-          html.push('              <th style="width: 14%;">Symbol</th>');
-          html.push('              <th style="width: 26%;">Character / Variable Name</th>');
-          html.push('              <th style="width: 18%;">Mathematical Type</th>');
-          html.push('              <th style="width: 42%;">Operational Explanation & Intuition</th>');
+          html.push('              <th style="width: 12%;">Symbol</th>');
+          html.push('              <th style="width: 22%;">Spoken Word / Phonetic</th>');
+          html.push('              <th style="width: 20%;">Variable / Role Name</th>');
+          html.push('              <th style="width: 14%;">Math Type</th>');
+          html.push('              <th style="width: 32%;">Explanation &amp; Physical Role</th>');
           html.push('            </tr>');
           html.push('          </thead>');
           html.push('          <tbody>');
@@ -278,6 +309,7 @@
 
             html.push('            <tr>');
             html.push('              <td class="sym-cell"><span class="katex-inline" data-tex="' + escapeAttr(c.sym) + '">\\(' + c.sym + '\\)</span></td>');
+            html.push('              <td class="pron-cell"><span class="pron-badge">' + escapeHtml(c.pronunciation || "symbol") + '</span></td>');
             html.push('              <td class="name-cell"><strong>' + escapeHtml(c.name) + '</strong></td>');
             html.push('              <td class="type-cell">' + typeHtml + '</td>');
             html.push('              <td class="desc-cell">' + escapeHtml(c.desc) + '</td>');
@@ -290,7 +322,7 @@
 
         if (f.intuition) {
           html.push('      <div class="notes-formula-intuition">');
-          html.push('        <strong>Formula Intuition & Physical Meaning:</strong> ' + escapeHtml(f.intuition));
+          html.push('        <strong>Formula Intuition &amp; Physical Meaning:</strong> ' + escapeHtml(f.intuition));
           html.push('      </div>');
         }
 
@@ -362,14 +394,8 @@
       ch.deep_dive_topics.forEach(function(t, idx) {
         lines.push('### 1.' + (idx + 1) + ' ' + t.title);
         lines.push('');
-        if (t.lead) {
-          lines.push(t.lead);
-          lines.push('');
-        }
-        if (t.why_it_matters) {
-          lines.push('> **Production Relevance:** ' + t.why_it_matters);
-          lines.push('');
-        }
+        if (t.lead) { lines.push(t.lead); lines.push(''); }
+        if (t.why_it_matters) { lines.push('> **Production Relevance:** ' + t.why_it_matters); lines.push(''); }
         if (t.key_ideas && t.key_ideas.length > 0) {
           lines.push('#### Key Principles:');
           t.key_ideas.forEach(function(ki) { lines.push('- ' + ki); });
@@ -417,11 +443,20 @@
         lines.push(f.tex);
         lines.push('$$');
         lines.push('');
+        if (f.spoken_reading) {
+          lines.push('> **How to read out loud:** "' + f.spoken_reading + '"');
+          lines.push('');
+        }
+        if (f.step_by_step && f.step_by_step.length > 0) {
+          lines.push('**Step-by-Step Logic:**');
+          f.step_by_step.forEach(function(st) { lines.push('- ' + st); });
+          lines.push('');
+        }
         if (f.characters && f.characters.length > 0) {
-          lines.push('| Symbol | Variable Name | Type | Description |');
-          lines.push('| :--- | :--- | :--- | :--- |');
+          lines.push('| Symbol | Spoken Word / Phonetic | Variable Name | Type | Description |');
+          lines.push('| :--- | :--- | :--- | :--- | :--- |');
           f.characters.forEach(function(c) {
-            lines.push('| `' + c.sym + '` | ' + c.name + ' | `' + (c.type || '-') + '` | ' + c.desc.replace(/\|/g, '\\|') + ' |');
+            lines.push('| `' + c.sym + '` | ' + (c.pronunciation || '-') + ' | ' + c.name + ' | `' + (c.type || '-') + '` | ' + c.desc.replace(/\|/g, '\\|') + ' |');
           });
           lines.push('');
         }
@@ -511,11 +546,20 @@
           lines.push(f.tex);
           lines.push('$$');
           lines.push('');
+          if (f.spoken_reading) {
+            lines.push('> **How to read out loud:** "' + f.spoken_reading + '"');
+            lines.push('');
+          }
+          if (f.step_by_step && f.step_by_step.length > 0) {
+            lines.push('**Step-by-Step Logic:**');
+            f.step_by_step.forEach(function(st) { lines.push('- ' + st); });
+            lines.push('');
+          }
           if (f.characters && f.characters.length > 0) {
-            lines.push('| Symbol | Variable Name | Type | Description |');
-            lines.push('| :--- | :--- | :--- | :--- |');
+            lines.push('| Symbol | Spoken Word / Phonetic | Variable Name | Type | Description |');
+            lines.push('| :--- | :--- | :--- | :--- | :--- |');
             f.characters.forEach(function(c) {
-              lines.push('| `' + c.sym + '` | ' + c.name + ' | `' + (c.type || '-') + '` | ' + c.desc.replace(/\|/g, '\\|') + ' |');
+              lines.push('| `' + c.sym + '` | ' + (c.pronunciation || '-') + ' | ' + c.name + ' | `' + (c.type || '-') + '` | ' + c.desc.replace(/\|/g, '\\|') + ' |');
             });
             lines.push('');
           }
@@ -551,7 +595,7 @@
   function formatProse(text) {
     if (!text) return "";
     
-    // 1. Extract triple-backtick code blocks first so they do not get mangled
+    // 1. Extract triple-backtick code blocks first
     var codeBlocks = [];
     var processed = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, function(match, lang, code) {
       var placeholder = "___CODE_BLOCK_" + codeBlocks.length + "___";

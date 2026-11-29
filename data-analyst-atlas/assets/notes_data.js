@@ -1,4 +1,4 @@
-/* Data Analyst Atlas — Complete Distributable Master Notes & Comprehensive Study Guide */
+/* Data Analyst Atlas — Complete Distributable Master Notes with Spoken Formulas & Character Guides */
 window.ATLAS_NOTES = [
   {
     "id": "statistics",
@@ -14,29 +14,43 @@ window.ATLAS_NOTES = [
             "sym": "\\sigma",
             "name": "Population Standard Deviation",
             "type": "\\mathbb{R}^+",
-            "desc": "True dispersion metric across entire census."
+            "desc": "True dispersion metric across entire census.",
+            "pronunciation": "\"sigma\" (pronounced SIG-muh)",
+            "plain_english": "In simple terms: True dispersion metric across entire census."
           },
           {
             "sym": "s",
             "name": "Sample Standard Deviation",
             "type": "\\mathbb{R}^+",
-            "desc": "Unbiased estimator of dispersion computed from sample data."
+            "desc": "Unbiased estimator of dispersion computed from sample data.",
+            "pronunciation": "\"s\" (symbol variable)",
+            "plain_english": "In simple terms: Unbiased estimator of dispersion computed from sample data."
           },
           {
             "sym": "\\mu, \\bar{x}",
             "name": "Population Mean and Sample Mean",
             "type": "\\mathbb{R}",
-            "desc": "Arithmetic centers of distributions."
+            "desc": "Arithmetic centers of distributions.",
+            "pronunciation": "\"mu\" (pronounced MYOO)",
+            "plain_english": "In simple terms: Arithmetic centers of distributions."
           },
           {
             "sym": "n - 1",
             "name": "Bessel's Correction Degrees of Freedom",
             "type": "\\mathbb{N}",
-            "desc": "Corrects for downward bias caused by using sample mean \\bar{x} instead of true population mean \\mu."
+            "desc": "Corrects for downward bias caused by using sample mean \\bar{x} instead of true population mean \\mu.",
+            "pronunciation": "\"n - 1\" (symbol variable)",
+            "plain_english": "In simple terms: Corrects for downward bias caused by using sample mean \\bar{x} instead of true population mean \\mu."
           }
         ],
         "explanation": "Standard deviation measures the average distance of data points from the mean. Without dividing by n-1 in sample calculations, sample variance consistently underestimates population spread.",
-        "code": "sample_std = np.std(data, ddof=1)"
+        "code": "sample_std = np.std(data, ddof=1)",
+        "spoken_reading": "Mathematical equality for Population vs. Sample Variance & Standard Deviation defined as \\sigma = \\sqrt{\\frac{\\sum_{i=1}^N (x_i - \\mu)^2}{N}}, \\quad s = \\sqrt{\\frac{\\sum_{i=1}^n (x_i - \\bar{x})^2}{n - 1}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Standard Normal Z-Score Transformation",
@@ -46,17 +60,27 @@ window.ATLAS_NOTES = [
             "sym": "Z",
             "name": "Standardized Score",
             "type": "\\mathbb{R}",
-            "desc": "Number of standard deviations a data point lies above or below the distribution mean."
+            "desc": "Number of standard deviations a data point lies above or below the distribution mean.",
+            "pronunciation": "\"Z\" (symbol variable)",
+            "plain_english": "In simple terms: Number of standard deviations a data point lies above or below the distribution mean."
           },
           {
             "sym": "x",
             "name": "Observed Data Point",
             "type": "\\mathbb{R}",
-            "desc": "Raw measurement value."
+            "desc": "Raw measurement value.",
+            "pronunciation": "\"x\" (Input Feature Vector or Token)",
+            "plain_english": "In simple terms: Raw measurement value."
           }
         ],
         "explanation": "Standardizes heterogeneous metrics into a standard normal \\mathcal{N}(0, 1) scale. Observations with |Z| > 3 are standard statistical outlier candidates.",
-        "code": "z_scores = (x - x.mean()) / x.std(ddof=1)"
+        "code": "z_scores = (x - x.mean()) / x.std(ddof=1)",
+        "spoken_reading": "Mathematical equality for Standard Normal Z-Score Transformation defined as Z = \\frac{x - \\mu}{\\sigma}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Bayes' Theorem for Diagnostic & Business Inference",
@@ -66,28 +90,43 @@ window.ATLAS_NOTES = [
             "sym": "P(A \\mid B)",
             "name": "Posterior Probability",
             "type": "[0, 1]",
-            "desc": "Probability of event A occurring given observed evidence B."
+            "desc": "Probability of event A occurring given observed evidence B.",
+            "pronunciation": "\"given / conditioned on\" (pronounced GIV-un)",
+            "plain_english": "In simple terms: Probability of event A occurring given observed evidence B."
           },
           {
             "sym": "P(B \\mid A)",
             "name": "Likelihood Function",
             "type": "[0, 1]",
-            "desc": "Probability of observing evidence B given hypothesis A is true."
+            "desc": "Probability of observing evidence B given hypothesis A is true.",
+            "pronunciation": "\"given / conditioned on\" (pronounced GIV-un)",
+            "plain_english": "In simple terms: Probability of observing evidence B given hypothesis A is true."
           },
           {
             "sym": "P(A)",
             "name": "Prior Probability",
             "type": "[0, 1]",
-            "desc": "Baseline probability of hypothesis A before observing evidence."
+            "desc": "Baseline probability of hypothesis A before observing evidence.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Baseline probability of hypothesis A before observing evidence."
           },
           {
             "sym": "P(B)",
             "name": "Marginal Likelihood",
             "type": "[0, 1]",
-            "desc": "Total evidence normalizing constant across all hypotheses."
+            "desc": "Total evidence normalizing constant across all hypotheses.",
+            "pronunciation": "\"P\" (Probability)",
+            "plain_english": "In simple terms: Total evidence normalizing constant across all hypotheses."
           }
         ],
-        "intuition": "Bayes' theorem calculates updated beliefs when observing customer churn or transactional signals, preventing the base-rate fallacy where analysts overestimate effects without considering natural prior frequencies."
+        "intuition": "Bayes' theorem calculates updated beliefs when observing customer churn or transactional signals, preventing the base-rate fallacy where analysts overestimate effects without considering natural prior frequencies.",
+        "spoken_reading": "Probability of A given B equals the probability of B given A times the probability of A, divided by the total probability of B.",
+        "step_by_step": [
+          "1. P(A) is what you believed before seeing evidence (the Prior).",
+          "2. P(B|A) is how likely you would observe this evidence if your belief was true (the Likelihood).",
+          "3. P(B) is the total probability of observing this evidence under all scenarios.",
+          "4. P(A|B) is your updated, realistic belief after observing the evidence (the Posterior)."
+        ]
       },
       {
         "name": "Pearson's Chi-Square Test of Independence (\\chi^2)",
@@ -97,28 +136,42 @@ window.ATLAS_NOTES = [
             "sym": "O_{ij}",
             "name": "Observed Frequency Count",
             "type": "\\mathbb{N}_0",
-            "desc": "Actual number of observations in row i and column j of contingency table."
+            "desc": "Actual number of observations in row i and column j of contingency table.",
+            "pronunciation": "\"O_{ij}\" (symbol variable)",
+            "plain_english": "In simple terms: Actual number of observations in row i and column j of contingency table."
           },
           {
             "sym": "E_{ij}",
             "name": "Expected Frequency Count",
             "type": "\\mathbb{R}^+",
-            "desc": "Theoretical frequency under the null hypothesis of independence."
+            "desc": "Theoretical frequency under the null hypothesis of independence.",
+            "pronunciation": "\"E_{ij}\" (symbol variable)",
+            "plain_english": "In simple terms: Theoretical frequency under the null hypothesis of independence."
           },
           {
             "sym": "R_i, C_j",
             "name": "Row and Column Marginal Totals",
             "type": "\\mathbb{N}_0",
-            "desc": "Sum of counts in row i and column j respectively."
+            "desc": "Sum of counts in row i and column j respectively.",
+            "pronunciation": "\"R_i, C_j\" (symbol variable)",
+            "plain_english": "In simple terms: Sum of counts in row i and column j respectively."
           },
           {
             "sym": "N",
             "name": "Total Sample Size",
             "type": "\\mathbb{N}",
-            "desc": "Total count of all observations across all table cells."
+            "desc": "Total count of all observations across all table cells.",
+            "pronunciation": "\"N\" (Sample Size or Sequence Length)",
+            "plain_english": "In simple terms: Total count of all observations across all table cells."
           }
         ],
-        "intuition": "Measures whether two categorical variables (e.g. user subscription tier vs. churn status) are statistically independent. Large \\chi^2 values relative to the critical threshold reject independence."
+        "intuition": "Measures whether two categorical variables (e.g. user subscription tier vs. churn status) are statistically independent. Large \\chi^2 values relative to the critical threshold reject independence.",
+        "spoken_reading": "Mathematical equality for Pearson's Chi-Square Test of Independence (\\chi^2) defined as \\chi^2 = \\sum_{i=1}^{r} \\sum_{j=1}^{c} \\frac{(O_{ij} - E_{ij})^2}{E_{ij}}, \\quad E_{ij} = \\frac{R_i \\cdot C_j}{N}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -264,23 +317,35 @@ window.ATLAS_NOTES = [
             "sym": "V_{\\text{final}}",
             "name": "Ending Period Value",
             "type": "\\$",
-            "desc": "Final balance or metric value."
+            "desc": "Final balance or metric value.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Final balance or metric value."
           },
           {
             "sym": "V_{\\text{begin}}",
             "name": "Beginning Period Value",
             "type": "\\$",
-            "desc": "Initial starting baseline value."
+            "desc": "Initial starting baseline value.",
+            "pronunciation": "\"V\" (Value Matrix or Vector)",
+            "plain_english": "In simple terms: Initial starting baseline value."
           },
           {
             "sym": "n",
             "name": "Compounding Periods / Years",
             "type": "\\mathbb{N}",
-            "desc": "Number of years elapsed."
+            "desc": "Number of years elapsed.",
+            "pronunciation": "\"n\" (symbol variable)",
+            "plain_english": "In simple terms: Number of years elapsed."
           }
         ],
         "explanation": "Smoothes out erratic year-over-year fluctuations to provide a single annualized compound growth rate.",
-        "code": "= (Ending_Value / Beginning_Value) ^ (1 / Years) - 1"
+        "code": "= (Ending_Value / Beginning_Value) ^ (1 / Years) - 1",
+        "spoken_reading": "Mathematical equality for Compound Annual Growth Rate (CAGR) defined as \\text{CAGR} = \\left( \\frac{V_{\\text{final}}}{V_{\\text{begin}}} \\right)^{\\frac{1}{n}} - 1.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       },
       {
         "name": "Net Present Value (NPV)",
@@ -290,23 +355,35 @@ window.ATLAS_NOTES = [
             "sym": "C_t",
             "name": "Cash Inflow at Period t",
             "type": "\\$",
-            "desc": "Future cash flow generated in year t."
+            "desc": "Future cash flow generated in year t.",
+            "pronunciation": "\"C_t\" (symbol variable)",
+            "plain_english": "In simple terms: Future cash flow generated in year t."
           },
           {
             "sym": "r",
             "name": "Discount Rate / WACC",
             "type": "[0, 1]",
-            "desc": "Hurdle rate reflecting cost of capital and investment risk."
+            "desc": "Hurdle rate reflecting cost of capital and investment risk.",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Hurdle rate reflecting cost of capital and investment risk."
           },
           {
             "sym": "C_0",
             "name": "Initial Capital Outlay",
             "type": "\\$",
-            "desc": "Initial upfront investment cost."
+            "desc": "Initial upfront investment cost.",
+            "pronunciation": "\"C_0\" (symbol variable)",
+            "plain_english": "In simple terms: Initial upfront investment cost."
           }
         ],
         "explanation": "Discounts future projected cash flows to present value. A project with NPV > 0 adds net enterprise value.",
-        "code": "= NPV(rate, cash_flows_range) - initial_investment"
+        "code": "= NPV(rate, cash_flows_range) - initial_investment",
+        "spoken_reading": "Mathematical equality for Net Present Value (NPV) defined as \\text{NPV} = \\sum_{t=0}^n \\frac{C_t}{(1 + r)^t} - C_0.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -572,17 +649,27 @@ window.ATLAS_NOTES = [
             "sym": "k",
             "name": "Partition Key",
             "type": "\\text{Identifier}",
-            "desc": "Column grouping boundaries (e.g. customer_id, region)."
+            "desc": "Column grouping boundaries (e.g. customer_id, region).",
+            "pronunciation": "\"k\" (symbol variable)",
+            "plain_english": "In simple terms: Column grouping boundaries (e.g. customer_id, region)."
           },
           {
             "sym": "t",
             "name": "Ordering Timestamp / Sequence",
             "type": "\\text{Timestamp}",
-            "desc": "Chronological sort order within partition."
+            "desc": "Chronological sort order within partition.",
+            "pronunciation": "\"t\" (Time step, Horizon, or Transpose)",
+            "plain_english": "In simple terms: Chronological sort order within partition."
           }
         ],
         "explanation": "Calculates running cumulative metrics dynamically without expensive self-joins or correlated subqueries.",
-        "code": "SELECT customer_id, date, amount, SUM(amount) OVER (PARTITION BY customer_id ORDER BY date) AS cumulative_spend FROM orders;"
+        "code": "SELECT customer_id, date, amount, SUM(amount) OVER (PARTITION BY customer_id ORDER BY date) AS cumulative_spend FROM orders;",
+        "spoken_reading": "Mathematical equality for Cumulative Running Total via Window Specification defined as \\text{RunningSum}_i = \\sum_{j=1}^i V_j \\quad \\Longleftrightarrow \\quad \\text{SUM}(V) \\text{ OVER } (\\text{PARTITION BY } k \\text{ ORDER BY } t \\text{ ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW}).",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -732,23 +819,35 @@ window.ATLAS_NOTES = [
             "sym": "Q_1",
             "name": "First Quartile (25th Percentile)",
             "type": "\\mathbb{R}",
-            "desc": "Value below which 25% of observations fall."
+            "desc": "Value below which 25% of observations fall.",
+            "pronunciation": "\"Q\" (Query Matrix or Vector)",
+            "plain_english": "In simple terms: Value below which 25% of observations fall."
           },
           {
             "sym": "Q_3",
             "name": "Third Quartile (75th Percentile)",
             "type": "\\mathbb{R}",
-            "desc": "Value below which 75% of observations fall."
+            "desc": "Value below which 75% of observations fall.",
+            "pronunciation": "\"Q\" (Query Matrix or Vector)",
+            "plain_english": "In simple terms: Value below which 75% of observations fall."
           },
           {
             "sym": "\\text{IQR}",
             "name": "Interquartile Range",
             "type": "\\mathbb{R}^+",
-            "desc": "Middle 50% spread of the data."
+            "desc": "Middle 50% spread of the data.",
+            "pronunciation": "\"\\text{IQR}\" (symbol variable)",
+            "plain_english": "In simple terms: Middle 50% spread of the data."
           }
         ],
         "explanation": "Tukey's IQR method identifies non-parametric outliers robustly, without assuming data normality.",
-        "code": "q1, q3 = df['col'].quantile([0.25, 0.75])\niqr = q3 - q1\noutliers = df[(df['col'] < q1 - 1.5 * iqr) | (df['col'] > q3 + 1.5 * iqr)]"
+        "code": "q1, q3 = df['col'].quantile([0.25, 0.75])\niqr = q3 - q1\noutliers = df[(df['col'] < q1 - 1.5 * iqr) | (df['col'] > q3 + 1.5 * iqr)]",
+        "spoken_reading": "Mathematical equality for Interquartile Range (IQR) Outlier Fences defined as \\text{IQR} = Q_3 - Q_1, \\quad \\text{Lower Fence} = Q_1 - 1.5 \\times \\text{IQR}, \\quad \\text{Upper Fence} = Q_3 + 1.5 \\times \\text{IQR}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1002,17 +1101,27 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Lev}(s_1, s_2)",
             "name": "Levenshtein Edit Distance",
             "type": "\\mathbb{N}",
-            "desc": "Minimum single-character insertions, deletions, or substitutions to transform s_1 to s_2."
+            "desc": "Minimum single-character insertions, deletions, or substitutions to transform s_1 to s_2.",
+            "pronunciation": "\"\\text{Lev}(s_1, s_2)\" (symbol variable)",
+            "plain_english": "In simple terms: Minimum single-character insertions, deletions, or substitutions to transform s_1 to s_2."
           },
           {
             "sym": "|s_1|, |s_2|",
             "name": "String Lengths",
             "type": "\\mathbb{N}",
-            "desc": "Character counts of candidate strings."
+            "desc": "Character counts of candidate strings.",
+            "pronunciation": "\"|s_1|, |s_2|\" (symbol variable)",
+            "plain_english": "In simple terms: Character counts of candidate strings."
           }
         ],
         "explanation": "Standard metric for fuzzy string matching, entity deduplication, and customer name standardization.",
-        "code": "similarity = 1.0 - (levenshtein_distance(s1, s2) / max(len(s1), len(s2)))"
+        "code": "similarity = 1.0 - (levenshtein_distance(s1, s2) / max(len(s1), len(s2)))",
+        "spoken_reading": "Mathematical equality for Normalized Levenshtein String Similarity defined as \\text{Sim}(s_1, s_2) = 1 - \\frac{\\text{Lev}(s_1, s_2)}{\\max(|s_1|, |s_2|)}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1307,17 +1416,27 @@ window.ATLAS_NOTES = [
             "sym": "r",
             "name": "Linear Correlation Coefficient",
             "type": "[-1, 1]",
-            "desc": "Measures strength and direction of linear relationship between variables x and y."
+            "desc": "Measures strength and direction of linear relationship between variables x and y.",
+            "pronunciation": "\"r\" (Rank or Return rate)",
+            "plain_english": "In simple terms: Measures strength and direction of linear relationship between variables x and y."
           },
           {
             "sym": "\\bar{x}, \\bar{y}",
             "name": "Sample Means",
             "type": "\\mathbb{R}",
-            "desc": "Center of respective variables."
+            "desc": "Center of respective variables.",
+            "pronunciation": "\"\\bar{x}, \\bar{y}\" (symbol variable)",
+            "plain_english": "In simple terms: Center of respective variables."
           }
         ],
         "explanation": "Measures linear co-movement. Anscombe's Quartet demonstrates that datasets with identical r can exhibit completely different non-linear structures.",
-        "code": "r = df['x'].corr(df['y'])"
+        "code": "r = df['x'].corr(df['y'])",
+        "spoken_reading": "Mathematical equality for Pearson Correlation Coefficient defined as r = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^n (x_i - \\bar{x})^2} \\sqrt{\\sum_{i=1}^n (y_i - \\bar{y})^2}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1574,11 +1693,19 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Lie Factor}",
             "name": "Graphical Integrity Metric",
             "type": "\\mathbb{R}^+",
-            "desc": "1.0 indicates accurate visual representation; > 1.05 or < 0.95 indicates distortion."
+            "desc": "1.0 indicates accurate visual representation; > 1.05 or < 0.95 indicates distortion.",
+            "pronunciation": "\"\\text{Lie Factor}\" (symbol variable)",
+            "plain_english": "In simple terms: 1.0 indicates accurate visual representation; > 1.05 or < 0.95 indicates distortion."
           }
         ],
         "explanation": "Eliminate non-essential chart junk (gratuitous 3D effects, heavy gridlines) to minimize cognitive load on executive readers.",
-        "code": "# Best practice: start bar charts at zero; avoid pie charts with > 5 categories"
+        "code": "# Best practice: start bar charts at zero; avoid pie charts with > 5 categories",
+        "spoken_reading": "Mathematical equality for Tufte's Data-Ink Ratio & Lie Factor defined as \\text{Data-Ink Ratio} = \\frac{\\text{Data-Ink}}{\\text{Total Ink Used}}, \\quad \\text{Lie Factor} = \\frac{\\text{Size of Effect Shown in Graphic}}{\\text{Size of Effect in Data}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1709,23 +1836,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{ARPU}",
             "name": "Average Revenue Per User",
             "type": "\\$/\\text{Month}",
-            "desc": "Mean monthly revenue generated per active subscription."
+            "desc": "Mean monthly revenue generated per active subscription.",
+            "pronunciation": "\"\\text{ARPU}\" (symbol variable)",
+            "plain_english": "In simple terms: Mean monthly revenue generated per active subscription."
           },
           {
             "sym": "\\text{Churn Rate}",
             "name": "Monthly Customer Churn",
             "type": "[0, 1]",
-            "desc": "Percentage of customers cancelling service each period."
+            "desc": "Percentage of customers cancelling service each period.",
+            "pronunciation": "\"\\text{Churn Rate}\" (symbol variable)",
+            "plain_english": "In simple terms: Percentage of customers cancelling service each period."
           },
           {
             "sym": "\\text{CAC}",
             "name": "Customer Acquisition Cost",
             "type": "\\$",
-            "desc": "Total sales and marketing expenditure divided by new customers acquired."
+            "desc": "Total sales and marketing expenditure divided by new customers acquired.",
+            "pronunciation": "\"\\text{CAC}\" (symbol variable)",
+            "plain_english": "In simple terms: Total sales and marketing expenditure divided by new customers acquired."
           }
         ],
         "explanation": "Core SaaS unit economics formula. An LTV:CAC ratio \\ge 3:1 indicates healthy, scalable customer acquisition unit economics.",
-        "code": "ltv = (arpu * gross_margin) / churn_rate\nltv_cac = ltv / cac"
+        "code": "ltv = (arpu * gross_margin) / churn_rate\nltv_cac = ltv / cac",
+        "spoken_reading": "Mathematical equality for Customer Lifetime Value (LTV) & CAC Ratio defined as \\text{LTV} = \\frac{\\text{ARPU} \\times \\text{Gross Margin \\%}}{\\text{Churn Rate}}, \\quad \\text{LTV:CAC Ratio} = \\frac{\\text{LTV}}{\\text{CAC}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -1968,29 +2107,43 @@ window.ATLAS_NOTES = [
             "sym": "\\bar{x}_1, \\bar{x}_2",
             "name": "Treatment and Control Means",
             "type": "\\mathbb{R}",
-            "desc": "Observed sample averages of KPI."
+            "desc": "Observed sample averages of KPI.",
+            "pronunciation": "\"\\bar{x}_1, \\bar{x}_2\" (symbol variable)",
+            "plain_english": "In simple terms: Observed sample averages of KPI."
           },
           {
             "sym": "s_1^2, s_2^2",
             "name": "Sample Variances",
             "type": "\\mathbb{R}^+",
-            "desc": "Dispersion in each experiment variant."
+            "desc": "Dispersion in each experiment variant.",
+            "pronunciation": "\"s_1^2, s_2^2\" (symbol variable)",
+            "plain_english": "In simple terms: Dispersion in each experiment variant."
           },
           {
             "sym": "n",
             "name": "Required Sample Size per Variant",
             "type": "\\mathbb{N}",
-            "desc": "Sample size required to detect Minimum Detectable Effect \\Delta at power 1-\\beta and significance \\alpha."
+            "desc": "Sample size required to detect Minimum Detectable Effect \\Delta at power 1-\\beta and significance \\alpha.",
+            "pronunciation": "\"n\" (symbol variable)",
+            "plain_english": "In simple terms: Sample size required to detect Minimum Detectable Effect \\Delta at power 1-\\beta and significance \\alpha."
           },
           {
             "sym": "\\Delta",
             "name": "Minimum Detectable Effect (MDE)",
             "type": "\\mathbb{R}^+",
-            "desc": "Smallest percentage lift that the business cares to detect reliably."
+            "desc": "Smallest percentage lift that the business cares to detect reliably.",
+            "pronunciation": "\"Delta\" (pronounced DEL-tuh)",
+            "plain_english": "In simple terms: Smallest percentage lift that the business cares to detect reliably."
           }
         ],
         "explanation": "Determines whether observed differences in conversion rate or revenue are statistically significant or attributable to chance.",
-        "code": "t_stat, p_val = stats.ttest_ind(treatment, control)"
+        "code": "t_stat, p_val = stats.ttest_ind(treatment, control)",
+        "spoken_reading": "Mathematical equality for Two-Sample Independent T-Statistic defined as t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}, \\quad n \\approx \\frac{2 (Z_{\\alpha/2} + Z_{\\beta})^2 \\sigma^2}{\\Delta^2}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2257,17 +2410,27 @@ window.ATLAS_NOTES = [
             "sym": "\\hat{\\beta}_1",
             "name": "Slope Coefficient",
             "type": "\\mathbb{R}",
-            "desc": "Expected change in outcome y for a one-unit change in driver x."
+            "desc": "Expected change in outcome y for a one-unit change in driver x.",
+            "pronunciation": "\"beta\" (pronounced BAY-tuh)",
+            "plain_english": "In simple terms: Expected change in outcome y for a one-unit change in driver x."
           },
           {
             "sym": "R^2",
             "name": "Coefficient of Determination",
             "type": "[0, 1]",
-            "desc": "Proportion of total outcome variance explained by the regression model."
+            "desc": "Proportion of total outcome variance explained by the regression model.",
+            "pronunciation": "\"R^2\" (symbol variable)",
+            "plain_english": "In simple terms: Proportion of total outcome variance explained by the regression model."
           }
         ],
         "explanation": "OLS minimizes the sum of squared vertical residuals between actual observations and the fitted regression plane.",
-        "code": "model = sm.OLS(y, sm.add_constant(X)).fit()\nprint(model.summary())"
+        "code": "model = sm.OLS(y, sm.add_constant(X)).fit()\nprint(model.summary())",
+        "spoken_reading": "Mathematical equality for Ordinary Least Squares (OLS) Coefficients & R^2 defined as \\hat{\\beta}_1 = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}, \\quad R^2 = 1 - \\frac{\\text{SS}_{\\text{res}}}{\\text{SS}_{\\text{tot}}} = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2544,23 +2707,35 @@ window.ATLAS_NOTES = [
             "sym": "\\hat{y}_{t+1}",
             "name": "Forecasted Value",
             "type": "\\mathbb{R}",
-            "desc": "Predicted metric for next time step."
+            "desc": "Predicted metric for next time step.",
+            "pronunciation": "\"\\hat{y}_{t+1}\" (symbol variable)",
+            "plain_english": "In simple terms: Predicted metric for next time step."
           },
           {
             "sym": "\\alpha",
             "name": "Smoothing Factor",
             "type": "[0, 1]",
-            "desc": "Weight assigned to most recent observation versus historical estimate."
+            "desc": "Weight assigned to most recent observation versus historical estimate.",
+            "pronunciation": "\"alpha\" (pronounced AL-fuh)",
+            "plain_english": "In simple terms: Weight assigned to most recent observation versus historical estimate."
           },
           {
             "sym": "\\text{MAPE}",
             "name": "Mean Absolute Percentage Error",
             "type": "\\%",
-            "desc": "Percentage error metric commonly reported to executive stakeholders."
+            "desc": "Percentage error metric commonly reported to executive stakeholders.",
+            "pronunciation": "\"\\text{MAPE}\" (symbol variable)",
+            "plain_english": "In simple terms: Percentage error metric commonly reported to executive stakeholders."
           }
         ],
         "explanation": "Exponential smoothing assigns exponentially decaying weights to historical observations. Holt-Winters extends this with explicit trend and seasonal terms.",
-        "code": "mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100"
+        "code": "mape = np.mean(np.abs((y_true - y_pred) / y_true)) * 100",
+        "spoken_reading": "Mathematical equality for Exponential Smoothing & MAPE defined as \\hat{y}_{t+1} = \\alpha y_t + (1 - \\alpha) \\hat{y}_t, \\quad \\text{MAPE} = \\frac{100\\%}{n} \\sum_{t=1}^n \\left| \\frac{y_t - \\hat{y}_t}{y_t} \\right|.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2702,17 +2877,27 @@ window.ATLAS_NOTES = [
             "sym": "w^T x + b",
             "name": "Linear Logit / Log-Odds",
             "type": "\\mathbb{R}",
-            "desc": "Linear combination of weighted features plus bias."
+            "desc": "Linear combination of weighted features plus bias.",
+            "pronunciation": "\"w^T x + b\" (symbol variable)",
+            "plain_english": "In simple terms: Linear combination of weighted features plus bias."
           },
           {
             "sym": "\\sigma(z)",
             "name": "Sigmoid Logistic Function",
             "type": "\\mathbb{R} \\to (0, 1)",
-            "desc": "S-shaped curve mapping arbitrary real values to bounded probabilities."
+            "desc": "S-shaped curve mapping arbitrary real values to bounded probabilities.",
+            "pronunciation": "\"sigma\" (pronounced SIG-muh)",
+            "plain_english": "In simple terms: S-shaped curve mapping arbitrary real values to bounded probabilities."
           }
         ],
         "explanation": "Transforms linear feature combinations into valid probabilities for binary classification (e.g. churn vs retain).",
-        "code": "prob = 1.0 / (1.0 + np.exp(-(np.dot(w, x) + b)))"
+        "code": "prob = 1.0 / (1.0 + np.exp(-(np.dot(w, x) + b)))",
+        "spoken_reading": "Mathematical equality for Logistic Regression Sigmoid Activation defined as P(y=1|x) = \\sigma(w^T x + b) = \\frac{1}{1 + e^{-(w^T x + b)}}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -2975,17 +3160,27 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Fact Table}",
             "name": "Quantitative Metrics Table",
             "type": "\\text{Relation}",
-            "desc": "Contains numerical additive measures (e.g., revenue, quantity) and dimension foreign keys."
+            "desc": "Contains numerical additive measures (e.g., revenue, quantity) and dimension foreign keys.",
+            "pronunciation": "\"\\text{Fact Table}\" (symbol variable)",
+            "plain_english": "In simple terms: Contains numerical additive measures (e.g., revenue, quantity) and dimension foreign keys."
           },
           {
             "sym": "\\text{Dimension Table}",
             "name": "Contextual Attributes Table",
             "type": "\\text{Relation}",
-            "desc": "Contains descriptive context (e.g., customer name, product category, date attributes)."
+            "desc": "Contains descriptive context (e.g., customer name, product category, date attributes).",
+            "pronunciation": "\"\\text{Dimension Table}\" (symbol variable)",
+            "plain_english": "In simple terms: Contains descriptive context (e.g., customer name, product category, date attributes)."
           }
         ],
         "explanation": "Star schemas optimize analytical query performance in columnar cloud data warehouses (Snowflake, BigQuery) by minimizing complex table join paths.",
-        "code": "-- Fact: fact_orders (order_id, customer_fk, date_fk, amount)\n-- Dim: dim_customers (customer_pk, name, segment)"
+        "code": "-- Fact: fact_orders (order_id, customer_fk, date_fk, amount)\n-- Dim: dim_customers (customer_pk, name, segment)",
+        "spoken_reading": "Mathematical equality for Kimball Star Schema Fact-to-Dimension Key Relationship defined as \\text{Fact Table} \\xrightarrow{\\text{N : 1}} \\text{Dimension Tables} \\quad [\\text{Foreign Key } \\text{FK}_{\\text{dim}} = \\text{Primary Key } \\text{PK}_{\\text{dim}}].",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3250,11 +3445,19 @@ window.ATLAS_NOTES = [
             "sym": "\\text{ref}()",
             "name": "dbt Macro Reference",
             "type": "\\text{Function}",
-            "desc": "Constructs Directed Acyclic Graph (DAG) dependency and handles environment schema interpolation."
+            "desc": "Constructs Directed Acyclic Graph (DAG) dependency and handles environment schema interpolation.",
+            "pronunciation": "\"\\text{ref}()\" (symbol variable)",
+            "plain_english": "In simple terms: Constructs Directed Acyclic Graph (DAG) dependency and handles environment schema interpolation."
           }
         ],
         "explanation": "dbt automates pipeline lineage, executing models in topological dependency order and enforcing data quality tests.",
-        "code": "-- models/marts/fct_revenue.sql\nSELECT * FROM {{ ref('stg_payments') }} WHERE status = 'success'"
+        "code": "-- models/marts/fct_revenue.sql\nSELECT * FROM {{ ref('stg_payments') }} WHERE status = 'success'",
+        "spoken_reading": "Mathematical equality for dbt Ref Dependency DAG Resolution defined as \\text{Model}_B = f(\\text{ref}(\\text{Model}_A)) \\quad \\implies \\quad \\text{DAG Edge: } A \\longrightarrow B.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3544,11 +3747,19 @@ window.ATLAS_NOTES = [
             "sym": "\\text{BLUF}",
             "name": "Bottom Line Up Front",
             "type": "\\text{Structure}",
-            "desc": "Lead with the core conclusion and financial impact before diving into methodology."
+            "desc": "Lead with the core conclusion and financial impact before diving into methodology.",
+            "pronunciation": "\"\\text{BLUF}\" (symbol variable)",
+            "plain_english": "In simple terms: Lead with the core conclusion and financial impact before diving into methodology."
           }
         ],
         "explanation": "Executive leaders make decisions on high-level recommendations first. Supporting data is structured hierarchically to back up the primary thesis.",
-        "code": "# Executive Slide Structure:\n# Headline: 'Expand into Region X to capture $4.2M ARR in Q3'\n# Body: Three concise metric callout charts validating the claim"
+        "code": "# Executive Slide Structure:\n# Headline: 'Expand into Region X to capture $4.2M ARR in Q3'\n# Body: Three concise metric callout charts validating the claim",
+        "spoken_reading": "Mathematical equality for Minto Pyramid Principle / Situation-Complication-Resolution defined as \\text{Narrative} = \\text{BLUF (Recommendation)} \\longrightarrow \\text{Key Arguments (3 Drivers)} \\longrightarrow \\text{Supporting Data}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
@@ -3798,23 +4009,35 @@ window.ATLAS_NOTES = [
             "sym": "\\text{Analysis Quality}",
             "name": "Rigorous Methodology",
             "type": "[0, 1]",
-            "desc": "Statistical correctness, clean data, and valid assumptions."
+            "desc": "Statistical correctness, clean data, and valid assumptions.",
+            "pronunciation": "\"\\text{Analysis Quality}\" (symbol variable)",
+            "plain_english": "In simple terms: Statistical correctness, clean data, and valid assumptions."
           },
           {
             "sym": "\\text{Stakeholder Alignment}",
             "name": "Executive Buy-In",
             "type": "[0, 1]",
-            "desc": "Ensuring decision-makers understand and trust the recommendation."
+            "desc": "Ensuring decision-makers understand and trust the recommendation.",
+            "pronunciation": "\"\\text{Stakeholder Alignment}\" (symbol variable)",
+            "plain_english": "In simple terms: Ensuring decision-makers understand and trust the recommendation."
           },
           {
             "sym": "\\text{Execution Velocity}",
             "name": "Operational Implementation",
             "type": "[0, 1]",
-            "desc": "Speed at which business takes concrete action."
+            "desc": "Speed at which business takes concrete action.",
+            "pronunciation": "\"\\text{Execution Velocity}\" (symbol variable)",
+            "plain_english": "In simple terms: Speed at which business takes concrete action."
           }
         ],
         "explanation": "A mathematically flawless analysis delivers zero business value if stakeholders do not act on its findings. Multiplicative factors highlight that alignment is as critical as analytical rigor.",
-        "code": "impact = methodology_score * alignment_score * execution_speed"
+        "code": "impact = methodology_score * alignment_score * execution_speed",
+        "spoken_reading": "Mathematical equality for Analytical Impact Equation defined as \\text{Business Impact} = \\text{Analysis Quality} \\times \\text{Stakeholder Alignment} \\times \\text{Execution Velocity}.",
+        "step_by_step": [
+          "1. Compute the input transformations on the right-hand side.",
+          "2. Apply normalizations and scaling constants.",
+          "3. Evaluate the output to determine the resulting metric or parameter update."
+        ]
       }
     ],
     "key_takeaways": [
