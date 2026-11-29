@@ -65,12 +65,52 @@
     return n;
   }
 
+  function initReadingProgress() {
+    if (document.querySelector(".reading-progress-bar")) return;
+    var bar = document.createElement("div");
+    bar.className = "reading-progress-bar";
+    document.body.appendChild(bar);
+
+    window.addEventListener("scroll", function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+      bar.style.width = Math.min(100, Math.max(0, pct)) + "%";
+    }, { passive: true });
+  }
+
+  function initSidebarAreaSwitcher(currentArea) {
+    var toc = document.querySelector(".toc");
+    if (!toc || toc.querySelector(".toc-header")) return;
+
+    var header = document.createElement("div");
+    header.className = "toc-header";
+
+    var options = A.areas.map(function (a) {
+      return '<option value="' + a.file + '" ' + (a.id === currentArea.id ? 'selected' : '') + '>' +
+        pad(a.n) + ' · ' + a.title +
+        '</option>';
+    }).join("");
+
+    header.innerHTML = [
+      '<label class="eyebrow" style="display:block;margin-bottom:6px;font-size:0.68rem;letter-spacing:0.07em;">Switch Area</label>',
+      '<select class="toc-area-select" onchange="if(this.value) location.href=this.value;">',
+      options,
+      '</select>',
+      '<div class="toc-meta-badge">⏱️ ' + currentArea.weeks + ' · ' + currentArea.subs.length + ' Subtopics</div>'
+    ].join("");
+
+    toc.insertBefore(header, toc.firstChild);
+  }
+
   /* ================= topic pages ================= */
   function initTopic(areaId) {
     var area = A.areas.find(function (a) { return a.id === areaId; });
     if (!area) return;
     var tier = tierOf(area);
     document.body.style.setProperty("--tier", tier ? tier.color : "var(--accent)");
+
+    initSidebarAreaSwitcher(area);
+    initReadingProgress();
 
     // eyebrow + meta chips
     var eb = document.querySelector('[data-fill="eyebrow"]');
@@ -469,7 +509,160 @@
   }
   window.AtlasAnimate = { play: play, observe: animateSvg };
 
-  /* ================= home page ================= */
+  /* ================= home page & domain filter bar ================= */
+  var currentFilterTier = "all";
+  var currentSearchQuery = "";
+  var currentSort = "sequence";
+
+  function renderFilterBar() {
+    var host = document.getElementById("cards");
+    if (!host) return;
+    if (document.getElementById("domain-filter-bar")) return;
+
+    var bar = document.createElement("div");
+    bar.id = "domain-filter-bar";
+    bar.className = "domain-filter-bar";
+
+    var tabsHtml = [
+      '<div class="filter-tabs">',
+      '  <button type="button" class="filter-tab ' + (currentFilterTier === "all" ? "active" : "") + '" data-tier="all">All (20)</button>'
+    ];
+    var TIER_LABELS = {
+      "A": "Tier A · Foundations",
+      "B": "Tier B · Internals",
+      "C": "Tier C · Serving & Infra",
+      "D": "Tier D · RAG & Agents",
+      "E": "Tier E · Edge & Verticals",
+      "F": "Tier F · Governance & FinOps"
+    };
+    A.tiers.forEach(function (t) {
+      var count = A.areas.filter(function (a) { return a.tier === t.id; }).length;
+      var label = TIER_LABELS[t.id] || t.name;
+      tabsHtml.push('  <button type="button" class="filter-tab ' + (currentFilterTier === t.id ? "active" : "") + '" data-tier="' + t.id + '">' + label + ' (' + count + ')</button>');
+    });
+    tabsHtml.push('</div>');
+
+    var controlsHtml = [
+      '<div class="filter-controls-right">',
+      '  <div class="filter-search-box">',
+      '    <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5"/><path d="m13 13 4 4"/></svg>',
+      '    <input type="text" id="domain-search-input" placeholder="Filter domains & topics..." />',
+      '  </div>',
+      '  <select class="sort-select" id="domain-sort-select">',
+      '    <option value="sequence">Sort: Curriculum Sequence</option>',
+      '    <option value="subs">Sort: Most Subtopics</option>',
+      '    <option value="alpha">Sort: Alphabetical</option>',
+      '  </select>',
+      '</div>'
+    ].join("");
+
+    bar.innerHTML = tabsHtml.join("") + controlsHtml;
+    host.parentNode.insertBefore(bar, host);
+
+    bar.querySelectorAll(".filter-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        bar.querySelectorAll(".filter-tab").forEach(function (b) { b.classList.remove("active"); });
+        tab.classList.add("active");
+        currentFilterTier = tab.getAttribute("data-tier");
+        renderCards();
+      });
+    });
+
+    var searchInput = document.getElementById("domain-search-input");
+    if (searchInput) {
+      searchInput.addEventListener("input", function (e) {
+        currentSearchQuery = e.target.value.toLowerCase().trim();
+        renderCards();
+      });
+    }
+
+    var sortSelect = document.getElementById("domain-sort-select");
+    if (sortSelect) {
+      sortSelect.addEventListener("change", function (e) {
+        currentSort = e.target.value;
+        renderCards();
+      });
+    }
+  }
+
+  function renderCards() {
+    var host = document.getElementById("cards");
+    if (!host) return;
+
+    var filteredAreas = A.areas.filter(function (a) {
+      if (currentFilterTier !== "all" && a.tier !== currentFilterTier) return false;
+      if (currentSearchQuery) {
+        var matchTitle = a.title.toLowerCase().indexOf(currentSearchQuery) >= 0;
+        var matchSummary = a.summary.toLowerCase().indexOf(currentSearchQuery) >= 0;
+        var matchSubs = a.subs.some(function (s) { return s[1].toLowerCase().indexOf(currentSearchQuery) >= 0; });
+        return matchTitle || matchSummary || matchSubs;
+      }
+      return true;
+    });
+
+    if (currentSort === "subs") {
+      filteredAreas.sort(function (a, b) { return b.subs.length - a.subs.length; });
+    } else if (currentSort === "alpha") {
+      filteredAreas.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    } else {
+      filteredAreas.sort(function (a, b) { return a.n - b.n; });
+    }
+
+    if (filteredAreas.length === 0) {
+      host.innerHTML = '<div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:36px;text-align:center;color:var(--ink-2);margin-top:16px;">' +
+        '<p style="font-size:1.1rem;margin-bottom:8px;">No architectural domains found matching "<strong>' + currentSearchQuery + '</strong>".</p>' +
+        '<button type="button" class="btn-chunky small" id="clear-search-btn" style="margin-top:10px;">Clear Filter</button>' +
+        '</div>';
+      var clearBtn = document.getElementById("clear-search-btn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          var input = document.getElementById("domain-search-input");
+          if (input) input.value = "";
+          currentSearchQuery = "";
+          renderCards();
+        });
+      }
+      return;
+    }
+
+    var html = "";
+    if (currentSort === "sequence") {
+      A.tiers.forEach(function (t) {
+        var areas = filteredAreas.filter(function (a) { return a.tier === t.id; });
+        if (!areas.length) return;
+        html += '<div class="tier-group" style="--tier:' + t.color + '"><div class="tier-group-head"><span class="tier-dot"></span><h3>' + t.name +
+                '</h3><span class="muted" style="font-size:.92rem">' + t.blurb + '</span></div><div class="cards">';
+        areas.forEach(function (a) {
+          var d = areaDone(a), pct = Math.round(d / a.subs.length * 100);
+          html += '<a class="area-card" href="topics/' + a.file + '">' +
+            '<div class="top"><span class="n">' + pad(a.n) + '</span><span class="eyebrow" style="font-size:.68rem">' + a.weeks + "</span></div>" +
+            "<h4>" + a.title + "</h4>" +
+            "<p>" + a.summary + "</p>" +
+            '<div class="subs">' + a.subs.map(function (s) { return '<span class="' + (isMastered(a.id, s[0]) ? "done" : "") + '">' + s[1] + "</span>"; }).join("") + "</div>" +
+            '<div class="foot"><span class="num">' + d + "/" + a.subs.length + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></div>' +
+            "</a>";
+        });
+        html += "</div></div>";
+      });
+    } else {
+      html += '<div class="tier-group"><div class="cards">';
+      filteredAreas.forEach(function (a) {
+        var tier = tierOf(a);
+        var d = areaDone(a), pct = Math.round(d / a.subs.length * 100);
+        html += '<a class="area-card" href="topics/' + a.file + '" style="--tier:' + (tier ? tier.color : 'var(--accent)') + '">' +
+          '<div class="top"><span class="n">' + pad(a.n) + ' · ' + (tier ? tier.name.split(" ")[0] : '') + '</span><span class="eyebrow" style="font-size:.68rem">' + a.weeks + "</span></div>" +
+          "<h4>" + a.title + "</h4>" +
+          "<p>" + a.summary + "</p>" +
+          '<div class="subs">' + a.subs.map(function (s) { return '<span class="' + (isMastered(a.id, s[0]) ? "done" : "") + '">' + s[1] + "</span>"; }).join("") + "</div>" +
+          '<div class="foot"><span class="num">' + d + "/" + a.subs.length + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></div>' +
+          "</a>";
+      });
+      html += "</div></div>";
+    }
+
+    host.innerHTML = html;
+  }
+
   function initHome() {
     var totalSubs = 0, totalDone = 0;
     A.areas.forEach(function (a) { totalSubs += a.subs.length; totalDone += areaDone(a); });
@@ -482,6 +675,7 @@
     document.querySelectorAll('[data-fill="overall-bar"]').forEach(function (b) { b.style.width = pct + "%"; });
 
     renderMap();
+    renderFilterBar();
     renderCards();
 
     var reset = document.getElementById("reset-progress");
@@ -500,29 +694,6 @@
         location.reload();
       });
     }
-  }
-
-  function renderCards() {
-    var host = document.getElementById("cards");
-    if (!host) return;
-    var html = "";
-    A.tiers.forEach(function (t) {
-      var areas = A.areas.filter(function (a) { return a.tier === t.id; });
-      html += '<div class="tier-group" style="--tier:' + t.color + '"><div class="tier-group-head"><span class="tier-dot"></span><h3>' + t.name +
-              '</h3><span class="muted" style="font-size:.92rem">' + t.blurb + '</span></div><div class="cards">';
-      areas.forEach(function (a) {
-        var d = areaDone(a), pct = Math.round(d / a.subs.length * 100);
-        html += '<a class="area-card" href="topics/' + a.file + '">' +
-          '<div class="top"><span class="n">' + pad(a.n) + '</span><span class="eyebrow" style="font-size:.68rem">' + a.weeks + "</span></div>" +
-          "<h4>" + a.title + "</h4>" +
-          "<p>" + a.summary + "</p>" +
-          '<div class="subs">' + a.subs.map(function (s) { return '<span class="' + (isMastered(a.id, s[0]) ? "done" : "") + '">' + s[1] + "</span>"; }).join("") + "</div>" +
-          '<div class="foot"><span class="num">' + d + "/" + a.subs.length + '</span><span class="bar"><i style="width:' + pct + '%"></i></span></div>' +
-          "</a>";
-      });
-      html += "</div></div>";
-    });
-    host.innerHTML = html;
   }
 
   function renderMap() {
@@ -631,7 +802,37 @@
     });
   }
 
+  function initGlobalUI() {
+    var topbarWrap = document.querySelector(".topbar .wrap");
+    if (topbarWrap && !topbarWrap.querySelector(".topbar-nav")) {
+      var isTopic = location.pathname.indexOf("/topics/") >= 0;
+      var prefix = isTopic ? "../" : "";
+      var nav = document.createElement("div");
+      nav.className = "topbar-nav";
+      nav.innerHTML = [
+        '<a class="topbar-link" href="' + prefix + 'index.html#cards">Curriculum</a>',
+        '<div class="topbar-tool-dropdown">',
+        '  <button type="button" class="topbar-link" style="cursor:pointer;background:transparent;">⚡ Tools ▾</button>',
+        '  <div class="topbar-dropdown-menu">',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openVramCalc()">⚡ GPU VRAM &amp; KV Sizer</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openFinopsCalc()">⚖️ FinOps Breakeven</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openMatrix()">📊 Architecture Decision Matrix</button>',
+        '    <button type="button" class="dropdown-item" onclick="window.ArchitectTools && window.ArchitectTools.openPagedAttnSim()">🧩 PagedAttn Simulator</button>',
+        '  </div>',
+        '</div>',
+        '<a class="topbar-link" href="' + (isTopic ? "../review.html" : "review.html") + '">🗂️ Scenarios</a>',
+        '<button type="button" class="topbar-search-trigger" id="topbar-search-trigger" onclick="window.ArchitectPalette && window.ArchitectPalette.open()"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M14 14l-3.8-3.8"/></svg><span>Search</span><kbd>⌘K</kbd></button>'
+      ].join("");
+
+      var spacer = topbarWrap.querySelector(".spacer");
+      if (spacer) {
+        topbarWrap.insertBefore(nav, spacer);
+      }
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initGlobalUI();
     var areaId = document.body.getAttribute("data-area");
     if (areaId) initTopic(areaId);
     if (document.body.getAttribute("data-page") === "home") initHome();

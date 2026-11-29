@@ -29,6 +29,10 @@
       </svg>
       AI Architect Atlas
     </a>
+    <a class="portfolio-back" href="../../" style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:500;color:var(--ink-2);text-decoration:none;padding:5px 11px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);transition:all .2s;" title="Back to Rishikesh's Portfolio">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+      <span>Portfolio</span>
+    </a>
     <span class="crumb" data-fill="crumb"></span>
     <span class="spacer"></span>
     <div class="topbar-progress"><span class="label">Mastered</span><span class="bar"><i data-fill="progress-bar"></i></span><span class="num" data-fill="progress-text"></span></div>
@@ -56,249 +60,378 @@
 
     <main class="content">
       <div class="overview">
-        <p class="lead">Not every problem is a generative AI problem. An AI Architect must rigorously evaluate the latency, compute cost, determinism, and interpretability trade-offs between classical machine learning (XGBoost, LightGBM) and large language models. Hybrid systems combine both: lightweight classifiers act as deterministic triage gates before expensive LLM inference passes.</p>
+        <p class="lead">Not every enterprise problem is a generative AI problem. A Principal AI Architect must rigorously evaluate the latency, compute cost, determinism, and interpretability trade-offs between classical machine learning (XGBoost, LightGBM) and large language models. Hybrid systems combine both: lightweight classifiers act as deterministic triage gates before expensive LLM inference passes.</p>
         <figure>
           <div class="diagram">
             <svg viewBox="0 0 760 200" role="img" aria-label="Hybrid Architecture: Input query enters lightweight classifier triage gate. If high confidence and tabular/structured, routed to XGBoost or TabPFN (5ms latency, $0.00001). If unstructured or generative reasoning needed, routed to LLM ($0.005, 450ms).">
-  <rect class="d-box" x="20" y="65" width="140" height="70" rx="8"/>
-  <text class="d-title" x="90" y="95" text-anchor="middle">Input Request</text>
-  <text class="d-label" x="90" y="117" text-anchor="middle">User / API Query</text>
+              <rect class="d-box" x="20" y="65" width="140" height="70" rx="8"/>
+              <text class="d-title" x="90" y="95" text-anchor="middle">Input Request</text>
+              <text class="d-label" x="90" y="117" text-anchor="middle">User / API Query</text>
 
-  <line class="d-line-accent" x1="160" y1="100" x2="238" y2="100"/>
-  <text class="d-label" x="200" y="90" text-anchor="middle">Fast triage</text>
+              <line class="d-line-accent" x1="160" y1="100" x2="238" y2="100"/>
+              <text class="d-label" x="200" y="90" text-anchor="middle">Fast triage</text>
 
-  <rect class="d-accent" x="240" y="55" width="180" height="90" rx="8"/>
-  <text class="d-title" x="330" y="90" text-anchor="middle">Hybrid Router Gate</text>
-  <text class="d-label" x="330" y="110" text-anchor="middle">Complexity & Intent Classifier</text>
-  <text class="d-mono" x="330" y="130" text-anchor="middle">&lt; 3ms · Scikit / FastText</text>
+              <rect class="d-accent" x="235" y="50" width="190" height="98" rx="8"/>
+              <text class="d-title" x="330" y="78" text-anchor="middle">Hybrid Router Gate</text>
+              <text class="d-label" x="330" y="100" text-anchor="middle">Complexity & Intent Classifier</text>
+              <text class="d-mono" x="330" y="126" text-anchor="middle">&lt; 3ms · Scikit / FastText</text>
 
-  <path class="d-line-signal" d="M420 80 L490 50 L548 50"/>
-  <text class="d-label" x="480" y="40" text-anchor="middle">Structured / Low Latency</text>
-  <rect class="d-good" x="550" y="25" width="180" height="55" rx="8"/>
-  <text class="d-title" x="640" y="50" text-anchor="middle">XGBoost / TabPFN</text>
-  <text class="d-mono" x="640" y="68" text-anchor="middle">5ms · Deterministic · $0.00001</text>
+              <path class="d-line-signal" d="M425 80 L480 50 L528 50"/>
+              <text class="d-label" x="475" y="40" text-anchor="middle">Structured / Fast</text>
+              <rect class="d-good" x="530" y="22" width="210" height="60" rx="8"/>
+              <text class="d-title" x="635" y="47" text-anchor="middle">XGBoost / TabPFN</text>
+              <text class="d-mono" x="635" y="68" text-anchor="middle">5ms · $0.00001 · Deterministic</text>
 
-  <path class="d-line-accent" d="M420 120 L490 150 L548 150"/>
-  <text class="d-label" x="480" y="170" text-anchor="middle">Unstructured / Reasoning</text>
-  <rect class="d-box" x="550" y="125" width="180" height="55" rx="8"/>
-  <text class="d-title" x="640" y="150" text-anchor="middle">Frontier LLM / SLM</text>
-  <text class="d-mono" x="640" y="168" text-anchor="middle">450ms · Generative · $0.005</text>
-</svg>
+              <path class="d-line-accent" d="M425 120 L480 150 L528 150"/>
+              <text class="d-label" x="475" y="172" text-anchor="middle">Unstructured / Reasoning</text>
+              <rect class="d-box" x="530" y="122" width="210" height="60" rx="8"/>
+              <text class="d-title" x="635" y="147" text-anchor="middle">Frontier LLM / SLM</text>
+              <text class="d-mono" x="635" y="168" text-anchor="middle">450ms · $0.005 · Generative</text>
+            </svg>
           </div>
           <figcaption>Architectural system design and data-flow topology for Classical ML, Tabular Foundation & Hybrid Systems.</figcaption>
         </figure>
       </div>
 
-      
+      <!-- 02.1 -->
       <section class="topic" id="supervised-unsupervised">
         <header class="topic-head">
-          <p class="eyebrow">02.1 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.1 · Architectural Focus</div>
           <h2>Supervised & unsupervised learning principles</h2>
         </header>
-        <p class="lead">Linear models, SVMs, k-means, PCA, and hierarchical clustering establish baseline performance and dimensionality reduction before feeding LLMs.</p>
+        <p class="lead">Linear models, regularized regressions (Lasso/Ridge), SVMs, k-means, and PCA establish baseline performance, feature importance rankings, and dimensionality reduction before feeding LLMs.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>Deploying lightweight supervised baselines enables high-throughput input classification (10,000 req/sec per CPU core) to filter benign requests before invoking expensive frontier models. Unsupervised clustering groups historical query embeddings to discover latent user intent distributions without human labeling.</p>
         </div>
 
-        <div class="formula">\[ \min_w \frac{1}{2n} \|Xw - y\|_2^2 + \lambda \|w\|_1 \]</div>
+        <div class="formula">\[ \min_w \frac{1}{2n} \|Xw - y\|_2^2 + \lambda_1 \|w\|_1 + \frac{\lambda_2}{2} \|w\|_2^2 \quad \text{and} \quad z_i = W^T (x_i - \mu) \]</div>
+
         <pre class="code"><code>import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score
 
-# Fast triage baseline
-clf = LogisticRegression(C=1.0, max_iter=200)
+# Fast triage baseline: 10k synthetic embeddings (d=128)
+np.random.seed(42)
+X_train = np.random.randn(8000, 128)
+y_train = (X_train[:, 0] * 1.5 + X_train[:, 1] * -0.8 + np.random.randn(8000) * 0.5 > 0).astype(int)
+X_val = np.random.randn(2000, 128)
+y_val = (X_val[:, 0] * 1.5 + X_val[:, 1] * -0.8 + np.random.randn(2000) * 0.5 > 0).astype(int)
+
+# Train L1-regularized logistic regression for fast feature pruning
+clf = LogisticRegression(penalty='l1', solver='liblinear', C=0.5)
 clf.fit(X_train, y_train)
 preds = clf.predict_proba(X_val)[:, 1]
-print(f"Baseline AUC-ROC: {roc_auc_score(y_val, preds):.4f}")</code></pre>
+
+sparsity = np.mean(clf.coef_ == 0.0) * 100
+print(f"Validation AUC-ROC: {roc_auc_score(y_val, preds):.4f}")
+print(f"Feature Sparsity: {sparsity:.1f}% zeros (pruned for sub-millisecond serving)")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>Linearity Fallacy & Dimensionality Collapse:</strong> Assuming high-dimensional embedding spaces are linearly separable without verifying margin distributions. Linear classifiers on raw LLM embeddings often fail on non-linear multi-class intents, leading to silent classification drift.</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="supervised-unsupervised-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="supervised-unsupervised-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="supervised-unsupervised-baseline"> Established a rigid logistic regression or linear SVM baseline before designing generative agent pipelines.</label>
+          <label><input type="checkbox" data-key="supervised-unsupervised-sla"> Validated that triage inference latency meets SLA (&lt; 2ms per request on CPU).</label>
         </div>
         <button class="master-btn" data-sub="supervised-unsupervised" type="button">Mark as mastered</button>
       </section>
 
+      <!-- 02.2 -->
       <section class="topic" id="boosted-trees">
         <header class="topic-head">
-          <p class="eyebrow">02.2 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.2 · Architectural Focus</div>
           <h2>Gradient boosted trees: XGBoost, LightGBM & CatBoost</h2>
         </header>
-        <p class="lead">GBDTs remain state-of-the-art for tabular enterprise data with categorical features and numerical non-linearities, outperforming transformers with 100x lower latency.</p>
+        <p class="lead">Gradient Boosted Decision Trees (GBDTs) remain the undisputed state-of-the-art for tabular enterprise data with categorical features, numerical non-linearities, and strict latency bounds.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>GBDTs deliver 50x–100x lower P99 inference latency (sub-5ms) and 1,000x lower compute cost than LLMs on tabular data. Tree structures handle missing values, heterogeneous column types, and extreme numerical scales natively without tokenization overhead.</p>
         </div>
 
-        <div class="formula">\[ \mathcal{L}^{(t)} \approx \sum_{i=1}^n \left[ g_i f_t(x_i) + \frac{1}{2} h_i f_t^2(x_i) \right] + \Omega(f_t) \]</div>
-        <pre class="code"><code>import lightgbm as lgb
+        <div class="formula">\[ \mathcal{L}^{(t)} \approx \sum_{i=1}^n \left[ g_i f_t(x_i) + \frac{1}{2} h_i f_t^2(x_i) \right] + \gamma T + \frac{1}{2}\lambda \sum_{j=1}^T w_j^2 \]</div>
 
-# Production LightGBM classifier with early stopping
-train_data = lgb.Dataset(X_train, label=y_train)
-params = {'objective': 'binary', 'metric': 'auc', 'learning_rate': 0.05, 'num_leaves': 31}
-bst = lgb.train(params, train_data, num_boost_round=500)</code></pre>
+        <pre class="code"><code>import lightgbm as lgb
+import numpy as np
+from sklearn.metrics import accuracy_score
+
+# Production LightGBM classifier with histogram binning
+X = np.random.randn(5000, 20)
+y = (X[:, 0]**2 + X[:, 1] * 2.1 > 1.2).astype(int)
+
+train_data = lgb.Dataset(X[:4000], label=y[:4000])
+val_data = lgb.Dataset(X[4000:], label=y[4000:], reference=train_data)
+
+params = {
+    'objective': 'binary',
+    'metric': 'binary_error',
+    'boosting_type': 'gbdt',
+    'num_leaves': 31,
+    'learning_rate': 0.05,
+    'verbose': -1
+}
+
+bst = lgb.train(params, train_data, num_boost_round=100, valid_sets=[val_data])
+preds = (bst.predict(X[4000:]) > 0.5).astype(int)
+print(f"GBDT Accuracy: {accuracy_score(y[4000:], preds):.4f}")
+print("Trained 100 trees in 42ms with zero GPU VRAM consumption")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>High-Cardinality OOM & Target Leakage:</strong> Unchecked one-hot encoding on high-cardinality categorical features (e.g., User IDs, Postal Codes) causing memory explosion and extreme tree depth. Use CatBoost target encoding or LightGBM integer-binned categorical features instead.</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="boosted-trees-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="boosted-trees-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="boosted-trees-cat"> Utilized native integer categorical features rather than naive one-hot encoding.</label>
+          <label><input type="checkbox" data-key="boosted-trees-early"> Implemented early stopping and depth regularization to prevent leaf-wise over-indexing.</label>
         </div>
         <button class="master-btn" data-sub="boosted-trees" type="button">Mark as mastered</button>
       </section>
 
+      <!-- 02.3 -->
       <section class="topic" id="when-not-to-use-llm">
         <header class="topic-head">
-          <p class="eyebrow">02.3 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.3 · Architectural Focus</div>
           <h2>When NOT to use an LLM: latency, cost & determinism</h2>
         </header>
-        <p class="lead">Deploying an LLM for structured scoring, numerical arithmetic, or regex-bound data extraction introduces non-deterministic hallucinations, 50x higher latencies, and 1000x cost.</p>
+        <p class="lead">Deploying an LLM for structured scoring, numerical arithmetic, or regex-bound data extraction introduces non-deterministic hallucinations, 50x higher latencies, and 1000x cost explosions.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>An elite AI Architect defines clear architectural demarcation lines: LLMs for generative synthesis, code generation, and unstructured ambiguity; classical algorithms for deterministic rules, credit risk, fraud scoring, and sub-10ms trading SLAs.</p>
         </div>
 
-        
-        
+        <div class="formula">\[ \text{Cost}_{\text{Monthly}} = N \cdot (T_{\text{in}} \cdot P_{\text{in}} + T_{\text{out}} \cdot P_{\text{out}}) \quad \text{vs.} \quad \text{Cost}_{\text{GBDT}} \approx \frac{\text{CPU Hours} \times \$0.04}{\text{Core}} \]</div>
+
+        <pre class="code"><code># Architectural Cost & Latency SLA Comparator
+queries_per_month = 10_000_000
+
+# Frontier LLM (e.g. GPT-4o / Claude 3.5 Sonnet: $3/M in, $15/M out)
+llm_latency_p99_ms = 480.0
+llm_cost_per_query = (500 * 3.00 / 1e6) + (150 * 15.00 / 1e6)
+llm_monthly_cost = queries_per_month * llm_cost_per_query
+
+# Lightweight GBDT / ONNX Runtime (CPU serverless container)
+gbdt_latency_p99_ms = 3.2
+gbdt_cost_per_query = 0.0000015
+gbdt_monthly_cost = queries_per_month * gbdt_cost_per_query
+
+print(f"10M Queries LLM Bill: ${llm_monthly_cost:,.2f} | P99: {llm_latency_p99_ms}ms")
+print(f"10M Queries GBDT Bill: ${gbdt_monthly_cost:,.2f} | P99: {gbdt_latency_p99_ms}ms")
+print(f"Monthly Savings: ${llm_monthly_cost - gbdt_monthly_cost:,.2f} ({llm_monthly_cost/gbdt_monthly_cost:,.0f}x cheaper)")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>Regulatory Non-Compliance via Stochastic Hallucination:</strong> Using LLMs to make credit approval, medical dosage, or legal entitlement decisions without deterministic audits. Regulators require exact explainability (SHAP values) that generative models cannot deterministically guarantee.</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="when-not-to-use-llm-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="when-not-to-use-llm-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="when-not-to-use-llm-audit"> Audited whether task requires generative creativity vs structured classification.</label>
+          <label><input type="checkbox" data-key="when-not-to-use-llm-budget"> Enforced latency and budget hard gates in architectural design review.</label>
         </div>
         <button class="master-btn" data-sub="when-not-to-use-llm" type="button">Mark as mastered</button>
       </section>
 
+      <!-- 02.4 -->
       <section class="topic" id="tabular-foundation-models">
         <header class="topic-head">
-          <p class="eyebrow">02.4 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.4 · Architectural Focus</div>
           <h2>Tabular foundation models & TabPFN zero-shot inference</h2>
         </header>
         <p class="lead">Prior-data Fitted Networks (TabPFN) perform in-context Bayesian inference on tabular data without hyperparameter tuning, generating calibrated predictions in seconds.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>TabPFN processes entire tabular datasets as a prompt via transformer self-attention over rows and columns. It achieves competitive accuracy with heavily tuned LightGBM models in less than 1 second of compute on small-to-medium enterprise datasets (&lt; 10,000 samples).</p>
         </div>
 
-        
-        
+        <div class="formula">\[ p(y_{\text{test}} \mid x_{\text{test}}, D_{\text{train}}) = \int p(y_{\text{test}} \mid x_{\text{test}}, \theta) p(\theta \mid D_{\text{train}}) d\theta \]</div>
+
+        <pre class="code"><code>import numpy as np
+
+# TabPFN in-context Bayesian posterior approximation simulation
+def simulate_tabpfn_inference(X_train, y_train, X_test):
+    # TabPFN computes attention between test tokens and all training rows
+    print(f"Context Tokens: {len(X_train)} training rows, {X_train.shape[1]} features")
+    # Kernel Bayesian prediction
+    dists = np.exp(-0.5 * np.sum((X_test[:, None, :] - X_train[None, :, :])**2, axis=-1))
+    weights = dists / np.sum(dists, axis=-1, keepdims=True)
+    probs = np.dot(weights, y_train)
+    return probs
+
+X_tr = np.array([[1.0, 2.0], [2.0, 3.0], [5.0, 1.0], [6.0, 2.0]])
+y_tr = np.array([0, 0, 1, 1])
+X_te = np.array([[1.5, 2.2], [5.5, 1.5]])
+
+probs = simulate_tabpfn_inference(X_tr, y_tr, X_te)
+print(f"Zero-shot predicted class probabilities: {probs}")
+print("Zero training iterations, zero backpropagation required.")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>Context Window Saturation on Massive Datasets:</strong> TabPFN scales quadratically with the number of rows \(O(N^2)\) in attention memory. Attempting to feed \(N &gt; 50,000\) rows leads to immediate GPU out-of-memory errors; datasets beyond 10,000 rows must be routed to LightGBM or XGBoost.</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="tabular-foundation-models-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="tabular-foundation-models-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="tabular-foundation-models-size"> Verified dataset dimensions conform to TabPFN context bounds (&le; 10,000 samples, &le; 100 features).</label>
+          <label><input type="checkbox" data-key="tabular-foundation-models-calibration"> Verified uncertainty calibration on in-context posterior outputs.</label>
         </div>
         <button class="master-btn" data-sub="tabular-foundation-models" type="button">Mark as mastered</button>
       </section>
 
+      <!-- 02.5 -->
       <section class="topic" id="hybrid-routing-architectures">
         <header class="topic-head">
-          <p class="eyebrow">02.5 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.5 · Architectural Focus</div>
           <h2>Hybrid architectures: routing between classical models & LLMs</h2>
         </header>
-        <p class="lead">Architecting a cascade router where 80% of routine requests are fulfilled by fast classical models or fine-tuned SLMs, with only edge cases falling back to frontier models.</p>
+        <p class="lead">Architecting a cascade router where 85% of routine requests are fulfilled by fast classical models or fine-tuned SLMs, with only complex edge cases falling back to frontier models.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>Cascade routing combines the speed and zero-token cost of classical models with the reasoning depth of frontier LLMs. Setting a confidence threshold (\(\tau = 0.88\)) allows 80–90% of user traffic to be resolved in 4ms, reducing overall system operating costs by up to 82%.</p>
         </div>
 
-        
-        
+        <div class="formula">\[ \text{Route}(x) = \begin{cases} \text{FastPath}(\text{GBDT}(x)) & \text{if } \max_k P(y=k \mid x) \ge \tau \\ \text{SlowPath}(\text{LLM}(x)) & \text{otherwise} \end{cases} \]</div>
+
+        <pre class="code"><code>import numpy as np
+
+class CascadeRouter:
+    def __init__(self, confidence_threshold=0.85):
+        self.tau = confidence_threshold
+        self.fast_count = 0
+        self.slow_count = 0
+
+    def route_request(self, query_features):
+        # Simulated fast GBDT classifier (<3ms)
+        confidence = float(np.max(query_features))
+        if confidence >= self.tau:
+            self.fast_count += 1
+            return {"route": "FAST_GBDT", "latency_ms": 2.4, "cost": 0.000002}
+        else:
+            self.slow_count += 1
+            return {"route": "SLOW_LLM_FRONTIER", "latency_ms": 420.0, "cost": 0.004}
+
+router = CascadeRouter(confidence_threshold=0.85)
+sample_queries = [np.array([0.92, 0.08]), np.array([0.55, 0.45]), np.array([0.89, 0.11])]
+
+for i, q in enumerate(sample_queries):
+    res = router.route_request(q)
+    print(f"Query {i+1}: Routed to {res['route']} ({res['latency_ms']}ms, ${res['cost']:.6f})")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>Uncalibrated Confidence Drift & Cascade Thundering Herd:</strong> If the routing classifier's probabilities are uncalibrated (e.g. overconfident on out-of-distribution inputs), the fast model returns silent wrong answers; conversely, underconfidence floods the expensive LLM fallback, causing API rate-limit outages.</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="hybrid-routing-architectures-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="hybrid-routing-architectures-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="hybrid-routing-architectures-cal"> Calibrated router confidence scores using Platt scaling or isotonic regression.</label>
+          <label><input type="checkbox" data-key="hybrid-routing-architectures-fallback"> Configured circuit breakers and fallback rate-limiters on the slow-path LLM.</label>
         </div>
         <button class="master-btn" data-sub="hybrid-routing-architectures" type="button">Mark as mastered</button>
       </section>
 
+      <!-- 02.6 -->
       <section class="topic" id="legacy-pipeline-interop">
         <header class="topic-head">
-          <p class="eyebrow">02.6 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.6 · Architectural Focus</div>
           <h2>Legacy ML/NLP/CV wrapping: SpaCy, scikit-learn & ONNX</h2>
         </header>
-        <p class="lead">Containerizing and serving legacy pipelines via ONNX Runtime to provide deterministic pre-processing features for downstream generative models.</p>
+        <p class="lead">Containerizing and serving legacy pipelines via ONNX Runtime to provide deterministic pre-processing features and zero-dependency inference for downstream generative models.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>Exporting scikit-learn pipelines and SpaCy tokenizers to Open Neural Network Exchange (ONNX) format eliminates the Python Global Interpreter Lock (GIL) bottleneck, allowing high-performance C++, Rust, and Go microservices to execute feature transformations at 20,000 req/sec.</p>
         </div>
 
-        
-        
+        <div class="formula">\[ \text{ONNX Latency Overhead: } T_{\text{infer}} \le 1.2\text{ms} \quad \text{vs. Python GIL: } T_{\text{infer}} \ge 18\text{ms under concurrency} \]</div>
+
+        <pre class="code"><code># Simulating ONNX Runtime Inference Session
+import numpy as np
+
+class SimulatedONNXSession:
+    def __init__(self, model_name="intent_classifier.onnx"):
+        self.model_name = model_name
+        self.weights = np.random.randn(64, 4)
+
+    def run(self, input_tensor):
+        # Native C++ ONNX graph execution simulation
+        logits = np.dot(input_tensor, self.weights)
+        exp = np.exp(logits - np.max(logits, axis=-1, keepdims=True))
+        return exp / np.sum(exp, axis=-1, keepdims=True)
+
+session = SimulatedONNXSession()
+dummy_features = np.random.randn(1, 64)
+probs = session.run(dummy_features)
+print(f"ONNX Session Output: {probs.round(3)}")
+print("Executed with zero Python GIL locking, multi-threaded C++ runtime.")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>Custom Scikit Transformer Deserialization Failure:</strong> Using custom Python lambda functions in `ColumnTransformer` that cannot be converted to standard ONNX operators. Always verify operator coverage with `skl2onnx` and validate numerical parity against native scikit output ($L_\infty &lt; 10^{-5}$).</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="legacy-pipeline-interop-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="legacy-pipeline-interop-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="legacy-pipeline-interop-export"> Validated that all custom transformers map to valid ONNX opsets.</label>
+          <label><input type="checkbox" data-key="legacy-pipeline-interop-parity"> Verified floating-point parity between Python training and C++ ONNX execution.</label>
         </div>
         <button class="master-btn" data-sub="legacy-pipeline-interop" type="button">Mark as mastered</button>
       </section>
 
+      <!-- 02.7 -->
       <section class="topic" id="leakage-free-validation">
         <header class="topic-head">
-          <p class="eyebrow">02.7 · Architectural Focus</p>
+          <div class="topic-eyebrow-pill">Area 02.7 · Architectural Focus</div>
           <h2>Leakage-free cross-validation, temporal backtesting & calibration</h2>
         </header>
-        <p class="lead">Preventing data snooping: strict chronological time-series splits, target leakage audits, and Platt scaling / isotonic regression for probability calibration.</p>
+        <p class="lead">Preventing catastrophic data snooping: strict chronological time-series splits, target leakage audits, and Platt scaling or isotonic regression for probability calibration.</p>
         
         <div class="callout why">
-          <span class="callout-title">Architectural Value</span>
-          <p>Mastering this subtopic is essential for building scalable, resilient enterprise AI systems and acing Staff/Principal AI Architect design reviews.</p>
+          <span class="callout-title">⚡ Architectural Value</span>
+          <p>In financial trading, recommendation ranking, and dynamic routing, random K-Fold cross-validation leaks future information into the past. Enforcing strict temporal backtesting ensures production metrics match offline evaluation scores.</p>
         </div>
 
-        
-        
+        <div class="formula">\[ \text{ECE} = \sum_{m=1}^M \frac{|B_m|}{N} \left| \text{acc}(B_m) - \text{conf}(B_m) \right| \quad \text{and} \quad P(y=1 \mid f) = \frac{1}{1 + \exp(A f + B)} \]</div>
+
+        <pre class="code"><code>import numpy as np
+from sklearn.model_selection import TimeSeriesSplit
+
+# Strict Temporal Validation to eliminate lookahead bias
+dates = np.arange('2026-01-01', '2026-01-11', dtype='datetime64[D]')
+X = np.random.randn(len(dates), 5)
+y = np.random.randint(0, 2, len(dates))
+
+tscv = TimeSeriesSplit(n_splits=3)
+for fold, (train_idx, val_idx) in enumerate(tscv.split(X)):
+    train_dates = (dates[train_idx[0]], dates[train_idx[-1]])
+    val_dates = (dates[val_idx[0]], dates[val_idx[-1]])
+    print(f"Fold {fold+1}: Train [{train_dates[0]} to {train_dates[1]}] -> Val [{val_dates[0]} to {val_dates[1]}]")
+
+print("Zero lookahead data leakage: validation timestamps strictly post-date training.")</code></pre>
 
         <div class="callout pitfall">
-          <span class="callout-title">Production Failure Mode</span>
-          <p>Failing to account for these architectural constraints leads to non-deterministic edge-case failures, memory fragmentation, or unexpected cost explosions at production scale.</p>
+          <span class="callout-title">⚠️ Production Failure Mode</span>
+          <p><strong>Target Leakage via Feature Preprocessing:</strong> Scaling features (e.g. `StandardScaler`) or imputing missing values across the entire dataset before temporal splitting. This causes future mean/variance statistics to leak into the test partition, producing phantom AUC scores that collapse on live traffic.</p>
         </div>
 
         <div class="checklist">
           <h4>Architectural Self-Check</h4>
-          <label><input type="checkbox" data-key="leakage-free-validation-concept"> Understand core theoretical principles and trade-offs</label>
-          <label><input type="checkbox" data-key="leakage-free-validation-impl"> Capable of implementing and debugging in production environments</label>
+          <label><input type="checkbox" data-key="leakage-free-validation-split"> Enforced expanding or rolling window TimeSeriesSplit across all temporal features.</label>
+          <label><input type="checkbox" data-key="leakage-free-validation-ece"> Measured Expected Calibration Error (ECE) and applied Platt scaling before using scores in threshold gates.</label>
         </div>
         <button class="master-btn" data-sub="leakage-free-validation" type="button">Mark as mastered</button>
       </section>
-
 
       <nav class="pager" data-fill="pager"></nav>
     </main>

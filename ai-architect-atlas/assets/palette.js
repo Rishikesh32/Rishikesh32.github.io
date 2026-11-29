@@ -151,7 +151,7 @@
 
     // Insert topbar Search pill if not present
     var topbarWrap = document.querySelector(".topbar .wrap");
-    if (topbarWrap && !document.getElementById("topbar-search-trigger")) {
+    if (topbarWrap && !document.getElementById("topbar-search-trigger") && !topbarWrap.querySelector(".topbar-search-trigger")) {
       var trigger = document.createElement("button");
       trigger.id = "topbar-search-trigger";
       trigger.type = "button";
