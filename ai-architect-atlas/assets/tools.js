@@ -1,11 +1,17 @@
 /* AI Architect Atlas — Interactive Systems Sizing, FinOps, Simulators & Decision Matrix */
 (function () {
   "use strict";
+  if (window.ArchitectTools) return;
 
   var modalContainer = null;
 
   function ensureModal() {
     if (modalContainer) return modalContainer;
+    var existing = document.getElementById("architect-modal-root");
+    if (existing) {
+      modalContainer = existing;
+      return existing;
+    }
     var el = document.createElement("div");
     el.id = "architect-modal-root";
     el.className = "arch-modal-overlay";

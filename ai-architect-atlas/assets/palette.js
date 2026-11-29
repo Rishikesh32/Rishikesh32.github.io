@@ -1,6 +1,7 @@
 /* AI Architect Atlas — Global Command Palette (Cmd+K / Ctrl+K) & Instant Search */
 (function () {
   "use strict";
+  if (window.ArchitectPalette) return;
 
   var items = [];
   var modal, input, list, selectedIndex = 0;
@@ -111,7 +112,13 @@
   }
 
   function createPaletteUI() {
-    if (document.getElementById("cmd-palette-root")) return;
+    var existing = document.getElementById("cmd-palette-root");
+    if (existing) {
+      modal = existing;
+      input = existing.querySelector(".cmd-palette-input");
+      list = existing.querySelector(".cmd-palette-results");
+      return;
+    }
 
     var root = document.createElement("div");
     root.id = "cmd-palette-root";
@@ -148,21 +155,6 @@
     });
 
     input.addEventListener("keydown", handleKeydown);
-
-    // Insert topbar Search pill if not present
-    var topbarWrap = document.querySelector(".topbar .wrap");
-    if (topbarWrap && !document.getElementById("topbar-search-trigger") && !topbarWrap.querySelector(".topbar-search-trigger")) {
-      var trigger = document.createElement("button");
-      trigger.id = "topbar-search-trigger";
-      trigger.type = "button";
-      trigger.className = "topbar-search-btn";
-      trigger.innerHTML = '<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="4.5"/><path d="M14 14l-3.8-3.8"/></svg><span>Search...</span><kbd>⌘K</kbd>';
-      trigger.addEventListener("click", openPalette);
-
-      var spacer = topbarWrap.querySelector(".spacer");
-      if (spacer) topbarWrap.insertBefore(trigger, spacer);
-      else topbarWrap.appendChild(trigger);
-    }
   }
 
   function handleKeydown(e) {
@@ -267,13 +259,22 @@
   function openPalette() {
     if (!items.length) initIndex();
     createPaletteUI();
+    if (!modal) {
+      modal = document.getElementById("cmd-palette-root");
+    }
+    if (!modal) return;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     isOpen = true;
-    input.value = "";
-    renderResults("");
-    setTimeout(function () { input.focus(); }, 40);
+    if (!input && modal) {
+      input = modal.querySelector(".cmd-palette-input");
+    }
+    if (input) {
+      input.value = "";
+      renderResults("");
+      setTimeout(function () { input.focus(); }, 40);
+    }
   }
 
   function closePalette() {

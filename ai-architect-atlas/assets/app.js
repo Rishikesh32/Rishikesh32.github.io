@@ -898,8 +898,8 @@
     if (BASE) {
       if (document.body.getAttribute("data-area")) { var ls = document.createElement("script"); ls.src = BASE + "lesson.js"; ls.async = false; document.body.appendChild(ls); }
       var es = document.createElement("script"); es.src = BASE + "engage.js"; es.async = false; document.body.appendChild(es);
-      var ps = document.createElement("script"); ps.src = BASE + "palette.js"; ps.async = false; document.body.appendChild(ps);
-      var ts = document.createElement("script"); ts.src = BASE + "tools.js"; ts.async = false; document.body.appendChild(ts);
+      if (!window.ArchitectPalette) { var ps = document.createElement("script"); ps.src = BASE + "palette.js"; ps.async = false; document.body.appendChild(ps); }
+      if (!window.ArchitectTools) { var ts = document.createElement("script"); ts.src = BASE + "tools.js"; ts.async = false; document.body.appendChild(ts); }
     }
     initCode();
     initAnimations();
