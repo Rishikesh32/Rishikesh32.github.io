@@ -1085,7 +1085,7 @@ html.app-loading body::after {
 }
 
 .cmd-palette-overlay {
-  position: fixed; inset: 0; z-index: 1000;
+  position: fixed; inset: 0; z-index: 99999;
   background: rgba(15, 12, 9, 0.65); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   display: flex; align-items: flex-start; justify-content: center; padding-top: clamp(60px, 12vh, 120px);
   opacity: 0; pointer-events: none; transition: opacity .15s ease;
@@ -1093,9 +1093,9 @@ html.app-loading body::after {
 .cmd-palette-overlay.open { opacity: 1; pointer-events: auto; }
 
 .cmd-palette-card {
-  width: min(640px, calc(100vw - 32px)); max-height: 72vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
-  background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35); overflow: hidden; transform: scale(0.97); transition: transform .15s ease;
+  width: min(720px, calc(100vw - 32px)); max-height: 74vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--line); overflow: hidden; transform: scale(0.97); transition: transform .15s ease;
 }
 .cmd-palette-overlay.open .cmd-palette-card { transform: scale(1); }
 
@@ -1123,9 +1123,9 @@ html.app-loading body::after {
 .cmd-palette-item.selected, .cmd-palette-item:hover { background: var(--surface-2); }
 .cmd-item-icon { font-size: 1.1rem; flex: none; }
 .cmd-item-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.cmd-item-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.cmd-item-title { font-weight: 600; font-size: .92rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cmd-item-cat { font: 500 .7rem var(--font-mono); color: var(--accent); white-space: nowrap; }
+.cmd-item-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cmd-item-title { font-weight: 600; font-size: .92rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.cmd-item-cat { font: 500 .7rem var(--font-mono); color: var(--accent); white-space: nowrap; flex-shrink: 0; }
 .cmd-item-desc { font-size: .8rem; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cmd-item-info mark { background: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--ink); font-weight: 700; border-radius: 2px; padding: 0 1px; }
 
@@ -1143,7 +1143,7 @@ html.app-loading body::after {
 
 /* ================= Architectural Tools, Calculators & Matrix Modals ================= */
 .arch-modal-overlay {
-  position: fixed; inset: 0; z-index: 1000;
+  position: fixed; inset: 0; z-index: 99999;
   background: rgba(15, 12, 9, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: center; padding: 20px;
   opacity: 0; pointer-events: none; transition: opacity .2s ease;
@@ -1439,6 +1439,7 @@ pre.code { position: relative; }
   display: none; flex-direction: column; gap: 3px; z-index: 9999;
 }
 .topbar-tool-dropdown:hover .topbar-dropdown-menu,
+.topbar-tool-dropdown.open .topbar-dropdown-menu,
 .topbar-tool-dropdown:focus-within .topbar-dropdown-menu {
   display: flex;
 }

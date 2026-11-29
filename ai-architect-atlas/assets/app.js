@@ -874,6 +874,19 @@
       if (spacer) {
         topbarWrap.insertBefore(nav, spacer);
       }
+
+      nav.querySelectorAll(".topbar-tool-dropdown > button").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var parent = btn.closest(".topbar-tool-dropdown");
+          var wasOpen = parent.classList.contains("open");
+          document.querySelectorAll(".topbar-tool-dropdown").forEach(function (d) { d.classList.remove("open"); });
+          if (!wasOpen) parent.classList.add("open");
+        });
+      });
+      document.addEventListener("click", function () {
+        document.querySelectorAll(".topbar-tool-dropdown").forEach(function (d) { d.classList.remove("open"); });
+      });
     }
   }
 
