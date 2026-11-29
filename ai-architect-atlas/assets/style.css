@@ -357,7 +357,7 @@ td { font-variant-numeric: tabular-nums; }
 .section-head h2 { font-size: var(--step-2); }
 .map-section { padding-block: 24px 48px; }
 .map-frame { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; overflow-x: auto; }
-.map-frame svg { display: block; min-width: 1060px; width: 100%; height: auto; color: var(--ink); font-family: var(--font-body); }
+.map-frame svg { display: block; min-width: 1532px; width: 100%; height: auto; color: var(--ink); font-family: var(--font-body); }
 .map-node rect.node-bg { fill: var(--surface); stroke: var(--line); stroke-width: 1.3; transition: stroke .15s, fill .15s; }
 .map-node:hover rect.node-bg, .map-node:focus rect.node-bg { fill: var(--surface-2); }
 .map-node .node-num { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-3); }
@@ -565,11 +565,19 @@ a.eg-continue:hover { filter: brightness(1.06); }
 /* ================= lesson app (3-panel step player) ================= */
 body.lesson-mode { overflow: hidden; }
 body.lesson-mode .topbar .crumb { display: none; }
+body.lesson-mode .topbar .wrap {
+  max-width: none;
+  width: 100%;
+  padding-left: 18px;
+  padding-right: 18px;
+}
 .app {
   display: grid; grid-template-columns: 262px minmax(0, 1fr) 340px; gap: 14px;
   height: calc(100dvh - var(--topbar-h) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   padding: 14px max(14px, env(safe-area-inset-right, 0px)) 14px max(14px, env(safe-area-inset-left, 0px));
   font-family: var(--font-body);
+  max-width: 100vw;
+  box-sizing: border-box;
 }
 .app .num { font-variant-numeric: tabular-nums; }
 .app-nav, .app-main, .app-panel { min-height: 0; min-width: 0; }

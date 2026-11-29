@@ -527,11 +527,33 @@
       });
     });
     s += edges;
+    var SHORT_TITLES = {
+      1: "Math & PyTorch Internals",
+      2: "Classical ML & Hybrids",
+      3: "Data Eng & Pipelines",
+      4: "Transformers & Attention",
+      5: "Next-Gen & MoE Models",
+      6: "Post-Training & RLVR",
+      7: "Serving Optimization",
+      8: "Quantization & Edge AI",
+      9: "GPU Clusters & Triton",
+      10: "Context & Memory Systems",
+      11: "Production RAG & Search",
+      12: "Agents & MCP Protocols",
+      13: "Computer-Use & Coding",
+      14: "Real-Time Speech & Audio",
+      15: "Generative Media & 3D",
+      16: "Text-to-SQL & Analytics",
+      17: "High-Stakes & Embodied AI",
+      18: "Evals & Observability",
+      19: "AI Security & Guardrails",
+      20: "System Design & FinOps"
+    };
     // nodes
     A.areas.forEach(function (a) {
       var p = pos[a.n];
       var d = areaDone(a), frac = d / a.subs.length;
-      var title = a.title.length > 24 ? a.title.replace("Retrieval-augmented generation", "RAG").replace("Safety, security & ethics", "Safety & security").replace("Inference & optimization", "Inference & speed") : a.title;
+      var title = SHORT_TITLES[a.n] || a.title;
       s += '<a class="map-node" href="topics/' + a.file + '" data-n="' + a.n + '">' +
         '<title>' + a.title + " — " + a.summary + "</title>" +
         '<rect class="node-bg" x="' + p.x + '" y="' + p.y + '" width="' + colW + '" height="' + nodeH + '" rx="9"/>' +

@@ -2,12 +2,12 @@
    Topic pages must use <section class="topic" id="SUBTOPIC_ID"> with the ids below. */
 window.ATLAS = {
   tiers: [
-    { id: "A", name: "Foundations & Data", blurb: "Math physics, PyTorch internals, classical hybrid ML & streaming data pipelines", color: "var(--t1)" },
-    { id: "B", name: "Frontier Model Internals", blurb: "Attention mechanics, MLA, MoE, SSMs, reasoning models & post-training RLVR", color: "var(--t2)" },
-    { id: "C", name: "Serving, Kernels & Infra", blurb: "Continuous batching, PagedAttention, quantization, Triton kernels & GPU clusters", color: "var(--t3)" },
-    { id: "D", name: "Context, RAG & Agents", blurb: "Context engineering, memory architectures, production RAG, MCP & multi-agent loops", color: "var(--t4)" },
-    { id: "E", name: "Multimodal, Realtime & Verticals", blurb: "Real-time voice WebRTC, generative world models, text-to-SQL, healthcare & embodied robotics", color: "var(--t5)" },
-    { id: "F", name: "Evaluation, Security & Leadership", blurb: "LLM-as-a-judge, prompt defense, supply-chain AI-BOM, FinOps & enterprise system design", color: "var(--t6)" }
+    { id: "A", name: "Foundations & Data", blurb: "Math physics & streaming ETL", color: "var(--t1)" },
+    { id: "B", name: "Frontier Model Internals", blurb: "Attention, MLA, MoE & reasoning", color: "var(--t2)" },
+    { id: "C", name: "Serving, Kernels & Infra", blurb: "PagedAttn, quantization & GPUs", color: "var(--t3)" },
+    { id: "D", name: "Context, RAG & Agents", blurb: "Memory, GraphRAG & MCP loops", color: "var(--t4)" },
+    { id: "E", name: "Multimodal & Verticals", blurb: "Realtime voice, 3D & text-to-SQL", color: "var(--t5)" },
+    { id: "F", name: "Evaluation & Leadership", blurb: "Evals, AI security & FinOps", color: "var(--t6)" }
   ],
   areas: [
     {
