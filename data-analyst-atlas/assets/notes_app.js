@@ -281,7 +281,7 @@
           html.push('        <div class="notes-steps-title">🔍 Step-by-Step Mathematical &amp; Algorithmic Logic:</div>');
           html.push('        <ol class="notes-steps-list">');
           f.step_by_step.forEach(function(st) {
-            html.push('          <li>' + escapeHtml(st) + '</li>');
+            html.push('          <li>' + escapeHtml(String(st).replace(/^\s*\d+\.\s*/, '')) + '</li>');
           });
           html.push('        </ol>');
           html.push('      </div>');
@@ -320,9 +320,10 @@
           html.push('      </div>');
         }
 
-        if (f.intuition) {
+        var intuitionText = f.intuition || f.explanation || '';
+        if (intuitionText) {
           html.push('      <div class="notes-formula-intuition">');
-          html.push('        <strong>Formula Intuition &amp; Physical Meaning:</strong> ' + escapeHtml(f.intuition));
+          html.push('        <strong>Formula Intuition &amp; Physical Meaning:</strong> ' + escapeHtml(intuitionText));
           html.push('      </div>');
         }
 
@@ -368,9 +369,9 @@
           delimiters: [
             {left: '$$', right: '$$', display: true},
             {left: '\\[', right: '\\]', display: true},
-            {left: '\\(', right: '\\)', display: false},
-            {left: '$', right: '$', display: false}
+            {left: '\\(', right: '\\)', display: false}
           ],
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
           throwOnError: false
         });
       }
@@ -592,37 +593,89 @@
     setTimeout(function() { URL.revokeObjectURL(url); }, 2000);
   }
 
+  function formatInlineMd(rawEscaped) {
+    return rawEscaped
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
   function formatProse(text) {
     if (!text) return "";
-    
+
+    var blocks = [];
+    function stash(htmlStr) {
+      var token = "___NOTES_BLK_" + blocks.length + "___";
+      blocks.push(htmlStr);
+      return "\n\n" + token + "\n\n";
+    }
+
     // 1. Extract triple-backtick code blocks first
-    var codeBlocks = [];
     var processed = text.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, function(match, lang, code) {
-      var placeholder = "___CODE_BLOCK_" + codeBlocks.length + "___";
-      codeBlocks.push(
+      return stash(
         '<div class="notes-code-card">' +
         '  <div class="notes-code-header"><span>' + escapeHtml((lang || "python").toUpperCase()) + ' IMPLEMENTATION</span></div>' +
         '  <pre class="notes-code-pre"><code>' + escapeHtml(code.trim()) + '</code></pre>' +
         '</div>'
       );
-      return placeholder;
     });
 
-    // 2. Escape HTML
-    var h = escapeHtml(processed);
-
-    // 3. Format markdown formatting
-    h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-    h = h.replace(/`([^`]+)`/g, "<code>$1</code>");
-    h = h.replace(/\n\n/g, "</p><p>");
-    h = h.replace(/\n/g, "<br>");
-
-    // 4. Restore code blocks
-    codeBlocks.forEach(function(cbHtml, idx) {
-      h = h.replace("___CODE_BLOCK_" + idx + "___", "</p>" + cbHtml + "<p>");
+    // 2. Extract markdown tables (lines starting with |)
+    processed = processed.replace(/((?:^\|.*\|[ \t]*(?:\n|$)){2,})/gm, function(tblBlock) {
+      var rows = tblBlock.trim().split('\n').map(function(r) { return r.trim(); }).filter(Boolean);
+      if (rows.length < 2 || rows[1].indexOf('---') < 0) return tblBlock;
+      var parseCells = function(rowStr) {
+        return rowStr.replace(/^\|/, '').replace(/\|$/, '').split('|').map(function(c) {
+          return formatInlineMd(escapeHtml(c.replace(/\\\|/g, '|').trim()));
+        });
+      };
+      var headers = parseCells(rows[0]);
+      var bodyRows = rows.slice(2).map(parseCells);
+      var out = ['<div class="notes-table-wrap"><table class="notes-inline-table"><thead><tr>'];
+      headers.forEach(function(hd) { out.push('<th>' + hd + '</th>'); });
+      out.push('</tr></thead><tbody>');
+      bodyRows.forEach(function(br) {
+        out.push('<tr>');
+        br.forEach(function(cell) { out.push('<td>' + cell + '</td>'); });
+        out.push('</tr>');
+      });
+      out.push('</tbody></table></div>');
+      return stash(out.join(''));
     });
 
-    return "<p>" + h + "</p>";
+    // 3. Extract #### and ### headings
+    processed = processed.replace(/^#{3,4}\s+(.+)$/gm, function(match, headingText) {
+      var isExample = /worked example/i.test(headingText);
+      var cls = isExample ? 'notes-inline-heading example' : 'notes-inline-heading';
+      return stash('<div class="' + cls + '">' + formatInlineMd(escapeHtml(headingText.trim())) + '</div>');
+    });
+
+    // 4. Split paragraphs & bullet lists cleanly
+    var chunks = processed.split(/\n{2,}/);
+    var rendered = chunks.map(function(chunk) {
+      var trimmed = chunk.trim();
+      if (!trimmed) return '';
+      var placeholderMatch = trimmed.match(/^___NOTES_BLK_(\d+)___$/);
+      if (placeholderMatch) {
+        return blocks[parseInt(placeholderMatch[1], 10)];
+      }
+      var lines = trimmed.split('\n');
+      var allBullets = lines.every(function(l) { return /^\s*-\s+/.test(l); });
+      if (allBullets) {
+        var lis = lines.map(function(l) {
+          return '<li>' + formatInlineMd(escapeHtml(l.replace(/^\s*-\s+/, ''))) + '</li>';
+        }).join('');
+        return '<ul class="notes-inline-list">' + lis + '</ul>';
+      }
+      return '<p>' + formatInlineMd(escapeHtml(trimmed)).replace(/\n/g, '<br>') + '</p>';
+    }).filter(Boolean).join('');
+
+    // Fallback if any placeholder stayed inline
+    blocks.forEach(function(blkHtml, idx) {
+      rendered = rendered.replace("___NOTES_BLK_" + idx + "___", blkHtml);
+    });
+
+    return rendered;
   }
 
   function escapeHtml(str) {

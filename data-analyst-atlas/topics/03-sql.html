@@ -95,170 +95,634 @@
         </figure>
       </div>
 
+      <!-- ═══════════════════════════════════════════════════════ 03.1 ═══════════════════════════════════════════════════════ -->
       <section class="topic" id="select">
         <header class="topic-head">
           <p class="eyebrow">03.1 · Query foundations</p>
           <h2>SELECT, filtering &amp; sorting</h2>
         </header>
 
-        <p class="lead">The SELECT statement retrieves rows and columns from database tables. Writing disciplined queries requires understanding three-valued logic, explicit column projection, and deterministic sorting.</p>
+        <p class="lead">The <code>SELECT</code> statement retrieves rows and columns from database tables. Writing disciplined queries requires understanding column projection, three-valued logic with <code>NULL</code>, and deterministic sorting.</p>
 
-        <h3>Column Projection and Three-Valued Logic</h3>
-        <p>In production analytics, avoid <code>SELECT *</code>. Explicitly naming required columns reduces network bandwidth, memory consumption, and I/O costs. In columnar data warehouses (Snowflake, BigQuery, Redshift), reading unneeded columns directly inflates query billing.</p>
-
-        <div class="callout trap">
-          <h4>The NULL and Three-Valued Logic Trap</h4>
-          <p>In SQL, comparisons with <code>NULL</code> evaluate neither to <code>TRUE</code> nor to <code>FALSE</code>, but to <code>UNKNOWN</code>. Writing <code>WHERE status != 'cancelled'</code> will <strong>drop all rows where status is NULL</strong>! To safely include them, write <code>WHERE status != 'cancelled' OR status IS NULL</code>, or use <code>COALESCE(status, '') != 'cancelled'</code>.</p>
+        <div class="callout why">
+          <span class="callout-title">Why it matters for analysts</span>
+          <p>In columnar cloud warehouses like BigQuery and Snowflake, <code>SELECT *</code> scans every column on disk and drives up query cost, while misunderstanding <code>NULL</code> silently drops real customer orders from revenue reports.</p>
         </div>
 
-        <h3>Deterministic Ordering</h3>
-        <p>Without an explicit <code>ORDER BY</code> clause, relational database tables are unordered mathematical sets. The order in which rows return is non-deterministic and can vary between identical query runs. For predictable pagination with <code>LIMIT</code> and <code>OFFSET</code>, always include a unique tie-breaker column (such as primary key <code>id</code>) in the sort list.</p>
+        <h3>Column Projection and Filtering</h3>
+        <p>In production analytics, avoid <code>SELECT *</code>. Explicitly naming required columns reduces network bandwidth, memory consumption, and billing. Use <code>WHERE</code> to filter candidate rows using comparison operators (<code>=</code>, <code>&gt;=</code>, <code>IN</code>, <code>BETWEEN</code>, <code>LIKE</code>) and computed expressions.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Sample orders table &amp; explicit projection</span>
+          <p>Suppose our <code>orders</code> table has 5 rows:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>order_id</th><th>customer_id</th><th>channel</th><th>amount</th><th>status</th><th>coupon_code</th></tr></thead>
+              <tbody>
+                <tr><td>101</td><td>1</td><td>web</td><td>120.00</td><td>completed</td><td>SAVE10</td></tr>
+                <tr><td>102</td><td>2</td><td>mobile</td><td>45.00</td><td>cancelled</td><td>NULL</td></tr>
+                <tr><td>103</td><td>1</td><td>web</td><td>85.00</td><td>completed</td><td>NULL</td></tr>
+                <tr><td>104</td><td>3</td><td>mobile</td><td>210.00</td><td>NULL</td><td>VIP20</td></tr>
+                <tr><td>105</td><td>4</td><td>web</td><td>60.00</td><td>completed</td><td>SAVE10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>To pull only high-value web orders without scanning unnecessary columns:</p>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  order_id,
+  customer_id,
+  amount,
+  <span class="k">ROUND</span>(amount * 0.9, 2) <span class="k">AS</span> net_after_fee
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> channel = <span class="s">'web'</span>
+  <span class="k">AND</span> amount &gt;= 80;</code></pre>
+          <p><strong>Output (2 rows):</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>order_id</th><th>customer_id</th><th>amount</th><th>net_after_fee</th></tr></thead>
+              <tbody>
+                <tr><td>101</td><td>1</td><td>120.00</td><td>108.00</td></tr>
+                <tr><td>103</td><td>1</td><td>85.00</td><td>76.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Three-Valued Logic &amp; Handling NULL</h3>
+        <p>In SQL, <code>NULL</code> means "missing or unknown"—not zero and not an empty string. Comparing anything to <code>NULL</code> with <code>=</code> or <code>!=</code> evaluates to <code>UNKNOWN</code>, which <code>WHERE</code> drops. Always test for missingness with <code>IS NULL</code> / <code>IS NOT NULL</code>, or substitute defaults with <code>COALESCE(col, fallback)</code>.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Why status != 'cancelled' drops order 104</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- BUG: order 104 has status = NULL, so NULL != 'cancelled' is UNKNOWN (dropped!)</span>
+<span class="k">SELECT</span> order_id, status <span class="k">FROM</span> orders
+<span class="k">WHERE</span> status != <span class="s">'cancelled'</span>;
+<span class="c">-- Returns: 101, 103, 105  (order 104 is missing!)</span>
+
+<span class="c">-- FIX: explicitly keep NULLs or wrap with COALESCE</span>
+<span class="k">SELECT</span>
+  order_id,
+  <span class="k">COALESCE</span>(status, <span class="s">'pending'</span>) <span class="k">AS</span> clean_status
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="k">COALESCE</span>(status, <span class="s">'pending'</span>) != <span class="s">'cancelled'</span>;
+<span class="c">-- Returns: 101 (completed), 103 (completed), 104 (pending), 105 (completed)</span></code></pre>
+        </div>
+
+        <h3>Deterministic Ordering &amp; Pagination</h3>
+        <p>Without an explicit <code>ORDER BY</code> clause, relational tables are unordered mathematical sets—row order can change between identical runs. When paginating with <code>LIMIT</code> and <code>OFFSET</code>, always append a unique tie-breaker column (such as primary key <code>order_id</code>) so tied rows never jump between pages.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Top orders with deterministic tie-breaking</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- Fetch top 3 largest non-cancelled orders; break amount ties by order_id</span>
+<span class="k">SELECT</span> order_id, channel, amount
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> <span class="k">COALESCE</span>(status, <span class="s">''</span>) != <span class="s">'cancelled'</span>
+<span class="k">ORDER BY</span> amount <span class="k">DESC</span>, order_id <span class="k">ASC</span>
+<span class="k">LIMIT</span> 3 <span class="k">OFFSET</span> 0;</code></pre>
+          <p><strong>Output:</strong> <code>(104, mobile, 210.00)</code>, <code>(101, web, 120.00)</code>, <code>(103, web, 85.00)</code>.</p>
+        </div>
+
+        <div class="keyideas">
+          <span class="callout-title">Key ideas</span>
+          <ul>
+            <li>Select explicit column names instead of <code>SELECT *</code> to lower warehouse scan costs.</li>
+            <li><code>WHERE</code> runs before <code>SELECT</code>, so column aliases defined in <code>SELECT</code> cannot be used in <code>WHERE</code>.</li>
+            <li><code>NULL</code> is unknown: use <code>IS NULL</code> or <code>COALESCE()</code> instead of <code>=</code> or <code>!=</code>.</li>
+            <li>Include a unique primary key as the final column in <code>ORDER BY</code> for deterministic <code>LIMIT</code> results.</li>
+          </ul>
+        </div>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Common mistakes</span>
+          <ul>
+            <li>Writing <code>WHERE status != 'cancelled'</code> and accidentally losing rows where <code>status IS NULL</code>.</li>
+            <li>Writing <code>WHERE coupon_code = NULL</code> (always returns 0 rows) instead of <code>IS NULL</code>.</li>
+            <li>Filtering on a <code>SELECT</code> alias like <code>WHERE net_after_fee &gt; 100</code>, which throws an "unknown column" error in standard SQL.</li>
+          </ul>
+        </div>
       </section>
 
+      <!-- ═══════════════════════════════════════════════════════ 03.2 ═══════════════════════════════════════════════════════ -->
       <section class="topic" id="aggregation">
         <header class="topic-head">
           <p class="eyebrow">03.2 · Summarizing sets</p>
           <h2>Aggregation &amp; GROUP BY</h2>
         </header>
 
-        <p class="lead">Aggregations collapse multiple rows into single summary metrics. Mastering GROUP BY semantics and distinguishing between row-level filters and group-level filters is vital for metric computation.</p>
-
-        <h3>The Mechanics of GROUP BY</h3>
-        <p>The <code>GROUP BY</code> clause defines the grain of the output. In standard SQL, every column in the <code>SELECT</code> clause must either be listed in the <code>GROUP BY</code> clause or wrapped inside an aggregate function (e.g. <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MIN</code>, <code>MAX</code>).</p>
-
-        <pre class="code"><code>SELECT 
-  channel,
-  DATE_TRUNC('month', order_date) AS order_month,
-  COUNT(DISTINCT customer_id)      AS active_customers,
-  SUM(revenue)                     AS total_revenue,
-  ROUND(AVG(revenue), 2)           AS aov
-FROM orders
-WHERE status = 'completed'
-GROUP BY 1, 2
-HAVING SUM(revenue) >= 10000;</code></pre>
+        <p class="lead">Aggregations collapse multiple rows into summary metrics. Mastering <code>GROUP BY</code> grain, how aggregates handle <code>NULL</code>, and the difference between row filters (<code>WHERE</code>) and group filters (<code>HAVING</code>) prevents silent metric inflation.</p>
 
         <div class="callout why">
-          <h4>WHERE vs HAVING</h4>
+          <span class="callout-title">Why it matters for analysts</span>
+          <p>Every KPI dashboard—monthly active customers, average order value (AOV), conversion rate—depends on collapsing raw transaction rows to the exact reporting grain without counting duplicates or misfiltering groups.</p>
+        </div>
+
+        <h3>COUNT(*), COUNT(col), and COUNT(DISTINCT col)</h3>
+        <p>Not all counts measure the same thing. <code>COUNT(*)</code> counts every row in the group; <code>COUNT(col)</code> skips rows where <code>col</code> is <code>NULL</code>; and <code>COUNT(DISTINCT col)</code> counts unique non-null values.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Comparing all three COUNT variants</span>
+          <p>Running on the 5-row <code>orders</code> table above (where <code>coupon_code</code> is NULL on rows 102 and 103, and <code>customer_id = 1</code> appears twice):</p>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  <span class="k">COUNT</span>(*)                    <span class="k">AS</span> total_orders,
+  <span class="k">COUNT</span>(coupon_code)          <span class="k">AS</span> orders_with_coupon,
+  <span class="k">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> unique_customers,
+  <span class="k">SUM</span>(amount)                 <span class="k">AS</span> gross_revenue
+<span class="k">FROM</span> orders;</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>total_orders</th><th>orders_with_coupon</th><th>unique_customers</th><th>gross_revenue</th></tr></thead>
+              <tbody>
+                <tr><td>5</td><td>3</td><td>4</td><td>520.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>The Mechanics of GROUP BY, WHERE &amp; HAVING</h3>
+        <p>The <code>GROUP BY</code> clause defines the output grain: every non-aggregated column in <code>SELECT</code> must appear in <code>GROUP BY</code>. Remember the two filtering stages:</p>
+        <ul>
+          <li><strong>WHERE:</strong> Filters individual rows <em>before</em> groups are formed (cannot reference <code>SUM()</code> or <code>COUNT()</code>).</li>
+          <li><strong>HAVING:</strong> Filters aggregated group buckets <em>after</em> <code>GROUP BY</code> computes the summaries.</li>
+        </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Channel summary with WHERE + GROUP BY + HAVING</span>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  channel,
+  <span class="k">COUNT</span>(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> active_customers,
+  <span class="k">SUM</span>(amount)                 <span class="k">AS</span> completed_revenue,
+  <span class="k">ROUND</span>(<span class="k">AVG</span>(amount), 2)       <span class="k">AS</span> aov
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> status = <span class="s">'completed'</span>    <span class="c">-- Step 1: keep only rows 101 ($120), 103 ($85), 105 ($60)</span>
+<span class="k">GROUP BY</span> channel              <span class="c">-- Step 2: all 3 completed rows are 'web' (sum = $265)</span>
+<span class="k">HAVING</span> <span class="k">SUM</span>(amount) &gt;= 200;    <span class="c">-- Step 3: keep channels with >= $200 completed revenue</span></code></pre>
+          <p><strong>Output:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>channel</th><th>active_customers</th><th>completed_revenue</th><th>aov</th></tr></thead>
+              <tbody>
+                <tr><td>web</td><td>2</td><td>265.00</td><td>88.33</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Notice <code>mobile</code> disappeared in Step 1 because order 102 was <code>cancelled</code> and order 104 had <code>NULL</code> status. If mobile had a completed $50 order, Step 3 (<code>HAVING</code>) would drop it after grouping.</p>
+        </div>
+
+        <h3>Conditional Aggregation (Pivot-Style Metrics)</h3>
+        <p>Using <code>CASE WHEN</code> inside <code>SUM()</code> or <code>COUNT()</code> computes multiple segment metrics in one pass without extra joins.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Revenue breakdown by status in one table scan</span>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  channel,
+  <span class="k">SUM</span>(<span class="k">CASE WHEN</span> status = <span class="s">'completed'</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> completed_rev,
+  <span class="k">SUM</span>(<span class="k">CASE WHEN</span> status = <span class="s">'cancelled'</span> <span class="k">THEN</span> amount <span class="k">ELSE</span> 0 <span class="k">END</span>) <span class="k">AS</span> cancelled_rev
+<span class="k">FROM</span> orders
+<span class="k">GROUP BY</span> channel;</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>channel</th><th>completed_rev</th><th>cancelled_rev</th></tr></thead>
+              <tbody>
+                <tr><td>web</td><td>265.00</td><td>0.00</td></tr>
+                <tr><td>mobile</td><td>0.00</td><td>45.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="keyideas">
+          <span class="callout-title">Key ideas</span>
           <ul>
-            <li><strong>WHERE:</strong> Filters individual candidate rows <em>before</em> aggregation takes place. Cannot contain aggregate functions.</li>
-            <li><strong>HAVING:</strong> Filters aggregated group buckets <em>after</em> the grouping and aggregation are computed.</li>
+            <li>Every non-aggregated column in <code>SELECT</code> must appear in <code>GROUP BY</code>.</li>
+            <li><code>WHERE</code> filters raw rows before grouping; <code>HAVING</code> filters summary buckets after grouping.</li>
+            <li><code>COUNT(*)</code> counts all rows; <code>COUNT(col)</code> ignores <code>NULL</code>s; <code>AVG(col)</code> divides only by non-null rows.</li>
+            <li><code>SUM(CASE WHEN ... THEN ... ELSE 0 END)</code> builds clean pivot summaries in a single scan.</li>
+          </ul>
+        </div>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Common mistakes</span>
+          <ul>
+            <li>Putting an aggregate like <code>WHERE SUM(amount) &gt; 1000</code> inside <code>WHERE</code> instead of <code>HAVING</code>.</li>
+            <li>Assuming <code>AVG(discount)</code> treats <code>NULL</code> as <code>0</code>—it ignores <code>NULL</code> rows completely, overstating average discount unless you write <code>AVG(COALESCE(discount, 0))</code>.</li>
           </ul>
         </div>
       </section>
 
+      <!-- ═══════════════════════════════════════════════════════ 03.3 ═══════════════════════════════════════════════════════ -->
       <section class="topic" id="joins">
         <header class="topic-head">
           <p class="eyebrow">03.3 · Combining relations</p>
           <h2>Joins</h2>
         </header>
 
-        <p class="lead">Real business data is normalized across relational entities. Joins allow you to stitch tables together based on shared keys. Knowing the differences between join types prevents subtle data loss and accidental duplicate fan-outs.</p>
+        <p class="lead">Real business data is normalized across separate tables. Joins stitch tables together based on shared keys. Knowing how each join treats unmatched rows—and spotting duplicate keys before they multiply metrics—is essential for accurate reporting.</p>
 
-        <h3>Join Archetypes</h3>
+        <div class="callout why">
+          <span class="callout-title">Why it matters for analysts</span>
+          <p>The two deadliest bugs in analytics SQL are accidental <code>INNER JOIN</code> filters (quietly deleting orders from new/unregistered customers) and one-to-many fan-outs (silently doubling or tripling company revenue).</p>
+        </div>
+
+        <h3>Join Archetypes With Sample Tables</h3>
+        <p>Consider two small tables—<code>orders_small</code> (3 rows) and <code>customers</code> (3 rows). Notice order <code>o3</code> has <code>cust_id = 99</code> (no matching customer) and customer <code>3 (Cy)</code> has placed no orders:</p>
+
+        <div class="grid-2">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="3">orders_small (left)</th></tr><tr><th>order_id</th><th>cust_id</th><th>amount</th></tr></thead>
+              <tbody>
+                <tr><td>o1</td><td>1</td><td>50</td></tr>
+                <tr><td>o2</td><td>2</td><td>80</td></tr>
+                <tr><td>o3</td><td>99</td><td>30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th colspan="2">customers (right)</th></tr><tr><th>id</th><th>name</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Ana</td></tr>
+                <tr><td>2</td><td>Ben</td></tr>
+                <tr><td>3</td><td>Cy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <ul>
-          <li><strong>INNER JOIN:</strong> Returns rows only when the join condition matches in both the left and right tables. Unmatched rows in either table are discarded.</li>
-          <li><strong>LEFT (OUTER) JOIN:</strong> Preserves all rows from the left table. If no matching row exists on the right, right-side columns are filled with <code>NULL</code>.</li>
-          <li><strong>FULL OUTER JOIN:</strong> Preserves all rows from both tables, filling unmatched columns on either side with <code>NULL</code>.</li>
-          <li><strong>CROSS JOIN:</strong> Computes the Cartesian product, pairing every row of the left table with every row of the right table (\(N \times M\) rows).</li>
+          <li><strong>INNER JOIN:</strong> Returns only rows that match in both tables (unmatched <code>o3</code> and <code>Cy</code> are dropped).</li>
+          <li><strong>LEFT (OUTER) JOIN:</strong> Preserves every row from the left table; unmatched right columns become <code>NULL</code>.</li>
+          <li><strong>FULL OUTER JOIN:</strong> Preserves every row from both tables, filling <code>NULL</code> on whichever side has no match.</li>
+          <li><strong>CROSS JOIN:</strong> Pairs every left row with every right row (\(3 \times 3 = 9\) rows), useful for building date/product grids.</li>
         </ul>
 
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Comparing INNER, LEFT, and FULL OUTER JOIN outputs</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- 1. INNER JOIN (returns 2 rows: o1, o2 — drops o3 and Cy!)</span>
+<span class="k">SELECT</span> o.order_id, c.name, o.amount
+<span class="k">FROM</span> orders_small o
+<span class="k">INNER JOIN</span> customers c <span class="k">ON</span> o.cust_id = c.id;
+
+<span class="c">-- 2. LEFT JOIN (returns all 3 orders; o3 gets name = NULL)</span>
+<span class="k">SELECT</span> o.order_id, c.name, o.amount
+<span class="k">FROM</span> orders_small o
+<span class="k">LEFT JOIN</span> customers c <span class="k">ON</span> o.cust_id = c.id;
+
+<span class="c">-- 3. FULL OUTER JOIN (returns 4 rows: o1, o2, o3, plus Cy with NULL order_id)</span>
+<span class="k">SELECT</span> o.order_id, c.name, o.amount
+<span class="k">FROM</span> orders_small o
+<span class="k">FULL OUTER JOIN</span> customers c <span class="k">ON</span> o.cust_id = c.id;</code></pre>
+          <p><strong>LEFT JOIN Result (3 rows, preserves all $160 revenue):</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>order_id</th><th>name</th><th>amount</th></tr></thead>
+              <tbody>
+                <tr><td>o1</td><td>Ana</td><td>50</td></tr>
+                <tr><td>o2</td><td>Ben</td><td>80</td></tr>
+                <tr><td>o3</td><td><em>NULL</em></td><td>30</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div class="callout trap">
-          <h4>The Fan-Out Multiplication Bug</h4>
-          <p>If you join an <code>orders</code> table (1 row per order) to an <code>order_items</code> table (multiple rows per order) on <code>order_id</code>, and then sum <code>orders.total_amount</code>, each order's total is multiplied by its number of items! Always aggregate the child table to the parent grain before joining, or calculate measures at the item grain.</p>
+          <h4>The Fan-Out Multiplication Bug (One-to-Many Join)</h4>
+          <p>If an <code>orders</code> row ($100) has 3 matching rows in <code>order_items</code>, joining them directly produces 3 rows—each still carrying <code>orders.amount = $100</code>. Summing <code>orders.amount</code> reports <strong>$300 instead of $100</strong>!</p>
+        </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Fixing a Fan-Out Bug by Pre-Aggregating</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- WRONG: order 101 has 3 items -> shipping_fee ($10) is counted 3 times ($30)!</span>
+<span class="k">SELECT</span> <span class="k">SUM</span>(o.shipping_fee) <span class="k">AS</span> wrong_shipping_total
+<span class="k">FROM</span> orders o
+<span class="k">JOIN</span> order_items i <span class="k">ON</span> o.order_id = i.order_id;
+
+<span class="c">-- RIGHT: aggregate child table to order grain FIRST, then join 1-to-1</span>
+<span class="k">WITH</span> item_totals <span class="k">AS</span> (
+  <span class="k">SELECT</span> order_id, <span class="k">COUNT</span>(*) <span class="k">AS</span> item_count, <span class="k">SUM</span>(line_price) <span class="k">AS</span> items_subtotal
+  <span class="k">FROM</span> order_items
+  <span class="k">GROUP BY</span> order_id
+)
+<span class="k">SELECT</span>
+  o.order_id,
+  it.item_count,
+  it.items_subtotal + o.shipping_fee <span class="k">AS</span> exact_order_total
+<span class="k">FROM</span> orders o
+<span class="k">LEFT JOIN</span> item_totals it <span class="k">ON</span> o.order_id = it.order_id;</code></pre>
+        </div>
+
+        <div class="keyideas">
+          <span class="callout-title">Key ideas</span>
+          <ul>
+            <li>Always check row counts before and after a join (<code>COUNT(*)</code>) to catch silent drops or fan-outs.</li>
+            <li>Use <code>LEFT JOIN</code> when your left table holds facts (orders, events) you must never drop.</li>
+            <li>Aggregate many-side child tables to the parent grain in a CTE before joining to avoid multiplying parent amounts.</li>
+          </ul>
+        </div>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Common mistakes</span>
+          <ul>
+            <li>Adding a right-table filter in <code>WHERE</code> (<code>LEFT JOIN customers c ... WHERE c.country = 'US'</code>), which turns your <code>LEFT JOIN</code> into an <code>INNER JOIN</code> by dropping unmatched <code>NULL</code> rows. Put right-table conditions inside <code>ON ... AND c.country = 'US'</code> instead.</li>
+            <li>Joining on non-unique columns or keys with <code>NULL</code>s without understanding key cardinality (1:1 vs 1:N vs M:N).</li>
+          </ul>
         </div>
       </section>
 
+      <!-- ═══════════════════════════════════════════════════════ 03.4 ═══════════════════════════════════════════════════════ -->
       <section class="topic" id="subqueries">
         <header class="topic-head">
           <p class="eyebrow">03.4 · Modular query architecture</p>
           <h2>Subqueries &amp; CTEs</h2>
         </header>
 
-        <p class="lead">Complex analytical questions require multi-stage data processing. Common Table Expressions (CTEs) transform unreadable nested subqueries into clean, modular, top-down pipelines.</p>
-
-        <h3>Common Table Expressions (WITH Clauses)</h3>
-        <p>CTEs create named temporary result sets that exist only within the execution scope of a single query. They improve maintainability and enable recursive processing:</p>
-
-        <pre class="code"><code>WITH first_orders AS (
-  SELECT 
-    customer_id, 
-    MIN(order_date) AS first_order_date
-  FROM orders
-  GROUP BY customer_id
-),
-cohort_size AS (
-  SELECT 
-    DATE_TRUNC('month', first_order_date) AS cohort_month,
-    COUNT(customer_id)                    AS new_users
-  FROM first_orders
-  GROUP BY 1
-)
-SELECT * FROM cohort_size ORDER BY cohort_month;</code></pre>
+        <p class="lead">Complex analytical questions require multi-stage transformations. Common Table Expressions (CTEs) break nested subqueries into clean, readable, top-down steps that teammates can audit effortlessly.</p>
 
         <div class="callout why">
+          <span class="callout-title">Why it matters for analysts</span>
+          <p>Inside-out nested subqueries take minutes to decipher and hide subtle bugs. CTEs mirror how analysts think—Step 1: clean, Step 2: compute first order, Step 3: aggregate cohort—and let you test each intermediate step independently.</p>
+        </div>
+
+        <h3>Common Table Expressions (WITH Clauses)</h3>
+        <p>A CTE creates a named temporary result set scoped to one query. Each CTE can reference any earlier CTE defined above it.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Monthly new-user cohorts using chained CTEs</span>
+          <pre class="code" data-lang="sql"><code><span class="k">WITH</span> first_orders <span class="k">AS</span> (
+  <span class="c">-- Step 1: find each customer's very first completed order date</span>
+  <span class="k">SELECT</span>
+    customer_id,
+    <span class="k">MIN</span>(order_date) <span class="k">AS</span> first_order_date
+  <span class="k">FROM</span> orders
+  <span class="k">WHERE</span> status = <span class="s">'completed'</span>
+  <span class="k">GROUP BY</span> customer_id
+),
+cohort_size <span class="k">AS</span> (
+  <span class="c">-- Step 2: count how many new customers started in each month</span>
+  <span class="k">SELECT</span>
+    <span class="k">DATE_TRUNC</span>(<span class="s">'month'</span>, first_order_date) <span class="k">AS</span> cohort_month,
+    <span class="k">COUNT</span>(customer_id)                    <span class="k">AS</span> new_users
+  <span class="k">FROM</span> first_orders
+  <span class="k">GROUP BY</span> 1
+)
+<span class="k">SELECT</span> cohort_month, new_users
+<span class="k">FROM</span> cohort_size
+<span class="k">ORDER BY</span> cohort_month;</code></pre>
+          <p><strong>Sample Output:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>cohort_month</th><th>new_users</th></tr></thead>
+              <tbody>
+                <tr><td>2026-01-01</td><td>412</td></tr>
+                <tr><td>2026-02-01</td><td>538</td></tr>
+                <tr><td>2026-03-01</td><td>605</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Scalar Subqueries vs Correlated Subqueries</h3>
+        <p>A <strong>scalar subquery</strong> runs once and returns a single value (like an overall average). A <strong>correlated subquery</strong> references a column from the outer row and re-evaluates per row—often cleaner and faster when rewritten as a CTE or window function.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Finding orders above the company average</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- Scalar subquery runs once: finds all orders above overall average ($104)</span>
+<span class="k">SELECT</span> order_id, customer_id, amount
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> amount &gt; (<span class="k">SELECT AVG</span>(amount) <span class="k">FROM</span> orders);
+
+<span class="c">-- Correlated subquery: orders above THAT customer's own average</span>
+<span class="k">SELECT</span> o.order_id, o.customer_id, o.amount
+<span class="k">FROM</span> orders o
+<span class="k">WHERE</span> o.amount &gt; (
+  <span class="k">SELECT AVG</span>(o2.amount)
+  <span class="k">FROM</span> orders o2
+  <span class="k">WHERE</span> o2.customer_id = o.customer_id
+);</code></pre>
+        </div>
+
+        <div class="callout trap">
           <h4>NOT EXISTS vs NOT IN with NULLs</h4>
-          <p>Always prefer <code>WHERE NOT EXISTS (...)</code> over <code>WHERE id NOT IN (...)</code> when testing for non-existence. If the subquery in a <code>NOT IN</code> statement returns even a single row with a <code>NULL</code> value, the entire predicate evaluates to <code>UNKNOWN</code>, returning zero rows.</p>
+          <p>Always prefer <code>WHERE NOT EXISTS (...)</code> over <code>WHERE id NOT IN (...)</code>. If a <code>NOT IN</code> subquery returns even a single <code>NULL</code>, the condition becomes <code>id != 1 AND id != NULL</code> = <code>UNKNOWN</code> for <strong>every row</strong>, returning zero rows!</p>
+        </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Why NOT IN breaks when one NULL appears</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- Suppose churned_users contains (2, NULL)</span>
+<span class="c">-- BUG: returns 0 rows even for active user id = 1!</span>
+<span class="k">SELECT</span> id, name <span class="k">FROM</span> customers
+<span class="k">WHERE</span> id <span class="k">NOT IN</span> (<span class="k">SELECT</span> user_id <span class="k">FROM</span> churned_users);
+
+<span class="c">-- SAFE: NOT EXISTS ignores NULLs and works reliably</span>
+<span class="k">SELECT</span> c.id, c.name
+<span class="k">FROM</span> customers c
+<span class="k">WHERE NOT EXISTS</span> (
+  <span class="k">SELECT</span> 1 <span class="k">FROM</span> churned_users cu
+  <span class="k">WHERE</span> cu.user_id = c.id
+);</code></pre>
+        </div>
+
+        <div class="keyideas">
+          <span class="callout-title">Key ideas</span>
+          <ul>
+            <li>Chain multiple CTEs with commas inside a single <code>WITH</code> keyword at the top of the query.</li>
+            <li>Use scalar subqueries for single-number comparisons, or replace correlated subqueries with window functions for speed.</li>
+            <li>Always use <code>NOT EXISTS</code> (or a <code>LEFT JOIN ... WHERE right.id IS NULL</code> anti-join) instead of <code>NOT IN</code>.</li>
+          </ul>
         </div>
       </section>
 
+      <!-- ═══════════════════════════════════════════════════════ 03.5 ═══════════════════════════════════════════════════════ -->
       <section class="topic" id="window">
         <header class="topic-head">
           <p class="eyebrow">03.5 · Advanced analytical calculations</p>
           <h2>Window functions</h2>
         </header>
 
-        <p class="lead">Unlike GROUP BY, which collapses individual rows into a single summary row, window functions compute metrics across sets of rows that are related to the current row <strong>without collapsing the underlying row grain</strong>.</p>
+        <p class="lead">Unlike <code>GROUP BY</code>, which collapses rows into one summary per group, window functions compute metrics across related rows (a "window") <strong>while keeping every original row intact</strong>.</p>
 
-        <h3>Core Window Function Classes</h3>
+        <div class="callout why">
+          <span class="callout-title">Why it matters for analysts</span>
+          <p>Ranking top products per category, deduplicating event logs, calculating 7-day rolling revenue, and computing month-over-month growth all require window functions. They also appear in almost every data analyst SQL interview.</p>
+        </div>
+
+        <h3>Ranking Functions: ROW_NUMBER, RANK &amp; DENSE_RANK</h3>
+        <p>When scores tie, the three ranking functions behave differently. Suppose four orders for Ana and Ben are ranked by revenue descending (100, 100, 80):</p>
         <ul>
-          <li><strong>Ranking Functions:</strong>
-            <ul>
-              <li><code>ROW_NUMBER()</code>: Assigns a unique sequential integer (1, 2, 3...) to each row in the partition.</li>
-              <li><code>RANK()</code>: Assigns ranks with gaps for ties (e.g. 1, 2, 2, 4).</li>
-              <li><code>DENSE_RANK()</code>: Assigns ranks without gaps for ties (e.g. 1, 2, 2, 3).</li>
-            </ul>
-          </li>
-          <li><strong>Value Navigation Functions:</strong>
-            <ul>
-              <li><code>LAG(col, 1)</code>: Fetches the value from 1 row prior in the partition (ideal for day-over-day growth).</li>
-              <li><code>LEAD(col, 1)</code>: Fetches the value from the next row in the partition (ideal for sessionization).</li>
-            </ul>
-          </li>
-          <li><strong>Frame-Bounded Aggregates:</strong>
-            <p>Compute rolling totals and moving averages with explicit window frames:</p>
-            <pre class="code"><code>SUM(revenue) OVER (
-  PARTITION BY customer_id
-  ORDER BY order_date
-  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-) AS cumulative_customer_spend</code></pre>
-          </li>
+          <li><code>ROW_NUMBER()</code>: Unique sequential integers with no ties: <strong>1, 2, 3</strong>.</li>
+          <li><code>RANK()</code>: Ties share a rank and leave gaps afterwards: <strong>1, 1, 3</strong>.</li>
+          <li><code>DENSE_RANK()</code>: Ties share a rank with no gaps afterwards: <strong>1, 1, 2</strong>.</li>
         </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Side-by-side ranking on tied product sales</span>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  product,
+  revenue,
+  <span class="k">ROW_NUMBER</span>() <span class="k">OVER</span> (<span class="k">ORDER BY</span> revenue <span class="k">DESC</span>) <span class="k">AS</span> row_num,
+  <span class="k">RANK</span>()       <span class="k">OVER</span> (<span class="k">ORDER BY</span> revenue <span class="k">DESC</span>) <span class="k">AS</span> rnk,
+  <span class="k">DENSE_RANK</span>() <span class="k">OVER</span> (<span class="k">ORDER BY</span> revenue <span class="k">DESC</span>) <span class="k">AS</span> dense_rnk
+<span class="k">FROM</span> product_sales;</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>product</th><th>revenue</th><th>row_num</th><th>rnk</th><th>dense_rnk</th></tr></thead>
+              <tbody>
+                <tr><td>Laptop</td><td>1000</td><td>1</td><td>1</td><td>1</td></tr>
+                <tr><td>Tablet</td><td>1000</td><td>2</td><td>1</td><td>1</td></tr>
+                <tr><td>Monitor</td><td>750</td><td>3</td><td>3</td><td>2</td></tr>
+                <tr><td>Mouse</td><td>200</td><td>4</td><td>4</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Deduplication pattern:</strong> To keep only each customer's latest order, filter <code>WHERE rn = 1</code> inside a CTE using <code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn</code>.</p>
+        </div>
+
+        <h3>Navigation Functions: LAG &amp; LEAD</h3>
+        <p><code>LAG(col, 1)</code> fetches the value from 1 row earlier in the partition; <code>LEAD(col, 1)</code> fetches 1 row ahead. Both eliminate expensive self-joins when computing growth rates or time between user events.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Day-over-day revenue change with LAG()</span>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  day,
+  revenue,
+  <span class="k">LAG</span>(revenue, 1) <span class="k">OVER</span> (<span class="k">ORDER BY</span> day)                  <span class="k">AS</span> prev_day_rev,
+  revenue - <span class="k">LAG</span>(revenue, 1) <span class="k">OVER</span> (<span class="k">ORDER BY</span> day)        <span class="k">AS</span> daily_change
+<span class="k">FROM</span> daily_sales;</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>day</th><th>revenue</th><th>prev_day_rev</th><th>daily_change</th></tr></thead>
+              <tbody>
+                <tr><td>2026-05-01</td><td>500</td><td><em>NULL</em></td><td><em>NULL</em></td></tr>
+                <tr><td>2026-05-02</td><td>650</td><td>500</td><td>+150</td></tr>
+                <tr><td>2026-05-03</td><td>600</td><td>650</td><td>-50</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>Running Totals &amp; Moving Averages (Window Frames)</h3>
+        <p>Add a <code>ROWS BETWEEN ...</code> frame inside <code>OVER()</code> to compute cumulative totals or trailing rolling averages per customer or across calendar dates.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Cumulative spend per customer + 3-row moving average</span>
+          <pre class="code" data-lang="sql"><code><span class="k">SELECT</span>
+  customer_id,
+  order_date,
+  revenue,
+  <span class="k">SUM</span>(revenue) <span class="k">OVER</span> (
+    <span class="k">PARTITION BY</span> customer_id
+    <span class="k">ORDER BY</span> order_date
+    <span class="k">ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</span>
+  ) <span class="k">AS</span> cumulative_spend,
+  <span class="k">ROUND</span>(<span class="k">AVG</span>(revenue) <span class="k">OVER</span> (
+    <span class="k">PARTITION BY</span> customer_id
+    <span class="k">ORDER BY</span> order_date
+    <span class="k">ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</span>
+  ), 2) <span class="k">AS</span> rolling_3_order_avg
+<span class="k">FROM</span> customer_orders;</code></pre>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>customer_id</th><th>order_date</th><th>revenue</th><th>cumulative_spend</th><th>rolling_3_order_avg</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>2026-01-05</td><td>100</td><td>100</td><td>100.00</td></tr>
+                <tr><td>1</td><td>2026-02-10</td><td>200</td><td>300</td><td>150.00</td></tr>
+                <tr><td>1</td><td>2026-03-15</td><td>300</td><td>600</td><td>200.00</td></tr>
+                <tr><td>1</td><td>2026-04-02</td><td>400</td><td>1000</td><td>300.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="keyideas">
+          <span class="callout-title">Key ideas</span>
+          <ul>
+            <li>Window functions run after <code>GROUP BY</code> and <code>HAVING</code>, and preserve individual row grain.</li>
+            <li><code>PARTITION BY</code> resets the calculation per group (like <code>GROUP BY</code> without collapsing rows).</li>
+            <li>You cannot filter a window result directly in <code>WHERE</code>—wrap it in a CTE or use <code>QUALIFY</code> (Snowflake/BigQuery/DuckDB).</li>
+          </ul>
+        </div>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Common mistakes</span>
+          <ul>
+            <li>Writing <code>WHERE ROW_NUMBER() OVER (...) = 1</code> in Postgres/MySQL—window functions execute after <code>WHERE</code>, so wrap in a CTE first.</li>
+            <li>Forgetting <code>ROWS BETWEEN ...</code> when computing running sums with duplicate dates: default <code>RANGE BETWEEN</code> groups equal <code>ORDER BY</code> keys together and jumps tied rows!</li>
+          </ul>
+        </div>
       </section>
 
+      <!-- ═══════════════════════════════════════════════════════ 03.6 ═══════════════════════════════════════════════════════ -->
       <section class="topic" id="performance">
         <header class="topic-head">
           <p class="eyebrow">03.6 · Scale &amp; optimization</p>
           <h2>Query performance</h2>
         </header>
 
-        <p class="lead">An analytical query that runs in 2 seconds on a test laptop can bring down a production warehouse when executed against a billion rows. Understanding query planning, indexing, and columnar storage transforms slow queries into snappy pipelines.</p>
+        <p class="lead">A query that finishes in 1 second on 10,000 rows can time out or burn warehouse budget on a billion rows. Reading execution plans, writing sargable filters, and pruning partitions turns sluggish queries into fast pipelines.</p>
+
+        <div class="callout why">
+          <span class="callout-title">Why it matters for analysts</span>
+          <p>In Snowflake and BigQuery, scanning 500 GB instead of 500 MB because of a missing partition filter or <code>SELECT *</code> costs 100× more money and stalls BI dashboards.</p>
+        </div>
 
         <h3>Reading Execution Plans (EXPLAIN ANALYZE)</h3>
-        <p>Using <code>EXPLAIN ANALYZE</code> reveals how the optimizer executes your SQL. Look out for:</p>
+        <p>Running <code>EXPLAIN ANALYZE</code> before a query displays the optimizer's actual steps, row estimates, and wall-clock time:</p>
         <ul>
-          <li><strong>Seq Scan (Full Table Scan):</strong> The engine reads every page on disk because no suitable index exists.</li>
-          <li><strong>Index Scan / Index Only Scan:</strong> The engine traverses a B-tree index directly to the target rows, minimizing I/O.</li>
-          <li><strong>Hash Join vs Nested Loop:</strong> Nested loops scale as \(O(N \times M)\) on unindexed columns. Hash joins build an in-memory hash table of the smaller relation for linear \(O(N + M)\) performance.</li>
+          <li><strong>Seq Scan (Full Table Scan):</strong> Reads every page on disk because no index or partition filter applies.</li>
+          <li><strong>Index Scan / Index Only Scan:</strong> Jumps via a B-tree index straight to matching rows in milliseconds.</li>
+          <li><strong>Hash Join vs Nested Loop:</strong> Nested loops compare pairs in \(O(N \times M)\) without an index; Hash Joins hash the smaller table in memory for \(O(N + M)\) throughput.</li>
         </ul>
 
         <div class="callout trap">
           <h4>Non-Sargable Predicates</h4>
-          <p>Wrapping an indexed column inside a function prevents the query engine from using an index seek:</p>
-          <pre class="code"><code>-- SLOW: forces full table scan
-WHERE YEAR(created_at) = 2026;
+          <p>Wrapping an indexed column inside a function (<code>YEAR(created_at)</code>, <code>LOWER(email)</code>) forces the engine to compute the function for every row, disabling the B-tree index.</p>
+        </div>
 
--- FAST: sargable range seek on B-tree index
-WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01';</code></pre>
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Fixing a slow non-sargable query with EXPLAIN ANALYZE</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- SLOW (Non-Sargable): function on indexed column forces Seq Scan</span>
+<span class="k">EXPLAIN ANALYZE</span>
+<span class="k">SELECT</span> order_id, amount <span class="k">FROM</span> orders_10m
+<span class="k">WHERE</span> <span class="k">EXTRACT</span>(<span class="k">YEAR FROM</span> created_at) = 2026;
+<span class="c">-- Plan: Seq Scan on orders_10m (cost=0..248100 rows=840000) (actual time=1248.4 ms)</span>
+
+<span class="c">-- FAST (Sargable): open range lets the B-tree index seek directly</span>
+<span class="k">EXPLAIN ANALYZE</span>
+<span class="k">SELECT</span> order_id, amount <span class="k">FROM</span> orders_10m
+<span class="k">WHERE</span> created_at &gt;= <span class="s">'2026-01-01'</span>
+  <span class="k">AND</span> created_at &lt;  <span class="s">'2027-01-01'</span>;
+<span class="c">-- Plan: Index Scan using idx_orders_created_at (actual time=4.2 ms) — ~300x faster!</span></code></pre>
+        </div>
+
+        <h3>Warehouse Partition Pruning &amp; Pre-Filtering</h3>
+        <p>Cloud warehouses partition huge event tables by date (e.g. <code>event_date</code>). Filtering on the partition key and selecting only needed columns cuts bytes scanned dramatically.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · BigQuery / Snowflake cost-saving query</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- BAD: SELECT * + no partition filter -> scans 2.4 TB (~$12 per query!)</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> analytics.page_views <span class="k">WHERE</span> user_id = 4291;
+
+<span class="c">-- GOOD: explicit columns + partition filter -&gt; scans 1.8 GB (&lt; $0.01)</span>
+<span class="k">SELECT</span> view_timestamp, page_url, device_type
+<span class="k">FROM</span> analytics.page_views
+<span class="k">WHERE</span> event_date <span class="k">BETWEEN</span> <span class="s">'2026-11-01'</span> <span class="k">AND</span> <span class="s">'2026-11-30'</span>
+  <span class="k">AND</span> user_id = 4291;</code></pre>
+        </div>
+
+        <div class="keyideas">
+          <span class="callout-title">Key ideas</span>
+          <ul>
+            <li>Keep indexed or partitioned columns "naked" (unwrapped) on the left side of <code>WHERE</code> comparisons.</li>
+            <li>Prefer <code>created_at &gt;= '2026-01-01' AND created_at &lt; '2026-02-01'</code> over <code>DATE_TRUNC(...) = ...</code>.</li>
+            <li>Always filter large fact tables before joining, and prune unneeded columns early.</li>
+          </ul>
+        </div>
+
+        <div class="callout pitfall">
+          <span class="callout-title">Common mistakes</span>
+          <ul>
+            <li>Using <code>SELECT DISTINCT</code> as a band-aid to hide duplicate rows caused by a broken join (it slows queries and masks bugs).</li>
+            <li>Using leading wildcards like <code>WHERE email LIKE '%@gmail.com'</code>, which cannot use standard B-tree indexes.</li>
+          </ul>
         </div>
       </section>
 
@@ -268,7 +732,7 @@ WHERE created_at >= '2026-01-01' AND created_at < '2027-01-01';</code></pre>
         <div class="projects">
           <div class="project"><span class="level">Starter</span><h4>E-commerce Funnel Breakdown</h4><p>Write a query joining sessions, cart adds, checkouts, and orders. Compute step-by-step conversion drop-offs by device category and traffic channel.</p></div>
           <div class="project"><span class="level">Intermediate</span><h4>Cohort Retention Matrix</h4><p>Using CTEs and window functions, group users by their signup month and compute their monthly active retention rates across subsequent months (Month 0 to Month 12).</p></div>
-          <div class="project"><span class="level">Stretch</span><h4>Sessionization &amp; Rolling LTV</h4><p>Build a single-pass analytical query using <code>LAG()</code> and window sums that identifies user session boundaries (inactivity > 30 minutes) and computes running lifetime spend per session.</p></div>
+          <div class="project"><span class="level">Stretch</span><h4>Sessionization &amp; Rolling LTV</h4><p>Build a single-pass analytical query using <code>LAG()</code> and window sums that identifies user session boundaries (inactivity &gt; 30 minutes) and computes running lifetime spend per session.</p></div>
         </div>
         <h4>You've mastered this area when you can…</h4>
         <ul class="checklist">

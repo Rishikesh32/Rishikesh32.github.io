@@ -110,6 +110,17 @@
           <li><strong>Additive:</strong> \(Y_t = T_t + S_t + R_t\). Used when seasonal swings remain roughly constant in magnitude regardless of whether the trend is high or low.</li>
           <li><strong>Multiplicative:</strong> \(Y_t = T_t \times S_t \times R_t\). Used when the amplitude of seasonal fluctuations grows proportionally as the overall level of the series rises.</li>
         </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Choosing Additive vs Multiplicative in retail sales</span>
+          <ul>
+            <li><strong>Additive example:</strong> Ice cream sales always jump by <strong>+$500/day</strong> in July whether base sales are $2,000 or $5,000 → \(Y_t = T_t + 500\).</li>
+            <li><strong>Multiplicative example:</strong> E-commerce sales always jump <strong>+40%</strong> in November: when trend is $100k, holiday boost is +$40k; when trend doubles to $200k, boost doubles to +$80k → \(Y_t = T_t \times 1.40\).</li>
+          </ul>
+          <pre class="code" data-lang="python"><code>from statsmodels.tsa.seasonal import STL
+res = STL(daily_sales, period=7).fit()   <span class="c"># period=7 for weekly seasonality</span>
+res.trend.head(3)                         <span class="c"># long-term direction without day-of-week noise</span></code></pre>
+        </div>
       </section>
 
       <section class="topic" id="smoothing">
@@ -131,6 +142,13 @@
           <li><strong>Holt's Linear Trend:</strong> Adds a slope equation with parameter \(\beta\) to model ongoing linear growth or decline.</li>
           <li><strong>Holt-Winters Triple Smoothing:</strong> Extends Holt's model with a seasonal equation parameter \(\gamma\), updating level, trend, and repeating seasonal patterns simultaneously.</li>
         </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Computing Simple Exponential Smoothing (\(\alpha = 0.3\))</span>
+          <p>Suppose previous forecast \(\hat{y}_t = 100\) and actual sales today come in at \(y_t = 130\). With \(\alpha = 0.3\):</p>
+          <p>$$\hat{y}_{t+1} = 0.3(130) + 0.7(100) = 39 + 70 = \mathbf{109}$$</p>
+          <p>Higher \(\alpha\) (e.g. 0.7) reacts fast to spikes; lower \(\alpha\) (e.g. 0.1) keeps the forecast smooth.</p>
+        </div>
       </section>
 
       <section class="topic" id="baselines">
@@ -152,6 +170,11 @@
           <h4>The Benchmark Discipline</h4>
           <p>Always compute the Mean Absolute Scaled Error (MASE). MASE divides your model's MAE by the MAE of a simple seasonal naïve baseline. If \(\text{MASE} \ge 1.0\), your model performs <em>worse</em> than simply repeating last year's numbers!</p>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Seasonal Naïve &amp; MASE check on weekly traffic</span>
+          <p>Last Tuesday had <strong>1,240 visits</strong>. Seasonal Naïve simply predicts <strong>1,240 visits</strong> for this Tuesday. If actual traffic is 1,300, Seasonal Naïve error is 60. If your ML model has MAE = 45 visits, \(\text{MASE} = 45 / 60 = \mathbf{0.75}\) (25% better than baseline — worth keeping!).</p>
+        </div>
       </section>
 
       <section class="topic" id="arima-ets">
@@ -172,6 +195,14 @@
           <li><strong>\(q\) (Moving Average - MA):</strong> Regresses against past forecast residual errors: \(\theta_1 \epsilon_{t-1} + \dots + \theta_q \epsilon_{t-q}\).</li>
         </ul>
         <p>For seasonal data, <strong>SARIMA\((p,d,q)(P,D,Q)_m\)</strong> incorporates seasonal lag terms matching the cycle length \(m\).</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Differencing &amp; fitting ARIMA(1, 1, 1) in Python</span>
+          <p>Suppose monthly sales rise steadily: <code>[100, 108, 117, 125]</code>. First-order differencing (\(d = 1\)) produces <code>[+8, +9, +8]</code>—now stationary around +8.3/month!</p>
+          <pre class="code" data-lang="python"><code>from statsmodels.tsa.arima.model import ARIMA
+fit = ARIMA(monthly_sales, order=(1, 1, 1)).fit()
+print(fit.forecast(steps=3))   <span class="c"># predicts next 3 months with 95% confidence bounds</span></code></pre>
+        </div>
       </section>
 
       <section class="topic" id="forecast-eval">
@@ -194,6 +225,17 @@
           <h4>Data Leakage via Shuffling</h4>
           <p>Never apply standard scikit-learn <code>train_test_split(shuffle=True)</code> to time series. Shuffling allows models to peek at tomorrow's data to predict yesterday, yielding unrealistically perfect accuracy that collapses in production.</p>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Comparing MAE, RMSE, MAPE, and WAPE</span>
+          <p>Suppose actual daily orders over 3 days are <code>[100, 0, 100]</code> and forecasts are <code>[90, 5, 115]</code> (errors: 10, 5, 15):</p>
+          <ul>
+            <li><strong>MAE:</strong> \((10 + 5 + 15) / 3 = \mathbf{10.0\text{ orders}}\).</li>
+            <li><strong>RMSE:</strong> \(\sqrt{(100 + 25 + 225) / 3} = \sqrt{116.7} = \mathbf{10.8\text{ orders}}\).</li>
+            <li><strong>MAPE:</strong> Undefined! Day 2 has actual = <code>0</code>, causing division by zero (<code>5 / 0 = inf</code>).</li>
+            <li><strong>WAPE:</strong> \((10 + 5 + 15) / (100 + 0 + 100) = 30 / 200 = \mathbf{15.0\%}\) (completely safe around zeros!).</li>
+          </ul>
+        </div>
       </section>
 
       <section class="topic" id="anomalies">
@@ -210,6 +252,11 @@
 
         <h3>Decomposition-Based Anomaly Detection</h3>
         <p>By fitting an STL decomposition, you remove predictable weekly seasonality and long-term trend. Outlier detection is then performed on the isolated <strong>residuals</strong> \(R_t\), catching subtle percentage drops during peak hours that static alerts completely miss.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Dynamic 3-sigma residual alert</span>
+          <p>On a typical Tuesday afternoon, expected checkout volume is \(\hat{y}_t = 10{,}000\) orders with residual SD \(\sigma_t = 300\). Alert range is \([9{,}100,\; 10{,}900]\). If volume drops to <code>8,400</code> during a payment outage, a static alert (&lt; 5,000 for 3 AM safety) stays silent—while the dynamic 3-sigma rule triggers an instant alert (<code>8,400 &lt; 9,100</code>)!</p>
+        </div>
       </section>
 
       <div class="capstone">

@@ -111,6 +111,21 @@
           <li><strong>Standard Deviation (\(s\)):</strong> The square root of variance, returned to the original units of measurement.</li>
           <li><strong>Interquartile Range (IQR):</strong> \(Q_3 - Q_1\), capturing the span of the middle 50% of the data. Outliers are conventionally flagged as any point outside \([Q_1 - 1.5 \times \text{IQR}, Q_3 + 1.5 \times \text{IQR}]\).</li>
         </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Mean vs Median, Standard Deviation &amp; IQR on 7 order values</span>
+          <p>Suppose 7 orders have values (in dollars): <code>[15, 20, 22, 25, 28, 30, 350]</code>.</p>
+          <ul>
+            <li><strong>Mean:</strong> \((15+20+22+25+28+30+350) / 7 = 490 / 7 = \mathbf{\$70.00}\) (pulled sharply by the $350 whale order).</li>
+            <li><strong>Median:</strong> The 4th sorted value = <strong>$25.00</strong> (captures the typical customer accurately).</li>
+            <li><strong>IQR &amp; Outlier Fence:</strong> \(Q_1 = 20\), \(Q_3 = 30\), so \(\text{IQR} = 30 - 20 = 10\). Upper fence \(= 30 + 1.5(10) = \$45\). Because \(\$350 &gt; \$45\), $350 is flagged as an outlier.</li>
+          </ul>
+          <pre class="code" data-lang="python"><code>import numpy as np
+orders = np.array([15, 20, 22, 25, 28, 30, 350])
+print("Mean:", orders.mean())              <span class="c"># 70.0</span>
+print("Median:", np.median(orders))      <span class="c"># 25.0</span>
+print("Sample SD:", orders.std(ddof=1))  <span class="c"># 123.59 (original $ units)</span></code></pre>
+        </div>
       </section>
 
       <section class="topic" id="distributions">
@@ -139,6 +154,22 @@
             <li>\(\approx 99.7\%\) of observations fall within \(\mu \pm 3\sigma\)</li>
           </ul>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Matching business problems to distributions</span>
+          <ul>
+            <li><strong>Normal:</strong> Checkout page load time has \(\mu = 1.8\text{s}\), \(\sigma = 0.3\text{s}\). About 95% of loads fall between \(1.2\text{s}\) and \(2.4\text{s}\).</li>
+            <li><strong>Poisson:</strong> Support desk gets an average of \(\lambda = 4\) tickets/hour. Probability of getting 6+ tickets in the next hour is calculated with Poisson.</li>
+            <li><strong>Binomial:</strong> An email campaign converts \(p = 5\%\) of \(n = 200\) recipients; expected conversions \(= n \cdot p = 10\).</li>
+          </ul>
+          <pre class="code" data-lang="python"><code>from scipy import stats
+# Normal: P(load time &lt;= 2.4s)
+print(round(stats.norm.cdf(2.4, loc=1.8, scale=0.3), 3))    <span class="c"># 0.977 (97.7%)</span>
+# Poisson: P(tickets == 6) when average lambda = 4/hr
+print(round(stats.poisson.pmf(6, mu=4), 3))                 <span class="c"># 0.104 (10.4%)</span>
+# Binomial: P(at least 15 conversions out of 200 at p=0.05)
+print(round(1 - stats.binom.cdf(14, n=200, p=0.05), 3))     <span class="c"># 0.077 (7.7%)</span></code></pre>
+        </div>
       </section>
 
       <section class="topic" id="probability">
@@ -161,6 +192,15 @@
         <div class="callout trap">
           <h4>The Base Rate Fallacy</h4>
           <p>Suppose a fraud detection algorithm is 99% accurate: if an account is fraudulent, it alerts 99% of the time, and if legitimate, it alerts only 1% of the time. If only 0.1% of accounts are actually fraudulent, what is the probability an alerted account is truly fraud? Applying Bayes' Theorem reveals it is only \(\approx 9\%\)! The tiny base rate of fraud means the overwhelming majority of alerts are false positives.</p>
+        </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Step-by-step Bayes calculation on 10,000 accounts</span>
+          <ul>
+            <li>Out of 10,000 accounts, \(0.1\%\) are fraud = <strong>10 fraud</strong>, and <strong>9,990 legitimate</strong>.</li>
+            <li>Alert fires on \(99\% \times 10 \approx \mathbf{10}\) true frauds, AND falsely fires on \(1\% \times 9,990 \approx \mathbf{100}\) legitimate accounts.</li>
+            <li>Total alerts \(= 10 + 100 = 110\). True fraud probability given an alert: \(10 / 110 = \mathbf{9.1\%}\).</li>
+          </ul>
         </div>
       </section>
 
@@ -185,6 +225,11 @@
         <div class="callout trap">
           <h4>Sampling Bias</h4>
           <p>The CLT only holds if the sample is an independent and identically distributed (i.i.d.) random sample. Convenience samples, voluntary responses, and survivorship bias (e.g. analyzing only active users while ignoring churned ones) introduce systematic biases that no amount of sample size can fix.</p>
+        </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Halving Standard Error by quadrupling sample size</span>
+          <p>Suppose order values have standard deviation \(\sigma = \$60\). If you sample \(n = 100\) orders, \(\text{SE} = 60 / \sqrt{100} = \mathbf{\$6.00}\). To cut uncertainty in half (\(\text{SE} = \$3.00\)), you must sample \(n = 400\) orders (\(60 / \sqrt{400} = \$3.00\)).</p>
         </div>
       </section>
 
@@ -217,6 +262,16 @@
             <tr><td>\(H_0\) is False</td><td><strong>Type II Error (\(\beta\))</strong> — False Negative</td><td><strong>Power (\(1 - \beta\))</strong> — True Positive</td></tr>
           </table>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · 95% Confidence Interval &amp; two-sample t-test</span>
+          <p>In a sample of \(n = 100\) sessions, average session value is \(\bar{x} = \$48.00\) with sample SD \(s = \$20.00\) (\(t^* \approx 1.98\)):</p>
+          <p>$$\text{CI}_{95\%} = 48 \pm 1.98 \times \frac{20}{\sqrt{100}} = 48 \pm 3.96 \implies [\$44.04,\; \$51.96]$$</p>
+          <pre class="code" data-lang="python"><code>from scipy import stats
+# Compare checkout spend between Control and Variant
+t_stat, p_val = stats.ttest_ind(variant_spend, control_spend, equal_var=False)
+print(f"t={t_stat:.2f}, p={p_val:.4f}")   <span class="c"># e.g. t=2.41, p=0.0168 (&lt; 0.05 -> reject H0)</span></code></pre>
+        </div>
       </section>
 
       <section class="topic" id="correlation">
@@ -245,6 +300,21 @@
         <div class="callout trap">
           <h4>Simpson's Paradox</h4>
           <p>Simpson's Paradox occurs when a statistical trend appears across distinct subgroups, but reverses when the groups are aggregated. This happens when an unobserved confounding variable creates an uneven distribution of participants across categories. Always inspect segmented data before presenting aggregated conclusions.</p>
+        </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Simpson's Paradox in campaign conversion</span>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Segment</th><th>Campaign A</th><th>Campaign B</th><th>Winner in segment</th></tr></thead>
+              <tbody>
+                <tr><td>Mobile users</td><td><strong>50%</strong> (50 / 100)</td><td>45% (450 / 1,000)</td><td>Campaign A</td></tr>
+                <tr><td>Desktop users</td><td><strong>20%</strong> (200 / 1,000)</td><td>15% (15 / 100)</td><td>Campaign A</td></tr>
+                <tr><td><strong>Combined Total</strong></td><td>22.7% (250 / 1,100)</td><td><strong>42.3%</strong> (465 / 1,100)</td><td><strong>Campaign B (Reversed!)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Campaign A beats Campaign B inside Mobile (50% vs 45%) AND inside Desktop (20% vs 15%)—yet because 91% of A's traffic came from lower-converting Desktop while 91% of B's came from Mobile, B appears almost twice as strong in the aggregate!</p>
         </div>
       </section>
 

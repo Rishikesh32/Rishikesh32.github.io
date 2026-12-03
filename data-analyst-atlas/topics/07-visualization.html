@@ -110,6 +110,21 @@
           <h4>The Multi-Slice Pie Chart Trap</h4>
           <p>Pie charts with 8 or 10 slices force readers to compare subtle angular differences between curved wedges. Converting that same data into a descending horizontal bar chart lets the reader instantly rank items from top to bottom and judge exact differences in length effortlessly.</p>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Choosing the exact chart for common questions</span>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Business Question</th><th>Best Chart Choice</th><th>Example Dataset</th></tr></thead>
+              <tbody>
+                <tr><td>Which acquisition channel drove most Q3 revenue?</td><td>Horizontal Bar Chart (sorted)</td><td>Organic $420k, Paid $310k, Email $185k</td></tr>
+                <tr><td>How did daily active users trend after launch?</td><td>Line Chart (continuous time)</td><td>Day 1–Day 90 DAU with launch marker</td></tr>
+                <tr><td>Are order values clustered or skewed?</td><td>Histogram + Box Plot</td><td>90% of orders $15–$60, 2% outliers &gt; $400</td></tr>
+                <tr><td>Does higher ad spend lift signups?</td><td>Scatter Plot + trend line</td><td>Weekly ad spend ($k) vs new signups</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <section class="topic" id="perception">
@@ -135,6 +150,11 @@
           <h4>Preattentive Attributes</h4>
           <p>Certain visual properties—such as color hue, stroke thickness, and spatial position—are processed by the human visual cortex in under 200 milliseconds before conscious focus occurs. Use a single pop of vibrant accent color against muted gray bars to guide the viewer's eye directly to the insight.</p>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Same data, 2 encodings (Color intensity vs Aligned Bar)</span>
+          <p>Suppose 4 regions earned <code>West: $98k, North: $95k, East: $91k, South: $88k</code>. In a color-shaded map (heatmap), all four shades look nearly identical to the human eye. In a bar chart sorted by length from a zero baseline, the $10k gap between West and South jumps out immediately.</p>
+        </div>
       </section>
 
       <section class="topic" id="color">
@@ -156,6 +176,15 @@
           <h4>Color Vision Deficiency (CVD) Awareness</h4>
           <p>Roughly 8% of men and 0.5% of women have red-green color blindness (deuteranomaly or protanomaly). Relying solely on pure red and pure green to indicate negative and positive ensures that 1 in 12 viewers cannot distinguish success from failure. Always pair color with secondary visual cues (icons like ▲ / ▼, direct text labels) or use accessible palettes like Viridis or ColorBrewer blue-orange.</p>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Accessible palette mapping</span>
+          <ul>
+            <li><strong>Categorical (Regions):</strong> <code>["#2563EB", "#D97706", "#0D9488", "#64748B"]</code> (distinct hues, safe for CVD).</li>
+            <li><strong>Sequential (Order Count 0 → 500):</strong> Light sky blue <code>#E0F2FE</code> → deep navy <code>#0369A1</code>.</li>
+            <li><strong>Diverging (YoY Growth -20% to +20%):</strong> Rust orange <code>#C2410C</code> → neutral gray <code>#F1F5F9</code> → teal <code>#0F766E</code>, paired with <code>▼ -12%</code> and <code>▲ +18%</code> labels.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="topic" id="python-viz">
@@ -173,7 +202,7 @@
           <li><strong>Plotly:</strong> Declarative interactive plotting library rendering via WebGL/D3. Powers responsive hover tooltips, zoom/pan exploration, and interactive filtering in web applications and notebooks.</li>
         </ul>
 
-        <pre class="code"><code>import matplotlib.pyplot as plt
+        <pre class="code" data-lang="python"><code>import matplotlib.pyplot as plt
 import seaborn as sns
 
 # Clean, decluttered publication styling
@@ -184,6 +213,19 @@ sns.lineplot(data=df, x='month', y='mrr', hue='tier', ax=ax, palette='viridis')
 ax.spines[['top', 'right']].set_visible(False)
 ax.set_title("Enterprise MRR Grew 42% in H2", fontsize=12, fontweight='bold', loc='left')
 plt.show()</code></pre>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Interactive Plotly scatter chart with hover tooltip</span>
+          <pre class="code" data-lang="python"><code>import plotly.express as px
+
+fig = px.scatter(
+    customers_df,
+    x="tenure_months", y="ltv_usd", color="plan",
+    hover_data=["customer_name", "churn_risk"],
+    title="Enterprise customers with &gt;12 months tenure drive 70% of LTV"
+)
+fig.show()</code></pre>
+        </div>
       </section>
 
       <section class="topic" id="misleading">
@@ -201,6 +243,11 @@ plt.show()</code></pre>
           <li><strong>Dual-Axis Manipulation:</strong> Pairing two unrelated metrics on separate left and right y-axes allows the author to arbitrarily scale and shift lines to imply causal correlation or false intersection points.</li>
           <li><strong>Area Scaling of 1D Quantities:</strong> Doubling the diameter of a circle quadruples its area (\(A = \pi r^2\)), visually exaggerating a 2x change into a 4x perception.</li>
         </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Spotting a truncated bar axis distortion</span>
+          <p>Suppose Q1 revenue is <strong>$98M</strong> and Q2 revenue is <strong>$102M</strong> (a modest <strong>+4.1%</strong> increase). If the bar chart y-axis starts at $96M, Q1's bar is 2 units tall and Q2's bar is 6 units tall—making a +4% bump look like a <strong>300% explosion</strong>! Fix: always start bar baselines at <code>0</code>.</p>
+        </div>
       </section>
 
       <section class="topic" id="chart-stories">
@@ -218,6 +265,14 @@ plt.show()</code></pre>
           <li><strong>Maximize the Data-Ink Ratio:</strong> Remove heavy border boxes, saturated backgrounds, zebra striping, and redundant gridlines so the data itself is the highest-contrast element.</li>
           <li><strong>Call Out the Inflection Point:</strong> Use subtle callout lines or shaded background zones to explain why a line jumped or dipped (e.g. "Pricing change launched on March 15th").</li>
         </ol>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Passive vs Active Headline Rewrite</span>
+          <ul>
+            <li><strong>Passive (weak):</strong> <em>"Monthly Support Ticket Volume, Jan–Dec 2026"</em></li>
+            <li><strong>Active (strong):</strong> <em>"Self-service help widget cut monthly billing tickets by 38% after its April rollout"</em> — pairs an action-oriented title with an annotation arrow at <code>Apr 2026</code>.</li>
+          </ul>
+        </div>
       </section>
 
       <div class="capstone">

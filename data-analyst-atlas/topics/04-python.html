@@ -183,6 +183,26 @@
           </table>
         </div>
 
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Parsing messy text numbers, dict lookups &amp; DataFrame creation</span>
+          <pre class="code" data-lang="python"><code>raw_price = "$1,204.50"
+clean_price = float(raw_price.replace("$", "").replace(",", ""))   <span class="c"># 1204.5 (float, ready for math)</span>
+
+orders = [
+    {"id": 101, "customer": "Ana", "amount": 42.0},
+    {"id": 102, "customer": "Ben", "amount": 18.5},
+]
+orders[1]["amount"]            <span class="c"># 18.5  (2nd item because indexing starts at 0)</span>
+orders[1].get("coupon", "NONE") <span class="c"># "NONE" (safe lookup without crashing on missing keys)</span>
+
+import pandas as pd
+df = pd.DataFrame(orders)      <span class="c"># turns list of dicts straight into a 2x3 table</span>
+<span class="c"># Output:</span>
+<span class="c">#     id customer  amount</span>
+<span class="c"># 0  101      Ana    42.0</span>
+<span class="c"># 1  102      Ben    18.5</span></code></pre>
+        </div>
+
         <h3>Loops and comprehensions</h3>
         <p>A <strong>comprehension</strong> builds a new list or dict from an existing one in a single expression. It reads left to right as "give me <em>this</em>, for each item, if a condition holds". It does the same work as a loop with <code>append</code>, in one line.</p>
 
@@ -342,6 +362,20 @@ print(f"Paid revenue: {sum(paid):,.2f}")                            <span class=
           <figcaption>A list holds pointers to separate Python objects; an array holds the raw numbers in one block. That layout is what lets NumPy run one compiled loop instead of a million Python steps.</figcaption>
         </figure>
 
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Vectorized math vs Python loop</span>
+          <pre class="code" data-lang="python"><code>import numpy as np
+
+prices = np.array([10.0, 25.0, 40.0])
+units  = np.array([3, 2, 5])
+
+<span class="c"># Slow Python loop style: [p * u for p, u in zip(prices, units)]</span>
+<span class="c"># Fast NumPy vectorized style (no loop):</span>
+totals = prices * units
+print(totals)          <span class="c"># [ 30.  50. 200.]</span>
+print(totals.sum())    <span class="c"># 280.0</span></code></pre>
+        </div>
+
         <h3>Axes and broadcasting</h3>
         <p>A 2-D array has <strong>axis 0</strong> (down the rows) and <strong>axis 1</strong> (across the columns). <code>units.sum(axis=0)</code> collapses the rows and gives one total per column. <strong>Broadcasting</strong> lets arrays of different shapes combine: NumPy lines the shapes up from the right, and each pair of sizes must be equal or 1. A size-1 dimension is stretched to match, without copying data.</p>
 
@@ -413,6 +447,19 @@ adjusted = revenue * uplift[:, None]     <span class="c"># reshape to (3, 1) fir
 big = revenue[revenue &gt; 50]              <span class="c"># boolean mask keeps matching cells (1-D result)</span>
 flag = np.where(revenue &gt; 50, "high", "low")
 centered = units - units.mean(axis=0)    <span class="c"># subtract each column's mean: (3, 4) - (4,)</span></code></pre>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Exact output for axes, boolean mask &amp; np.where</span>
+          <pre class="code" data-lang="python"><code><span class="c"># From revenue (3 stores x 4 quarters):</span>
+<span class="c"># [[24, 45, 22, 72],</span>
+<span class="c">#  [16, 27, 20, 28],</span>
+<span class="c">#  [40, 66, 38, 100]]</span>
+
+print(revenue.sum(axis=1))    <span class="c"># [163.  91. 244.]  (1 total per store)</span>
+print(revenue.sum(axis=0))    <span class="c"># [ 80. 138.  80. 200.]  (1 total per quarter)</span>
+print(revenue[revenue &gt; 50])  <span class="c"># [ 72.  66. 100.]</span>
+print(np.where(revenue &gt; 50, "high", "low")[0])  <span class="c"># ['low' 'low' 'low' 'high']</span></code></pre>
+        </div>
 
         <div class="keyideas">
           <span class="callout-title">Key ideas</span>
@@ -539,6 +586,22 @@ centered = units - units.mean(axis=0)    <span class="c"># subtract each column'
           </table>
         </div>
 
+        <div class="callout example">
+          <span class="callout-title">Worked Example · .loc vs .iloc on the 5-row orders DataFrame</span>
+          <pre class="code" data-lang="python"><code><span class="c"># Index labels are [1001, 1002, 1003, 1004, 1005]</span>
+df.loc[1001:1002, ["customer", "amount"]]
+<span class="c"># Output (inclusive of label 1002!):</span>
+<span class="c">#      customer  amount</span>
+<span class="c"># 1001      Ana    42.0</span>
+<span class="c"># 1002      Ben    18.5</span>
+
+df.iloc[0:2, [0, 2]]
+<span class="c"># Output (position 2 is excluded!):</span>
+<span class="c">#      customer  amount</span>
+<span class="c"># 1001      Ana    42.0</span>
+<span class="c"># 1002      Ben    18.5</span></code></pre>
+        </div>
+
         <h3>Chains: from file to answer</h3>
         <p>Most analyses are a short chain of verbs. Writing them as a <strong>method chain</strong>, one verb per line, reads top to bottom like a recipe and leaves no half-finished variables lying around.</p>
 
@@ -599,6 +662,20 @@ by_region = (
 <span class="c"># the same filter without query()</span>
 mask = (df["status"] == "paid") &amp; (df["amount"] &gt;= 50)    <span class="c"># parentheses are required</span>
 df.loc[mask, ["customer", "amount"]].sort_values("amount", ascending=False)</code></pre>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Inspecting df.dtypes &amp; printed by_region output</span>
+          <pre class="code" data-lang="python"><code><span class="c"># 1. Catch string numbers before summing</span>
+bad = pd.Series(["$1,204.50", "$42.00"])
+clean = pd.to_numeric(bad.str.replace(r"[$,]", "", regex=True))
+<span class="c"># clean -&gt; dtype: float64  [1204.5, 42.0]</span>
+
+<span class="c"># 2. Printed output of the by_region chain above:</span>
+<span class="c">#   region   revenue  orders</span>
+<span class="c"># 0  North  18420.50     194</span>
+<span class="c"># 1   West  12110.00     132</span>
+<span class="c"># 2  South   9850.25     118</span></code></pre>
+        </div>
 
         <div class="keyideas">
           <span class="callout-title">Key ideas</span>
@@ -784,6 +861,21 @@ wide = sales.pivot_table(index="region", columns="month",
 long = wide.reset_index().melt(id_vars="region", var_name="month",
                                value_name="revenue")</code></pre>
 
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Output of .merge() with _merge indicator &amp; pivot_table()</span>
+          <pre class="code" data-lang="python"><code>print(merged[["order_id", "customer_id", "name", "_merge"]])
+<span class="c">#   order_id  customer_id name     _merge</span>
+<span class="c"># 0       o1            1  Ana       both</span>
+<span class="c"># 1       o2            2  Ben       both</span>
+<span class="c"># 2       o5            9  NaN  left_only   &lt;- unmatched customer</span>
+
+print(wide)
+<span class="c"># month   Feb  Jan  Mar</span>
+<span class="c"># region</span>
+<span class="c"># North   135  120  150</span>
+<span class="c"># South    80   90  110</span></code></pre>
+        </div>
+
         <div class="keyideas">
           <span class="callout-title">Key ideas</span>
           <ul>
@@ -954,6 +1046,17 @@ df = df.assign(amount_gross=df["amount"] * (1 + VAT_RATE))   <span class="c"># s
 <span class="c"># from a terminal: rerun the whole notebook in a fresh kernel</span>
 <span class="c">#   pip freeze &gt; requirements.txt</span>
 <span class="c">#   jupyter nbconvert --to notebook --execute report.ipynb</span></code></pre>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Why mutating in place breaks reproducibility</span>
+          <pre class="code" data-lang="python"><code><span class="c"># NON-IDEMPOTENT (dangerous if cell runs twice):</span>
+df["amount"] *= 1.2
+<span class="c"># Run 1: $100 -&gt; $120.00 | Run 2: $120 -&gt; $144.00 (44% inflated!)</span>
+
+<span class="c"># IDEMPOTENT (safe no matter how many times you run the cell):</span>
+df = df.assign(amount_gross=df["amount"] * 1.2)
+<span class="c"># Run 1: amount_gross = $120.00 | Run 2: amount_gross = $120.00</span></code></pre>
+        </div>
 
         <div class="keyideas">
           <span class="callout-title">Key ideas</span>
@@ -1129,6 +1232,21 @@ def test_min_total_is_inclusive():
                        "customer": ["Ivy", "Jo"], "amount": [100.0, 99.0]})
     out = revenue_report(df, "West", min_total=100)
     assert out["customer"].tolist() == ["Ivy"]</code></pre>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Calling the module function &amp; running pytest</span>
+          <pre class="code" data-lang="python"><code><span class="c"># In notebook or Monday scheduled script:</span>
+from src.analysis import revenue_report
+top_west = revenue_report(orders_df, region="West", min_total=100, top_n=2)
+print(top_west)
+<span class="c">#   customer   total</span>
+<span class="c"># 0      Ivy  480.00</span>
+<span class="c"># 1     Liam  215.50</span>
+
+<span class="c"># Terminal verification:</span>
+<span class="c"># $ pytest</span>
+<span class="c"># 1 passed in 0.14s</span></code></pre>
+        </div>
 
         <div class="keyideas">
           <span class="callout-title">Key ideas</span>

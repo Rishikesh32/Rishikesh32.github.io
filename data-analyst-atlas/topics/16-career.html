@@ -128,6 +128,20 @@
           <h4>The Silent Hallucination Trap</h4>
           <p>The most dangerous errors made by AI assistants are not syntax errors—which throw database exceptions—but <em>silent semantic errors</em>. A query that uses <code>COUNT(column)</code> instead of <code>COUNT(DISTINCT column)</code>, or an <code>INNER JOIN</code> that quietly drops null values, will run cleanly without warnings while giving decision-makers inaccurate numbers.</p>
         </div>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · A well-scoped SQL prompt &amp; verification check</span>
+          <pre class="code" data-lang="sql"><code><span class="c">-- Prompt given to AI: "Postgres SQL. Table: sessions(user_id INT, started_at TIMESTAMP, is_staff BOOL).</span>
+<span class="c">-- Definition: active user = &gt;=1 non-staff session in last 28 days. Output grain: 1 row per day."</span>
+
+<span class="k">SELECT</span>
+  <span class="k">DATE</span>(started_at)        <span class="k">AS</span> activity_date,
+  <span class="k">COUNT</span>(<span class="k">DISTINCT</span> user_id) <span class="k">AS</span> active_users   <span class="c">-- verify: DISTINCT prevents multi-session inflation</span>
+<span class="k">FROM</span> sessions
+<span class="k">WHERE</span> is_staff = <span class="k">FALSE</span>
+  <span class="k">AND</span> started_at &gt;= <span class="k">CURRENT_DATE</span> - <span class="k">INTERVAL</span> <span class="s">'28 days'</span>
+<span class="k">GROUP BY</span> 1;</code></pre>
+        </div>
       </section>
 
       <section class="topic" id="automation">
@@ -150,6 +164,17 @@
           <li><strong>Fail Loudly:</strong> If an upstream API returns empty data or an unexpected schema, the job should abort immediately and alert the team via Slack/email, rather than broadcasting blank reports to leadership.</li>
           <li><strong>Secret Management:</strong> Store database credentials and API keys in environment variables or cloud secrets managers, never in version-controlled scripts.</li>
         </ul>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Parameterized, fail-loudly Python weekly job</span>
+          <pre class="code" data-lang="python"><code>import os, sys, pandas as pd
+
+run_date = sys.argv[1]                      <span class="c"># e.g. "2026-12-01" passed by scheduler</span>
+db_url   = os.environ["ANALYTICS_DB_URL"]   <span class="c"># secret from env, never hardcoded</span>
+
+df = pd.read_sql(f"SELECT * FROM orders WHERE order_date = '{run_date}'", db_url)
+assert len(df) &gt; 0, f"ALERT: 0 orders returned for {run_date} — aborting email!"</code></pre>
+        </div>
       </section>
 
       <section class="topic" id="ethics-privacy">
@@ -175,6 +200,20 @@
 
         <h3>Spotting and Mitigating Algorithmic Bias</h3>
         <p>Data models and analytics reflect historical human behavior. If historical decisions were biased against certain groups, an automated credit-scoring or resume-ranking model will learn and amplify those inequities. Analysts must check for <em>proxy discrimination</em> (e.g. using postal code or university as a proxy for ethnicity) and conduct disparate impact evaluations across demographic cohorts.</p>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Applying k-anonymity (k = 3) before sharing a table</span>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Raw (Unsafe — Unique Re-identification)</th><th>Anonymized (3-Anonymous Shareable)</th></tr></thead>
+              <tbody>
+                <tr><td>ZIP <code>10027</code> · Age <code>34</code> · Salary <code>$142,000</code></td><td>ZIP <code>100**</code> · Age <code>30–39</code> · Salary <code>$142,000</code></td></tr>
+                <tr><td>ZIP <code>10029</code> · Age <code>37</code> · Salary <code>$118,000</code></td><td>ZIP <code>100**</code> · Age <code>30–39</code> · Salary <code>$118,000</code></td></tr>
+                <tr><td>ZIP <code>10025</code> · Age <code>31</code> · Salary <code>$126,000</code></td><td>ZIP <code>100**</code> · Age <code>30–39</code> · Salary <code>$126,000</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <section class="topic" id="portfolio">
@@ -223,6 +262,15 @@
           <li><strong>Internal Dimensions:</strong> Segment the metric by platform (iOS vs Android), geography, user cohort (new vs returning), and app version to isolate the change.</li>
           <li><strong>Formulate &amp; Test Hypotheses:</strong> Identify the root cause and propose actionable remediation steps with expected recovery timelines.</li>
         </ol>
+
+        <div class="callout example">
+          <span class="callout-title">Worked Example · Structured answer to "Checkout conversion fell 15% yesterday"</span>
+          <ol>
+            <li><strong>Verify Data:</strong> Confirm order volume dropped in payment gateway Stripe too (rules out broken analytics pixel).</li>
+            <li><strong>Segment by Device &amp; Version:</strong> Conversion held steady on Desktop (3.2%) and Android (2.8%), but dropped from 2.9% to 0.4% on <strong>iOS Safari</strong>.</li>
+            <li><strong>Hypothesis &amp; Action:</strong> Yesterday's Apple Pay SDK deploy broke the iOS checkout button — page mobile engineering to roll back release <code>v4.12</code>.</li>
+          </ol>
+        </div>
       </section>
 
       <section class="topic" id="career-paths">

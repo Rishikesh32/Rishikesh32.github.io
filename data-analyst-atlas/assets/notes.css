@@ -469,6 +469,62 @@
   margin-bottom: 0;
 }
 
+.notes-inline-heading {
+  font-size: 0.86rem;
+  font-weight: 750;
+  color: var(--ink);
+  margin: 14px 0 8px 0;
+}
+
+.notes-inline-heading.example {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(99, 102, 241, 0.1);
+  border-left: 3px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.notes-inline-list {
+  margin: 8px 0 12px 0;
+  padding-left: 20px;
+}
+
+.notes-inline-list li {
+  margin-bottom: 5px;
+}
+
+.notes-inline-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.notes-inline-table th {
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.notes-inline-table td {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.notes-inline-table tr:last-child td {
+  border-bottom: 0;
+}
+
 /* Code Card */
 .notes-code-card {
   margin: 18px 0;
@@ -571,11 +627,20 @@
   padding: 18px 20px;
   margin-bottom: 18px;
   overflow-x: auto;
+  max-width: 100%;
   text-align: center;
 }
 
 .notes-equation-box .katex-display {
   margin: 0.4em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+
+.notes-formula-card {
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 /* Character Legend Table */
